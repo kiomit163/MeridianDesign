@@ -161,6 +161,7 @@ const OWNERSHIP = [
   { pattern: "elevation.z-ladder.*", status: "compared", where: "本文件 · z 阶梯镜像一致" },
 
   { pattern: "motion.duration-ms.*", status: "compared", where: "本文件 · 动效时长/缓动/状态层镜像一致" },
+  { pattern: "motion.m-stagger-step", status: "compared", where: "本文件 · 阶梯周期镜像一致" },
   { pattern: "motion.easing.*", status: "compared", where: "本文件 · 动效时长/缓动/状态层镜像一致" },
   { pattern: "motion.state-layer-opacity.*", status: "compared", where: "本文件 · 动效时长/缓动/状态层镜像一致" },
 
@@ -169,6 +170,7 @@ const OWNERSHIP = [
 
   { pattern: "a11y-contract.target-size-min-px", status: "excluded", reason: "平台地板（WCAG 2.5.8），由 axe target-size 运行时执行；无 CSS token" },
   { pattern: "a11y-contract.target-size-touch-px", status: "excluded", reason: "44px 自我承诺，由 runtime-a11y 尺码胶囊断言执行；无 CSS token" },
+  { pattern: "a11y-contract.touch-min", status: "excluded", reason: "组件层 --m-touch-min 镜像值；执行面是 runtime-a11y 移动 44×44 断言" },
   { pattern: "a11y-contract.contrast.*", status: "excluded", reason: "比率契约由 contrast.test.mjs / dark-contrast.test.mjs 与 axe 执行；CSS 只有颜色" },
   { pattern: "a11y-contract.focus-ring.width", status: "compared", where: "本文件 · 焦点环契约镜像一致" },
   { pattern: "a11y-contract.focus-ring.offset", status: "compared", where: "本文件 · 焦点环契约镜像一致" },
@@ -342,8 +344,9 @@ test("动效时长/缓动/状态层镜像一致", () => {
     [...css.matchAll(/--m-duration-([\w-]+)\s*:\s*(\d+)ms/g)].map(([, k, v]) => [k, Number(v)])
   );
   assert.deepEqual(cssDurations,
-    Object.fromEntries(Object.keys(json.motion["duration-ms"]).map((k) => [k, Number(k)])),
+    Object.fromEntries(Object.keys(json.motion["duration-ms"]).map((k) => [k, /^\d+$/.test(k) ? Number(k) : Number(String(prim.get(`duration-${k}`)).replace("ms", ""))])),
     "duration 键集/数值分叉");
+  assert.equal(squash(json.motion["m-stagger-step"]), squash(prim.get("stagger-step")), "--m-stagger-step 分叉");
 
   const cssEase = Object.fromEntries(
     [...css.matchAll(/--m-ease-([\w-]+)\s*:\s*([^;]+);/g)].map(([, k, v]) => [k, squash(v)])

@@ -24,6 +24,10 @@
 | O23 | `.m-crumbs` 没有当前项样式（`aria-current="page"` 无色阶/字重变化），06 只能内联 `color` / `font-weight` 复刻；02 的今日项则靠 `is-active`。同一语义两种实现 | 未定；需补 `.m-crumbs [aria-current="page"]` 并删内联（R18 会随之下降） | 组件契约缺口 | v2.0 |
 | O24 | `.ad-sidenav` 刻意不声明 width（依赖 `.m-shell__sidenav` 的 56/240 两档），组合层单独引用时没有宽度；admin/14 未记录 `.ad-topbar` 的搜索/通知/账户顺序与 `.ad-builder` 三栏结构 | 未定；builder 结构仍只在 06 的呈报清单里 | 组合层文档债 | v2.0 |
 | O25 | PDP 数量步进器（44px）与加购 CTA（52px）同排高度不一致；`.sf-buyrow` 只拉伸外框、内部三段仍 44px，且该组合类未文档化且零消费者。页面用 `.m-row` 手搓，六门全绿仍可出厂 | **已裁定并修复（v1.7 补丁）**：`.sf-buyrow` 把外框与三个子控件一起对齐到 `--m-btn-h-cta`；PDP 改用该组合类；`storefront/11` 与 `components/18` 补契约；a11y 门新增计算高度断言 | 购买箱 / 同排基线 | 已关闭 |
+| O-新1 | 演示购物车种子改为显式触发（`[Pending Legal Review]`） | 未定；`site.js:181-188` 空存储即写入 2 件商品，与 HC-09 冲突；Gate B 改为仅 `?demo=1` 或空车态按钮触发，法务口径待审 | 全部 47 页徽标与购物车抽屉 | Gate B · 待法务 |
+| O-新2 | `--m-bg-editorial` 消费 `--m-paper-warm` | 已裁定（Gate B · D-5）：新增语义令牌 `--m-bg-editorial`（系统默认 = `--m-bg-inset`），Still House 覆盖为 `--m-paper-warm`，用于叙事带 | Tier 2 Axis 2 表面色温 | 已关闭 |
+| O-新3 | Journal sticky TOC + 阅读进度已实现（Gate B） | 已实现（Gate B · D-6）：`journal/imperfect-glaze` 加载 `.sf-progress` 与 sticky `.sf-toc` | Journal 原型 | 已关闭 |
+| O-新4 | `--m-card-grid-cols` / `--m-swatch-color` 仍为组件旋钮 | 维持：带 fallback 的组件旋钮，未提升为全局 token（需规范提案） | 组件层 token | v2.0 |
 
 ## v2.0 方向登记（计划 5.1–5.6，只定契约与顺序，不在 v1.7 实施）
 

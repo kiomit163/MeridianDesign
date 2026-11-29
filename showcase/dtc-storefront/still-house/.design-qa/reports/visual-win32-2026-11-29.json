@@ -10,13 +10,19 @@
   "pages": 10,
   "shots": 30,
   "failed": 0,
+  "quantified_failures": 0,
+  "quantified_notes": 21,
   "results": [
     {
       "page": "index.html",
       "width": 375,
       "name": "index--375.png",
       "width_px": 375,
-      "height_px": 7238,
+      "height_px": 7339,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -26,7 +32,11 @@
       "width": 768,
       "name": "index--768.png",
       "width_px": 768,
-      "height_px": 8327,
+      "height_px": 8403,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -36,7 +46,11 @@
       "width": 1440,
       "name": "index--1440.png",
       "width_px": 1440,
-      "height_px": 5455,
+      "height_px": 5479,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -46,7 +60,13 @@
       "width": 375,
       "name": "shop--375.png",
       "width_px": 375,
-      "height_px": 4065,
+      "height_px": 4290,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -56,7 +76,13 @@
       "width": 768,
       "name": "shop--768.png",
       "width_px": 768,
-      "height_px": 3599,
+      "height_px": 3700,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -66,7 +92,13 @@
       "width": 1440,
       "name": "shop--1440.png",
       "width_px": 1440,
-      "height_px": 2669,
+      "height_px": 2746,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -76,7 +108,13 @@
       "width": 375,
       "name": "shop-tableware--375.png",
       "width_px": 375,
-      "height_px": 3072,
+      "height_px": 3243,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -86,7 +124,13 @@
       "width": 768,
       "name": "shop-tableware--768.png",
       "width_px": 768,
-      "height_px": 2476,
+      "height_px": 2524,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -96,7 +140,13 @@
       "width": 1440,
       "name": "shop-tableware--1440.png",
       "width_px": 1440,
-      "height_px": 2604,
+      "height_px": 2652,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -106,7 +156,11 @@
       "width": 375,
       "name": "products-arden-carafe--375.png",
       "width_px": 375,
-      "height_px": 5370,
+      "height_px": 5456,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -116,7 +170,11 @@
       "width": 768,
       "name": "products-arden-carafe--768.png",
       "width_px": 768,
-      "height_px": 4886,
+      "height_px": 4910,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -126,7 +184,11 @@
       "width": 1440,
       "name": "products-arden-carafe--1440.png",
       "width_px": 1440,
-      "height_px": 3624,
+      "height_px": 3727,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -136,7 +198,11 @@
       "width": 375,
       "name": "products-sable-mug--375.png",
       "width_px": 375,
-      "height_px": 5039,
+      "height_px": 5169,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -146,7 +212,11 @@
       "width": 768,
       "name": "products-sable-mug--768.png",
       "width_px": 768,
-      "height_px": 4622,
+      "height_px": 4646,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -156,7 +226,11 @@
       "width": 1440,
       "name": "products-sable-mug--1440.png",
       "width_px": 1440,
-      "height_px": 3411,
+      "height_px": 3488,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -166,7 +240,13 @@
       "width": 375,
       "name": "search--375.png",
       "width_px": 375,
-      "height_px": 5086,
+      "height_px": 5441,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -176,7 +256,13 @@
       "width": 768,
       "name": "search--768.png",
       "width_px": 768,
-      "height_px": 4530,
+      "height_px": 4707,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -186,7 +272,13 @@
       "width": 1440,
       "name": "search--1440.png",
       "width_px": 1440,
-      "height_px": 3939,
+      "height_px": 4035,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -196,7 +288,13 @@
       "width": 375,
       "name": "cart--375.png",
       "width_px": 375,
-      "height_px": 3311,
+      "height_px": 3394,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -206,7 +304,13 @@
       "width": 768,
       "name": "cart--768.png",
       "width_px": 768,
-      "height_px": 3012,
+      "height_px": 3044,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -216,7 +320,13 @@
       "width": 1440,
       "name": "cart--1440.png",
       "width_px": 1440,
-      "height_px": 2114,
+      "height_px": 2122,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -227,6 +337,12 @@
       "name": "checkout--375.png",
       "width_px": 375,
       "height_px": 2796,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -237,6 +353,12 @@
       "name": "checkout--768.png",
       "width_px": 768,
       "height_px": 2230,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -247,6 +369,12 @@
       "name": "checkout--1440.png",
       "width_px": 1440,
       "height_px": 1678,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -257,6 +385,12 @@
       "name": "journal-imperfect-glaze--375.png",
       "width_px": 375,
       "height_px": 4135,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -267,6 +401,12 @@
       "name": "journal-imperfect-glaze--768.png",
       "width_px": 768,
       "height_px": 3296,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -277,6 +417,12 @@
       "name": "journal-imperfect-glaze--1440.png",
       "width_px": 1440,
       "height_px": 3716,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -287,6 +433,12 @@
       "name": "404--375.png",
       "width_px": 375,
       "height_px": 1770,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -297,6 +449,12 @@
       "name": "404--768.png",
       "width_px": 768,
       "height_px": 1622,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"
@@ -307,6 +465,12 @@
       "name": "404--1440.png",
       "width_px": 1440,
       "height_px": 1148,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
       "changed_px": 0,
       "ratio": 0,
       "result": "pass"

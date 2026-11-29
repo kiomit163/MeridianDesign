@@ -20,6 +20,13 @@
 | `--m-duration-450` | 450ms | 大面积内容过渡 |
 | `--m-duration-600` | 600ms | 仅前台表达性（hero 元素浮现、区块级） |
 
+### 阶梯与周期令牌
+
+| Token | 值 | 用途 | 反例 |
+|---|---|---|---|
+| `--m-stagger-step` | 60ms | 入场阶梯步长；`.rv-N { animation-delay: calc(var(--m-stagger-step) * N) }` | 交互反馈（应用 `--m-duration-150`） |
+| `--m-duration-shimmer` | 1500ms | 骨架 shimmer 周期 | 任何入场动效 |
+
 ### 缓动
 
 | Token | 值 | 用途 |

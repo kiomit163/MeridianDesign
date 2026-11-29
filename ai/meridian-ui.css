@@ -1,5 +1,5 @@
 /* ============================================================================
-   MERIDIAN UI — 参考组件库 v1.6.0（components/18-component-contracts.md 的 CSS 实现）
+   MERIDIAN UI — 参考组件库 v1.7.0（components/18-component-contracts.md 的 CSS 实现）
    依赖: ai/tokens.css（必须先引入）
    约定: 第三方钱包品牌锁定色位于 ai/brand-tokens.css（品牌插槽），本文件只消费 var()。
    ============================================================================ */
@@ -784,3 +784,11 @@ table.m-sr-only { table-layout: fixed; max-width: 1px; }
 .m-grid-kpi { display: grid; grid-template-columns: 1fr; gap: var(--m-space-4); }
 @media (min-width:768px) { .m-grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width:1280px) { .m-grid-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+@media (max-width: 480px) {
+  .m-tool--square,
+  .m-chip,
+  .m-tab,
+  .m-tag { min-height: var(--m-touch-min); }
+  .m-tool--square { min-width: var(--m-touch-min); }
+}

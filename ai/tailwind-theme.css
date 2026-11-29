@@ -41,6 +41,8 @@
   --text-display--line-height: var(--m-leading-display);
   --text-display--letter-spacing: var(--m-tracking-tightest);
   --text-display--font-weight: var(--m-weight-bold);
+  --tracking-wide: var(--m-tracking-wide);
+  --tracking-wider: var(--m-tracking-wider);
 
   /* Surfaces */
   --color-page: var(--m-bg-page);
@@ -49,6 +51,7 @@
   --color-surface-selected: var(--m-bg-surface-selected);
   --color-inset: var(--m-bg-inset);
   --color-band: var(--m-bg-band);
+  --color-editorial: var(--m-bg-editorial);
   --color-chrome: var(--m-bg-chrome);
   --color-chrome-hover: var(--m-bg-chrome-hover);
   --color-chrome-selected: var(--m-bg-chrome-selected);
@@ -130,6 +133,11 @@
   --shadow-e2: var(--m-shadow-e2);
   --shadow-e3: var(--m-shadow-e3);
   --shadow-e4: var(--m-shadow-e4);
+
+  /* Motion */
+  --stagger-step: var(--m-stagger-step);
+  --duration-shimmer: var(--m-duration-shimmer);
+  --spacing-touch-min: var(--m-touch-min);
 
   /* Container */
   --container-storefront: var(--m-container-storefront);

@@ -42,9 +42,9 @@
     <a class="sf-brand sf-brand--still" href="../../index.html" aria-label="Still House, home">STILL HOUSE</a>
     <nav class="sf-nav" aria-label="Main"><a href="../../shop/index.html">Shop</a><a href="../../collections/index.html">Collections</a><a href="../../journal/index.html">Journal</a><a href="../../about/index.html">About</a></nav>
     <div class="sf-actions sf-tools">
-      <button class="m-tool m-tool--square" type="button" aria-label="Search" data-open-search><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+      <button aria-expanded="false" aria-controls="search-panel" class="m-tool m-tool--square" type="button" aria-label="Search" data-open-search><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
       <a class="m-tool m-tool--square" href="../../account/login/index.html" aria-label="Account"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
-      <button class="m-tool m-tool--square sf-cart-trigger" type="button" aria-label="Cart, 0 items" data-open-cart>
+      <button aria-expanded="false" aria-controls="cart-drawer" class="m-tool m-tool--square sf-cart-trigger" type="button" aria-label="Cart, 0 items" data-open-cart>
         <svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="sf-cart-count" data-cart-count hidden>0</span>
       </button>
       <button class="m-tool m-tool--square sf-burger" type="button" aria-label="Menu" aria-expanded="false" data-open-nav><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -70,7 +70,7 @@
     </div>
   </div>
 </div>
-<div class="sf-searchpanel" data-searchpanel role="dialog" aria-modal="true" aria-label="Search" hidden>
+<div class="sf-searchpanel" id="search-panel" data-searchpanel role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="sf-searchpanel__inner">
     <div class="sf-searchpanel__head">
       <span class="sf-eyebrow">Search</span>
@@ -243,7 +243,7 @@
   </div>
 </footer>
 <div class="m-scrim" data-scrim hidden></div>
-<aside class="m-drawer sf-drawer2" data-cartdrawer role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">
+<aside class="m-drawer sf-drawer2" id="cart-drawer" hidden inert data-cartdrawer role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">
   <div class="m-drawer__header">
     <span data-drawer-title>Your cart (0)</span>
     <button class="m-tool m-tool--square" type="button" aria-label="Close cart" data-close-cart><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -265,6 +265,8 @@
       <p class="sf-h3">Nothing on the shelf yet.</p>
       <p class="sf-small">Objects you add stay here until you check out.</p>
       <a class="m-btn m-btn--primary m-btn--lg" href="../../shop/index.html">Shop all objects</a>
+      <button type="button" class="m-btn m-btn--secondary" data-demo-cart>Load demo cart</button>
+      <p class="sf-small">Demo data — not a real order.</p>
     </div>
   </div>
   <div class="m-drawer__footer" data-drawer-foot hidden>

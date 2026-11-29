@@ -179,14 +179,20 @@
     try { localStorage.setItem(STORE, JSON.stringify(items)); } catch (e) { /* storage blocked */ }
   }
   let cart = readCart();
-  if (!cart) {
-    // Demo seed: a two-item cart so the checkout path can be reviewed immediately.
+  function seedDemoCart() {
     cart = [
       { slug: "arden-carafe", name: "Arden Carafe", variant: "Clear", qty: 1, price: 6800, img: "sh-pdp-arden-01" },
       { slug: "sable-mug", name: "Sable Stoneware Mug", variant: "Chalk", qty: 1, price: 2800, img: "sh-prod-mug-01" },
     ];
     writeCart(cart);
+    renderCartUI();
   }
+  if ((!cart || !cart.length) && new URLSearchParams(location.search).get("demo") === "1") {
+    seedDemoCart();
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-demo-cart]")) seedDemoCart();
+  });
   const cartCount = () => cart.reduce((n, l) => n + l.qty, 0);
   const cartSubtotal = () => cart.reduce((n, l) => n + l.qty * l.price, 0);
 
@@ -338,18 +344,18 @@
     const foot = $("[data-drawer-foot]");
     if (lines) {
       lines.innerHTML = cart.map((l) => `
-        <div class="sf-drawerline" data-line="${esc(l.slug)}|${esc(l.variant)}">
-          <img src="${asset("img/" + esc(l.img) + "-400.jpg")}" width="72" height="90" alt="${esc(l.name)}" data-provenance="photograph" loading="lazy" decoding="async">
-          <div class="sf-drawerline__main">
-            <span class="sf-drawerline__top"><b>${esc(l.name)}</b><span class="sf-price">${money(l.price * l.qty)}</span></span>
+        <div class="sf-cartline" data-line="${esc(l.slug)}|${esc(l.variant)}">
+          <img src="${asset("img/" + esc(l.img) + "-400.jpg")}" width="96" height="120" alt="${esc(l.name)}" data-provenance="photograph" loading="lazy" decoding="async">
+          <div class="sf-cartline__main">
+            <span class="sf-cartline__title"><b>${esc(l.name)}</b><span class="sf-cartline__price">${money(l.price * l.qty)}</span></span>
             <span class="sf-small">${esc(l.variant)}</span>
-            <span class="sf-drawerline__foot">
-              <span class="m-stepper m-stepper--sm">
+            <span class="sf-cartline__tools">
+              <span class="m-stepper">
                 <button type="button" aria-label="Decrease quantity of ${esc(l.name)}" data-line-step="-1">−</button>
                 <input type="text" value="${l.qty}" aria-label="Quantity of ${esc(l.name)}" data-line-qty readonly>
                 <button type="button" aria-label="Increase quantity of ${esc(l.name)}" data-line-step="1">+</button>
               </span>
-              <button class="sf-line__rm" type="button" data-line-remove>Remove</button>
+              <button class="rm" type="button" data-line-remove aria-label="Remove ${esc(l.name)}">Remove</button>
             </span>
           </div>
         </div>`).join("");
@@ -364,23 +370,22 @@
     const pageEmpty = $("[data-cart-empty]");
     if (pageLines) {
       pageLines.innerHTML = cart.map((l) => `
-        <div class="sf-line" data-line="${esc(l.slug)}|${esc(l.variant)}">
-          <img src="${asset("img/" + esc(l.img) + "-400.jpg")}" width="400" height="500" alt="${esc(l.name)}" data-provenance="photograph" loading="lazy" decoding="async">
-          <div class="sf-line__main">
-            <span class="sf-line__title"><b>${esc(l.name)}</b></span>
-            <span class="sf-line__variant">${esc(l.variant)}</span>
-            <span class="sf-line__tools">
-              <span class="m-stepper m-stepper--sm">
+        <div class="sf-cartline" data-line="${esc(l.slug)}|${esc(l.variant)}">
+          <img src="${asset("img/" + esc(l.img) + "-400.jpg")}" width="96" height="120" alt="${esc(l.name)}" data-provenance="photograph" loading="lazy" decoding="async">
+          <div class="sf-cartline__main">
+            <span class="sf-cartline__title"><b>${esc(l.name)}</b><span class="sf-cartline__price">${money(l.price * l.qty)}</span></span>
+            <span class="sf-small">${esc(l.variant)}</span>
+            <span class="sf-cartline__tools">
+              <span class="m-stepper">
                 <button type="button" aria-label="Decrease quantity of ${esc(l.name)}" data-line-step="-1">−</button>
                 <input type="text" value="${l.qty}" aria-label="Quantity of ${esc(l.name)}" data-line-qty readonly>
                 <button type="button" aria-label="Increase quantity of ${esc(l.name)}" data-line-step="1">+</button>
               </span>
-              <button class="sf-line__rm" type="button" data-line-remove>Remove</button>
-              <span class="sf-line__dot" aria-hidden="true">·</span>
-              <button class="sf-line__rm" type="button" data-line-wish>Move to wishlist</button>
+              <button class="rm" type="button" data-line-remove aria-label="Remove ${esc(l.name)}">Remove</button>
+              <span aria-hidden="true">·</span>
+              <button class="rm" type="button" data-line-wish>Move to wishlist</button>
             </span>
           </div>
-          <span class="sf-line__price sf-price">${money(l.price * l.qty)}</span>
         </div>`).join("");
     }
     if (pageEmpty) pageEmpty.hidden = cart.length !== 0;
@@ -462,8 +467,10 @@
     if (!root) return;
     lastFocus = opts.returnFocus || document.activeElement;
     root.hidden = false;
+    root.inert = false;
     root.removeAttribute("aria-hidden");
     root.classList.add("is-open");
+    if (root.id) document.querySelectorAll(`[aria-controls="${root.id}"]`).forEach((t) => t.setAttribute("aria-expanded", "true"));
     lockScroll(true);
     const handler = trap(root);
     root.__trap = handler;
@@ -484,9 +491,10 @@
     if (!root) return;
     root.classList.remove("is-open");
     root.setAttribute("aria-hidden", "true");
+    if (root.id) document.querySelectorAll(`[aria-controls="${root.id}"]`).forEach((t) => t.setAttribute("aria-expanded", "false"));
     if (root.__trap) document.removeEventListener("keydown", root.__trap);
     if (root.__esc) document.removeEventListener("keydown", root.__esc);
-    setTimeout(() => { if (!root.classList.contains("is-open")) root.hidden = true; }, 320);
+    setTimeout(() => { if (!root.classList.contains("is-open")) { root.inert = true; root.hidden = true; } }, 320);
     lockScroll($$(".is-open[role='dialog'], .m-drawer.is-open, .sf-searchpanel.is-open").length > 0);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -789,7 +797,11 @@
     if (swatch) {
       e.preventDefault();
       const card = swatch.closest("[data-card]");
-      $$("[data-card-swatch]", card).forEach((b) => b.setAttribute("aria-pressed", String(b === swatch)));
+      $$("[data-card-swatch]", card).forEach((b) => {
+        const on = b === swatch;
+        b.setAttribute("aria-pressed", String(on));
+        b.classList.toggle("is-selected", on);
+      });
       const img = $("[data-primary]", card);
       if (img && CATALOG[swatch.dataset.slug]) {
         // Colour swatch switches the card image to the product's alternate frame.
@@ -1299,7 +1311,9 @@
         cb.checked = state[cb.dataset.facet].includes(cb.value);
       });
       $$("[data-color-facet]").forEach((b) => {
-        b.setAttribute("aria-pressed", String(state.color.includes(b.dataset.colorFacet)));
+        const on = state.color.includes(b.dataset.colorFacet);
+        b.setAttribute("aria-pressed", String(on));
+        b.classList.toggle("is-selected", on);
       });
       const sortEl = $("[data-sort]");
       if (sortEl) sortEl.value = state.sort;
@@ -1738,8 +1752,10 @@
     }
     $$("[data-card-swatch]", card).forEach((sw) => {
       const v = variantOf(card.dataset.card, sw.dataset.color);
+      sw.classList.toggle("is-selected", sw.getAttribute("aria-pressed") === "true");
       if (v && v.stock <= 0) {
         sw.setAttribute("aria-disabled", "true");
+        sw.classList.add("is-oos");
         sw.title = `${sw.dataset.color} — sold out`;
       }
     });
@@ -1788,4 +1804,15 @@
     localizeDelivery();
   });
   renderSearchResults("");
+
+  const readBar = document.querySelector(".sf-progress");
+  if (readBar) {
+    const update = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      readBar.style.setProperty("--m-read-progress", max > 0 ? String(Math.min(1, h.scrollTop / max)) : "0");
+    };
+    addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    update();
+  }
 })();

@@ -1,5 +1,5 @@
 /* ============================================================================
-   MERIDIAN DESIGN SYSTEM — Design Tokens v1.6.0
+   MERIDIAN DESIGN SYSTEM — Design Tokens v1.7.0
    面向欧美市场的电商视觉设计规范 · 机器可读令牌层
    ----------------------------------------------------------------------------
    命名语法:  --m-{category}-{concept}(-{variant})(-{state})
@@ -192,6 +192,8 @@
   --m-weight-bold: 700;      /* 仅前台 display 使用 */
   --m-tracking-tight: -0.02em;
   --m-tracking-tightest: -0.035em;
+  --m-tracking-wide: 0.02em;
+  --m-tracking-wider: 0.06em;
 
   /* ---- Spacing primitives（4px 基数，编号 = px/4，Tailwind 兼容） ---- */
   --m-space-0: 0;
@@ -240,6 +242,8 @@
   --m-duration-300: 300ms;  /* 抽屉/弹层进入 */
   --m-duration-450: 450ms;  /* 大面积过渡、页面区块 */
   --m-duration-600: 600ms;  /* 仅前台表达性动效 */
+  --m-stagger-step: 60ms;
+  --m-duration-shimmer: 1500ms;
   --m-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --m-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
   --m-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
@@ -303,6 +307,7 @@
   --m-bg-surface-selected: light-dark(var(--m-ink-3), #232935);
   --m-bg-inset: light-dark(var(--m-ink-2), #0B0E12);          /* 输入框、次级面板内衬 */
   --m-bg-band: light-dark(var(--m-ink-2), #10141A);           /* 前台区块交替底色 */
+  --m-bg-editorial: var(--m-bg-inset);
   --m-bg-scrim: light-dark(rgb(15 18 24 / 0.48), rgb(0 0 0 / 0.6));    /* 弹层遮罩 */
   --m-bg-chrome: light-dark(#FFFFFF, #0F1216);                /* 前台：顶栏与页面同色（导航融入内容，时尚站惯例） */
   --m-bg-chrome-hover: light-dark(var(--m-ink-2), #1A1F27);
@@ -606,6 +611,7 @@
   --m-btn-h-md: 2.25rem;
   --m-btn-h-lg: 2.75rem;
   --m-btn-h-cta: 3.25rem;
+  --m-touch-min: 2.75rem;
   --m-btn-px-sm: var(--m-space-3);
   --m-btn-px-md: var(--m-space-4);
   --m-btn-px-lg: var(--m-space-5);
@@ -958,6 +964,10 @@
   :root, .stage-storefront, .stage-admin {
     --m-input-font: 1rem;
     --m-input-h: 2.75rem;
+    --m-btn-h-sm: var(--m-touch-min);
+    --m-btn-h-md: var(--m-touch-min);
+    --m-tool-h: var(--m-touch-min);
+    --m-tool-h-sm: var(--m-touch-min);
   }
 }
 

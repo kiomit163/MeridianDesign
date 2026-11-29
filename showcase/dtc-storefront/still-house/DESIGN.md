@@ -1,7 +1,7 @@
 # Still House × Meridian v1.7 · 本地设计契约
 
-> 状态：**approved**（2026-11-29）：win32 v3 + linux v2 为当前批准基线（v1/v2 历史已签）。
-> 见 `reports/refine-2026-11-29/APPROVAL.md`；v1 归档于 `screenshots/approved-v1/`、`approved-linux-v1/`。
+> 状态：**approved**（2026-11-29）：win32 v4 + linux v2 为当前批准基线（v1/v2/v3 历史已签；win32 v4 = Gate B 停点 3 签字，2026-11-29）；linux v3 待 Linux/CI 环境。
+> 见 `reports/refine-2026-11-29/APPROVAL.md`；v1 归档于 `screenshots/approved-v1/`、`approved-linux-v1/`；v3 归档于 `reports/gate-b-2026-11-29/screenshots/approved-v3/`。
 > 上级规范：`ai/AGENTS.md` → `ai/tokens.css` → `docs/01–08/10` → `components/18`。
 > 本文件只登记“样张为什么这样落地”，不覆盖上级规范。
 
@@ -56,7 +56,7 @@ fonts.css
 | `sf-trustline2` | `sf-trustline` | 单行三承诺 | 保留；文案同源 |
 | `sf-drawer2` / `sf-confirm2` | `sf-drawer` / `sf-confirm` | 页面编排 | 保留 |
 | `sf-post2` / `sf-pagehead2` / `sf-toolbar2` | 无直接源件 | 编辑化版式 | 登记为品牌形态 |
-| `sf-cartline`（源层） | — | 样张购物车行尚未挂源组件 | **W3 改挂** |
+| `sf-cartline`（源层） | — | 已接入购物车页与抽屉（Gate B） | 见 components/18 §sf-cartline |
 
 **判定口径**：`*2` 若成为“同一组件另一种长相”且无品牌理由，必须收敛；本次全部登记了理由与独立状态。
 
@@ -107,6 +107,17 @@ FACET_INDEX = derive(CATALOG)                 // PLP 从卡片 dataset 派生，
 ## 10. 已知偏差与延后项
 
 - `*2` 组件未与源层合并（登记为品牌形态）。
-- 115 个 `sf-` 死类为基线；只降不升。
+- 119 个 `sf-` 死类为基线；只降不升。
 - `--m-card-grid-cols` / `--m-swatch-color` 为带 fallback 的组件旋钮，未提升为全局 token（需规范提案）。
-- 视觉基线：win32 v3 与 linux v2 为当前批准基线（2026-11-29）；CI Ubuntu 首跑需与 linux v2 对比。
+- 视觉基线：win32 v4（Gate B 停点 3 签字）与 linux v2 为当前批准基线（2026-11-29）；linux v3 待 Linux/CI 环境；CI Ubuntu 首跑需与 linux v2 对比。
+
+## 11. Tier-2 实例化（Still House）
+
+| Tier-2 轴 | Still House 取值 | 落点 |
+|---|---|---|
+| 字体性格 | 衬线 display（Fraunces）+ Inter | `--m-font-display` |
+| 表面色温 | 暖纸 `#F7F4EE` | `--m-bg-editorial`（叙事带） |
+| 圆角 | 默认 8 | `--m-radius` |
+| 动效性格 | 默认 | `--m-duration-*` |
+| 密度 | 默认 | `--m-space-*` |
+| 品牌色 | 松绿 / 陶土 / 燕麦 / 墨 | `brand-still-house.css:20-26`（唯一裸色槽） |

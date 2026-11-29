@@ -304,6 +304,79 @@ try {
     must(r.chips > 0, "chip not rendered");
   });
 
+  /* 11 · closed layers, tab walk, sticky occlusion */
+  const Q1 = `(() => {
+    const sel = '[role="dialog"], .sf-drawer2, .sf-filterdrawer, .sf-lightbox, .sf-mobilenav, .sf-searchpanel';
+    const out = [];
+    for (const el of document.querySelectorAll(sel)) {
+      const closed = el.hidden || el.inert || el.getAttribute("aria-hidden") === "true";
+      if (!closed) continue;
+      const cs = getComputedStyle(el);
+      const painted = cs.display !== "none" && cs.visibility !== "hidden" && Number(cs.opacity) > 0;
+      if (painted) out.push({ kind: "PaintedWhileClosed", cls: String(el.className) });
+      const focusables = el.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])').length;
+      if (!(el.hidden || el.inert) && focusables > 0) out.push({ kind: "FocusableWhileClosed", cls: String(el.className), focusables });
+    }
+    return out;
+  })()`;
+  await cdp.viewport(1440, 900);
+  await cdp.navigate(BASE + "shop/index.html");
+  await check("layers", "closed layers are not painted or focusable (Q-1)", async () => {
+    const out = await ev(Q1);
+    must(out.length === 0, JSON.stringify(out));
+  });
+  await cdp.navigate(BASE + "products/arden-carafe/index.html");
+  await check("layers", "PDP lightbox closed state (Q-1)", async () => {
+    const out = await ev(Q1);
+    must(out.length === 0, JSON.stringify(out));
+  });
+  await cdp.navigate(BASE + "shop/index.html");
+  await check("layers", "Tab walk never enters a closed layer", async () => {
+    for (let i = 0; i < 80; i++) {
+      await cdp.press("Tab");
+      const hit = await ev(`(() => {
+        const a = document.activeElement;
+        if (!a || a === document.body) return null;
+        const layer = a.closest('[role="dialog"], .sf-drawer2, .sf-filterdrawer, .sf-lightbox, .sf-mobilenav, .sf-searchpanel');
+        if (!layer) return null;
+        const closed = layer.hidden || layer.inert || layer.getAttribute("aria-hidden") === "true";
+        return closed ? String(layer.className) : null;
+      })()`);
+      must(!hit, `focus entered closed layer: ${hit} (tab ${i + 1})`);
+    }
+  });
+
+  const Q2 = `(() => {
+    const f = document.activeElement;
+    if (!f || f === document.body) return [];
+    const r = f.getBoundingClientRect();
+    const out = [];
+    for (const b of document.querySelectorAll(".sf-header, .sf-copaybar, .sf-sticky-atc2")) {
+      const cs = getComputedStyle(b);
+      if (cs.position !== "sticky" && cs.position !== "fixed") continue;
+      const br = b.getBoundingClientRect();
+      if (br.height > 0 && !(r.bottom <= br.top || r.top >= br.bottom)) out.push({ kind: "FocusObscured", bar: b.className, focus: f.className });
+    }
+    return out;
+  })()`;
+  await cdp.viewport(375, 800);
+  await cdp.navigate(BASE + "checkout/index.html");
+  await check("sticky", "focused checkout field is not obscured (Q-2)", async () => {
+    const ok = await ev(`(() => { const el = document.querySelector('main input:not([type="hidden"]), main select, main textarea'); if (!el) return false; el.focus(); return true; })()`);
+    must(ok, "no focusable form field");
+    await sleep(100);
+    const out = await ev(Q2);
+    must(out.length === 0, JSON.stringify(out));
+  });
+  await cdp.viewport(1440, 900);
+  await cdp.navigate(BASE + "journal/imperfect-glaze/index.html");
+  await check("sticky", "journal anchor jump leaves focus unobscured (Q-2)", async () => {
+    await ev(`location.hash = "#main"`);
+    await sleep(150);
+    const out = await ev(Q2);
+    must(out.length === 0, JSON.stringify(out));
+  });
+
   /* 10 · mobile nav + filter drawer */
   await cdp.viewport(375, 800);
   await cdp.navigate(BASE + "index.html");

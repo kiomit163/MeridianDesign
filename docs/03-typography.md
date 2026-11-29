@@ -114,6 +114,15 @@
 7. **多语言**：德语 +35% 文本膨胀 → 按钮/标签永不定宽（`w-fit` / auto），标题容器禁止固定高度；中文/西文混排只用 `lang` 属性控制。
 8. **层级兜底**：当不确定层级时，优先"字号降一级 + fg-muted"，而不是加粗——加粗是稀缺资源。
 
+### 4.1 字距令牌
+
+| Token | 值 | 用途 |
+|---|---|---|
+| `--m-tracking-wide` | 0.02em | 元信息与数字标签的正字距 |
+| `--m-tracking-wider` | 0.06em | 全大写 eyebrow/kicker |
+
+数字等宽选择器：`.sf-price, [data-price], .sf-cartline__price, .sf-summary__total, .sf-summary__row .v, .sf-reviews2__score .big, [data-numeric="tabular"]`；`[data-price]` 仅对可见文本含数字的元素生效。
+
 ## 五、价格排版（商务核心场景）
 
 | 元素 | 规格 |

@@ -91,3 +91,10 @@ AU: address1 suburb state(_select_) postcode(4)
 | 1.4.0 | ar | VoiceOver / Safari | 同上 + RTL 连写 | 待填 | — | — |
 
 **为什么语音不能进 CI**：语音由 AT 与操作系统合成，受语音包、标点停顿、厂商策略影响；同一 AX 树在 NVDA/JAWS/VoiceOver 上的输出并不一致。可自动化的边界是 AX 树（`npm run ax`）与语义/焦点顺序（`npm run behavior`），语音层保留受控人工核对并留档。
+
+## 验证口径（v1.7.0）
+
+- 320px 视口无横向滚动（Rule-0）。
+- 200% 文本缩放：以 720px 视口模拟 1440 设计稿 @200%，无横向滚动且主 CTA 可达。
+- 文案膨胀：de-DE +35%、fr-FR +20% 膨胀串下 Rule-0 成立；按钮文案不截断。
+- 所有法务相关声明（已验证购买、保证、合规、库存/折扣表述）标 `[Pending Legal Review]`，未过审不得出厂。

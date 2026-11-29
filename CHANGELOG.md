@@ -615,3 +615,29 @@
 
 ### Added
 - Meridian v1.0.0：三层 token（primitive → semantic → component）、双舞台规范、22 个组件契约、`ai/` 机器层
+
+## 1.7.0 — 2026-11-29
+
+Gate B 执行完成（依据 Gate A 报告 2026-11-29 与 PROTOCOL-V2）。
+
+### 决策（D-1…D-8）
+
+- D-1 演示购物车种子改为显式触发（`?demo=1` / 空车态按钮）；`[Pending Legal Review]`
+- D-2 CF-09 / CF-11 / CF-12 修复 + 基线重签（win32 v4 / linux v3，待签字）
+- D-3 触控：移动（≤480）全部可交互控件 ≥44×44；桌面密集辅助 ≥24
+- D-4 版本统一 v1.7.0
+- D-5 `--m-bg-editorial` 消费 `--m-paper-warm`
+- D-6 筛选组保留原生 `<details>/<summary>`；Journal sticky TOC + 阅读进度；字距归并 2 档
+- D-7 以协议 §8.4 代码为门禁，不放宽
+- D-8 `*2` 九组登记为正式变体；`sf-cartline` 接入购物车
+
+### 变更（Gate B 任务）
+
+- B1 哲学 / 艺术方向 / 三层架构
+- B2 领域规范（docs + AGENTS.md）
+- B3 组件契约（components/18）
+- B4 令牌 / 版本 / vendored 同步
+- B5 局部契约 + 跨品牌实证
+- B6 源层 CSS → vendored → Still House CSS
+- B7 七个代表页 + 连带机械改动
+- B8 QA 与文档

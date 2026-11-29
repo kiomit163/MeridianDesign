@@ -6,9 +6,9 @@ version: 1
 root: showcase/dtc-storefront/still-house
 approved:
   date: 2026-11-29
-  scope: win32 v3 + linux v2 (current); v1/v2/linux-v1 historical (10 pages x 3 viewports = 30 shots each)
+  scope: win32 v4 + linux v2 (current); v1/v2/v3/linux-v1 historical (10 pages x 3 viewports = 30 shots each)
   manifests:
-    win32_v3: reports/refine-2026-11-29/baseline-sha256-v3.txt
+    win32_v4: reports/gate-b-2026-11-29/baseline-candidate/win32.sha256
     linux_v2: reports/refine-2026-11-29/baseline-sha256-linux-v2.txt
     win32_v2_historical: reports/refine-2026-11-29/baseline-sha256-v2.txt
     linux_v1_historical: reports/refine-2026-11-29/baseline-sha256-linux-v1.txt
@@ -16,6 +16,8 @@ approved:
   archived_v1: reports/refine-2026-11-29/screenshots/approved-v1
   archived_linux_v1: reports/refine-2026-11-29/screenshots/approved-linux-v1
   linux_note: generated in Docker Debian + Chromium 156; compare on first CI Ubuntu run
+
+demo_policy: "cart seed only with ?demo=1 or empty-cart button"
 
 static:
   command: node ai/selfcheck/showcase-static.mjs --root showcase/dtc-storefront/still-house --json
@@ -31,6 +33,7 @@ static:
   allow:
     meta_theme_color: true                 # brand value; meta cannot use var()
     brand_slot_raw_colours: true
+    favicon_data_uri_raw_hex: 44 pages, allowed (SVG data URI cannot use var())
   dead_class_baseline: showcase/dtc-storefront/still-house/dead-classes-baseline.json
   thresholds:
     duplicate_ids: 0
@@ -112,3 +115,75 @@ behavior:
     - checkout_errors_and_focus
     - gallery_lightbox_keys
     - mobile_nav_and_filter_drawer
+
+states:
+  # B8-5：状态清单 + 触发动作；截图接入未实现（Gate B 降级），行为断言映射见报告 §5。
+  pages:
+    - route: index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: hover
+          trigger: "pointer over product card CTA"
+        - name: focus-visible
+          trigger: "Tab to primary CTA"
+        - name: reduced-motion
+          trigger: "emulate prefers-reduced-motion: reduce"
+    - route: shop/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: filter-drawer-open
+          trigger: "click [data-open-filters]"
+        - name: filter-selected
+          trigger: "check a facet + select a colour"
+        - name: sort-active
+          trigger: "change [data-sort]"
+        - name: empty-results
+          trigger: "select facets with zero matches"
+    - route: products/arden-carafe/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: variant-selected
+          trigger: "click a colour swatch"
+        - name: out-of-stock
+          trigger: "select a sold-out variant"
+        - name: long-title
+          trigger: "inject 2x title length"
+        - name: accordion-expanded
+          trigger: "toggle details/summary"
+    - route: cart/index.html
+      states:
+        - name: populated
+          trigger: "seed fixed cart fixture"
+        - name: empty-cart
+          trigger: "clear cart"
+        - name: quantity-updating
+          trigger: "click stepper +"
+        - name: item-removing
+          trigger: "click Remove"
+    - route: checkout/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: field-focus
+          trigger: "focus first input"
+        - name: inline-validation-error
+          trigger: "submit empty"
+        - name: submitting-loading
+          trigger: "submit valid form"
+        - name: mobile-summary-expanded
+          trigger: "open order summary at 375"
+    - route: journal/imperfect-glaze/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: pull-quote
+          trigger: "scroll to blockquote"
+        - name: focus-visible
+          trigger: "Tab to TOC link"
+    - route: legal/terms/index.html
+      states:
+        - name: default
+          trigger: "load"

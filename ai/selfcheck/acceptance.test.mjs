@@ -22,14 +22,15 @@ test("A3: 三模式一致非零退出", () => {
 });
 
 // A11: 版本戳七源一致（README / tokens.json / tokens.css / meridian-ui.css / design-system.html / package.json / CHANGELOG）
-test("A11: 版本戳 v1.6.0 七源一致（版本常量随每次发布同步更新，见 spec R-31）", () => {
-  assert.ok(readFileSync("README.md", "utf8").includes("v1.6.0"));
-  assert.equal(JSON.parse(readFileSync("ai/tokens.json", "utf8")).$version, "1.6.0");
-  assert.match(readFileSync("ai/tokens.css", "utf8"), /Design Tokens v1\.6\.0/);
-  assert.match(readFileSync("ai/meridian-ui.css", "utf8"), /参考组件库 v1\.6\.0/);
-  assert.ok(readFileSync("design-system.html", "utf8").includes("Design System v1.6.0"));
-  assert.equal(JSON.parse(readFileSync("package.json", "utf8")).version, "1.6.0");
-  assert.ok(readFileSync("CHANGELOG.md", "utf8").includes("## 1.6.0"));
+test("A11: 版本戳 v1.7.0 七源一致（版本常量随每次发布同步更新，见 spec R-31）", () => {
+  assert.ok(readFileSync("README.md", "utf8").includes("v1.7.0"));
+  assert.equal(JSON.parse(readFileSync("ai/tokens.json", "utf8")).$version, "1.7.0");
+  assert.match(readFileSync("ai/tokens.css", "utf8"), /Design Tokens v1\.7\.0/);
+  assert.match(readFileSync("ai/meridian-ui.css", "utf8"), /参考组件库 v1\.7\.0/);
+  assert.ok(readFileSync("design-system.html", "utf8").includes("Design System v1.7.0"));
+  assert.ok(readFileSync("design-system.html", "utf8").includes("Meridian Design System v1.7.0"));
+  assert.equal(JSON.parse(readFileSync("package.json", "utf8")).version, "1.7.0");
+  assert.ok(readFileSync("CHANGELOG.md", "utf8").includes("## 1.7.0"));
 });
 
 // 字阶与圆角菜单与 tokens.json 一致

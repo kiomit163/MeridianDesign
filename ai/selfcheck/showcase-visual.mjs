@@ -11,6 +11,8 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync
 import { join, resolve, dirname } from "node:path";
 import { inflateSync, deflateSync } from "node:zlib";
 import { launch, root as REPO, sleep } from "./lib/cdp.mjs";
+import { parseQaYaml } from "./lib/qa-yaml.mjs";
+import { runQuantifiedAestheticAssertions } from "./lib/quantified-aesthetic.mjs";
 
 const argv = process.argv.slice(2);
 const has = (f) => argv.includes(f);
@@ -22,20 +24,17 @@ const opt = (name, fallback) => {
 const MODE = has("--update") ? "update" : has("--check") ? "check" : "update";
 const ROOT = resolve(opt("--root", join(REPO, "showcase/dtc-storefront/still-house")));
 const OUT = resolve(opt("--out", join(ROOT, ".design-qa")));
-const VIEWPORTS = opt("--viewports", "375,768,1440").split(",").map(Number).filter(Boolean);
-const THRESHOLD = Number(opt("--threshold", "0.001"));
-const PAGES = (opt("--pages", "") || [
-  "index.html",
-  "shop/index.html",
-  "shop/tableware/index.html",
-  "products/arden-carafe/index.html",
-  "products/sable-mug/index.html",
-  "search/index.html",
-  "cart/index.html",
-  "checkout/index.html",
-  "journal/imperfect-glaze/index.html",
-  "404.html",
-].join(",")).split(",").filter(Boolean);
+const QA_PATH = resolve(REPO, "showcase/dtc-storefront/still-house/design.qa.yaml");
+const QA_VISUAL = parseQaYaml(readFileSync(QA_PATH, "utf8")).visual || {};
+const VIEWPORTS = opt("--viewports", (QA_VISUAL.viewports || [375, 768, 1440]).join(",")).split(",").map(Number).filter(Boolean);
+const THRESHOLD = Number(opt("--threshold", String(QA_VISUAL.threshold_ratio ?? 0.001)));
+const TOLERANCE = Number(opt("--tolerance", String(QA_VISUAL.tolerance_channel ?? 12)));
+const MASKS = QA_VISUAL.masks || ["[data-mask]", ".sf-delivery", "[data-delivery]"];
+const PAGES = (opt("--pages", "") || (QA_VISUAL.routes || []).join(",")).split(",").filter(Boolean);
+if (has("--help")) {
+  console.log(JSON.stringify({ source: QA_PATH, pages: PAGES, viewports: VIEWPORTS, threshold: THRESHOLD, tolerance: TOLERANCE, masks: MASKS }, null, 2));
+  process.exit(0);
+}
 
 const CART_FIXTURE = JSON.stringify([
   { slug: "arden-carafe", variant: "Clear", qty: 1, price: 6800, name: "Arden Carafe", img: "sh-pdp-arden-01" },
@@ -49,13 +48,22 @@ const STABILIZE = `
     '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}',
     'html{scroll-behavior:auto!important}',
     '::-webkit-scrollbar{display:none!important}',
-    '[data-mask],.sf-delivery,[data-delivery]{visibility:hidden!important}',
+    ${JSON.stringify(MASKS.join(",") + "{visibility:hidden!important}")},
   ].join('\\n');
   document.documentElement.appendChild(style);
 })();`;
 
 function slug(page) {
   return page.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/[\\/]+/g, "-") || "home";
+}
+function archetypeOf(page) {
+  if (page === "index.html") return "homepage";
+  if (page.startsWith("shop/") || page.startsWith("search/")) return "plp";
+  if (page.startsWith("products/")) return "pdp";
+  if (page.startsWith("cart/")) return "cart";
+  if (page.startsWith("checkout/")) return "checkout";
+  if (page.startsWith("journal/")) return "editorial";
+  return "utility";
 }
 
 /* ---------------------------------------------------------------- PNG --- */
@@ -234,12 +242,17 @@ try {
       writeFileSync(actualPath, png);
       const expectedPath = join(dirs.expected, name);
       const entry = { page, width, name, width_px: clip.width, height_px: clip.height };
+      entry.quantified = await runQuantifiedAestheticAssertions(cdp, { id: slug(page), archetype: archetypeOf(page) }, { width, height: 900 });
+      if (MODE === "check" && entry.quantified.violations.length) failed = true;
+      if (entry.quantified.violations.length) {
+        console.log(`quant-fail    ${name} · ${entry.quantified.violations.length} 项`);
+      }
 
       if (MODE === "update" || !existsSync(expectedPath)) {
         writeFileSync(expectedPath, png);
         entry.result = "baseline";
       } else {
-        const diff = diffPNG(decodePNG(readFileSync(expectedPath)), decodePNG(png));
+        const diff = diffPNG(decodePNG(readFileSync(expectedPath)), decodePNG(png), TOLERANCE);
         entry.changed_px = diff.changed;
         entry.ratio = Number(diff.ratio.toFixed(6));
         if (!diff.sameSize) {
@@ -269,6 +282,8 @@ const report = {
   pages: PAGES.length,
   shots: results.length,
   failed: results.filter((r) => r.result === "diff" || r.result === "size-mismatch").length,
+  quantified_failures: results.filter((r) => r.quantified?.violations?.length).length,
+  quantified_notes: results.filter((r) => r.quantified?.notes?.length).length,
   results,
 };
 writeFileSync(join(dirs.reports, `visual-${PLATFORM}-${new Date().toISOString().slice(0, 10)}.json`), JSON.stringify(report, null, 2));

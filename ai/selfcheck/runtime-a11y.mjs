@@ -193,6 +193,29 @@ try {
       console.log(`  [mobile-floor] PASS ${floor.n} 个输入件 ≥44px/16px（--m-input-h=${floor.tokenH}）`);
     }
 
+    /* 触控地板（D-3）：≤480 下所有可交互目标 ≥44×44；仅排除行内文本链接。
+       仅对 showcase 页执行——design-system.html 是演示层，不属于 B8-4 的验收面。 */
+    if (rel.startsWith("showcase/")) {
+    const touchAll = await cdp.evaluate(`(() => {
+      const sel = 'button, a[href], input, select, [role="button"], [data-touch-target]';
+      const els = [...document.querySelectorAll(sel)].filter(el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length);
+      const bad = [];
+      for (const el of els) {
+        const textLink = el.tagName === "A" && el.href && !/btn|button/i.test(String(el.className)) && el.getAttribute("role") !== "button" && !el.hasAttribute("data-touch-target");
+        if (textLink) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 44 || r.height < 44) bad.push((el.tagName + "." + String(el.className)).slice(0, 44) + " " + Math.round(r.width) + "×" + Math.round(r.height));
+      }
+      return { n: els.length, bad };
+    })()`);
+    if (touchAll.bad.length) {
+      failed = true;
+      console.log(`  [mobile-floor-all] FAIL n=${touchAll.n} 违规=${touchAll.bad.slice(0, 12).join(" | ")}${touchAll.bad.length > 12 ? " …" : ""}`);
+    } else {
+      console.log(`  [mobile-floor-all] PASS ${touchAll.n} 个可交互目标 ≥44×44（行内文本链接除外）`);
+    }
+    }
+
     /* 触控地板（O16）：`.m-size-pill` 承诺 44×44（docs/04 行内可点项）。09 与 design-system
        曾用内联 height:36px 顶掉——axe 的 2.5.8 只保 24px 底线，比自我承诺低 20px。 */
     const pills = await cdp.evaluate(`(() => {

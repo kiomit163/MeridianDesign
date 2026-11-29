@@ -48,9 +48,9 @@
     <a class="sf-brand sf-brand--still" href="../../index.html" aria-label="Still House, home">STILL HOUSE</a>
     <nav class="sf-nav" aria-label="Main"><a href="../../shop/index.html" aria-current="page">Shop</a><a href="../../collections/index.html">Collections</a><a href="../../journal/index.html">Journal</a><a href="../../about/index.html">About</a></nav>
     <div class="sf-actions sf-tools">
-      <button class="m-tool m-tool--square" type="button" aria-label="Search" data-open-search><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+      <button aria-expanded="false" aria-controls="search-panel" class="m-tool m-tool--square" type="button" aria-label="Search" data-open-search><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
       <a class="m-tool m-tool--square" href="../../account/login/index.html" aria-label="Account"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
-      <button class="m-tool m-tool--square sf-cart-trigger" type="button" aria-label="Cart, 0 items" data-open-cart>
+      <button aria-expanded="false" aria-controls="cart-drawer" class="m-tool m-tool--square sf-cart-trigger" type="button" aria-label="Cart, 0 items" data-open-cart>
         <svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="sf-cart-count" data-cart-count hidden>0</span>
       </button>
       <button class="m-tool m-tool--square sf-burger" type="button" aria-label="Menu" aria-expanded="false" data-open-nav><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -76,7 +76,7 @@
     </div>
   </div>
 </div>
-<div class="sf-searchpanel" data-searchpanel role="dialog" aria-modal="true" aria-label="Search" hidden>
+<div class="sf-searchpanel" id="search-panel" data-searchpanel role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="sf-searchpanel__inner">
     <div class="sf-searchpanel__head">
       <span class="sf-eyebrow">Search</span>
@@ -131,7 +131,7 @@
     </ol>
   </nav>
 
-  <div class="sf-pdp2">
+  <div data-grid="asymmetric" class="sf-pdp2">
     <div class="sf-gallery2">
       <div class="sf-gallery2__thumbs" role="group" aria-label="Product images">
         <button class="sf-gallery2__thumb" type="button" aria-current="true" data-thumb="0" aria-label="View image 1 of 3">
@@ -331,7 +331,7 @@
     <span class="sf-pcard2__rating"><span class="sf-stars" role="img" aria-label="4.7 out of 5 stars"><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg></span> 4.7 (128)</span>
     <div class="sf-pcard2__foot">
       <span class="sf-pcard2__price sf-price"><span>$68.00</span></span>
-      <div class="sf-pcard2__swatches" role="group" aria-label="Colour"><button type="button" style="--sw:var(--m-swatch-clear)" aria-label="Clear" aria-pressed="true" data-card-swatch data-slug="arden-carafe" data-color="Clear"></button><button type="button" style="--sw:var(--m-swatch-smoke)" aria-label="Smoke" aria-pressed="false" data-card-swatch data-slug="arden-carafe" data-color="Smoke"></button></div>
+      <div class="sf-pcard2__swatches" role="group" aria-label="Colour"><button class="m-swatch" type="button" style="--m-swatch-color: var(--m-swatch-clear)" aria-label="Clear" aria-pressed="true" data-card-swatch data-slug="arden-carafe" data-color="Clear"></button><button class="m-swatch" type="button" style="--m-swatch-color: var(--m-swatch-smoke)" aria-label="Smoke" aria-pressed="false" data-card-swatch data-slug="arden-carafe" data-color="Smoke"></button></div>
     </div>
   </div>
 </article><article class="sf-pcard2" data-card="ridge-dinner-plate">
@@ -351,7 +351,7 @@
     <span class="sf-pcard2__rating"><span class="sf-stars" role="img" aria-label="4.6 out of 5 stars"><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg></span> 4.6 (74)</span>
     <div class="sf-pcard2__foot">
       <span class="sf-pcard2__price sf-price"><span>$32.00</span></span>
-      <div class="sf-pcard2__swatches" role="group" aria-label="Colour"><button type="button" style="--sw:var(--m-swatch-oat)" aria-label="Oat" aria-pressed="true" data-card-swatch data-slug="ridge-dinner-plate" data-color="Oat"></button><button type="button" style="--sw:var(--m-swatch-moss)" aria-label="Moss" aria-pressed="false" data-card-swatch data-slug="ridge-dinner-plate" data-color="Moss"></button><button type="button" style="--sw:var(--m-swatch-chalk)" aria-label="Chalk" aria-pressed="false" data-card-swatch data-slug="ridge-dinner-plate" data-color="Chalk"></button></div>
+      <div class="sf-pcard2__swatches" role="group" aria-label="Colour"><button class="m-swatch" type="button" style="--m-swatch-color: var(--m-swatch-oat)" aria-label="Oat" aria-pressed="true" data-card-swatch data-slug="ridge-dinner-plate" data-color="Oat"></button><button class="m-swatch" type="button" style="--m-swatch-color: var(--m-swatch-moss)" aria-label="Moss" aria-pressed="false" data-card-swatch data-slug="ridge-dinner-plate" data-color="Moss"></button><button class="m-swatch" type="button" style="--m-swatch-color: var(--m-swatch-chalk)" aria-label="Chalk" aria-pressed="false" data-card-swatch data-slug="ridge-dinner-plate" data-color="Chalk"></button></div>
     </div>
   </div>
 </article><article class="sf-pcard2" data-card="ridge-plate-set">
@@ -371,14 +371,14 @@
     <span class="sf-pcard2__rating"><span class="sf-stars" role="img" aria-label="4.6 out of 5 stars"><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg><svg class="sf-star sf-star--12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg></span> 4.6 (62)</span>
     <div class="sf-pcard2__foot">
       <span class="sf-pcard2__price sf-price"><span>$120.00</span></span>
-      <div class="sf-pcard2__swatches" role="group" aria-label="Colour"><button type="button" style="--sw:var(--m-swatch-oat)" aria-label="Mixed" aria-pressed="true" data-card-swatch data-slug="ridge-plate-set" data-color="Mixed"></button></div>
+      <div class="sf-pcard2__swatches" role="group" aria-label="Colour"><button class="m-swatch" type="button" style="--m-swatch-color: var(--m-swatch-oat)" aria-label="Mixed" aria-pressed="true" data-card-swatch data-slug="ridge-plate-set" data-color="Mixed"></button></div>
     </div>
   </div>
 </article></div>
   </div>
 </section>
 
-<div class="sf-lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Image viewer">
+<div class="sf-lightbox" hidden inert aria-hidden="true" data-lightbox role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="sf-lightbox__close" type="button" aria-label="Close image viewer" data-close-lightbox><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <button class="sf-lightbox__prev" type="button" aria-label="Previous image" data-lightbox-prev><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="M20 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>
   <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1200" height="1500" alt="" data-provenance="photograph" data-lightbox-image>
@@ -446,7 +446,7 @@
   </div>
 </footer>
 <div class="m-scrim" data-scrim hidden></div>
-<aside class="m-drawer sf-drawer2" data-cartdrawer role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">
+<aside class="m-drawer sf-drawer2" id="cart-drawer" hidden inert data-cartdrawer role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">
   <div class="m-drawer__header">
     <span data-drawer-title>Your cart (0)</span>
     <button class="m-tool m-tool--square" type="button" aria-label="Close cart" data-close-cart><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -468,6 +468,8 @@
       <p class="sf-h3">Nothing on the shelf yet.</p>
       <p class="sf-small">Objects you add stay here until you check out.</p>
       <a class="m-btn m-btn--primary m-btn--lg" href="../../shop/index.html">Shop all objects</a>
+      <button type="button" class="m-btn m-btn--secondary" data-demo-cart>Load demo cart</button>
+      <p class="sf-small">Demo data — not a real order.</p>
     </div>
   </div>
   <div class="m-drawer__footer" data-drawer-foot hidden>

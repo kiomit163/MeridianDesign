@@ -148,7 +148,7 @@
 .sf-container--narrow { max-width: var(--m-container-narrow); }
 .sf-section { padding-block: var(--m-space-section); }
 .sf-section--tight { padding-block: var(--m-space-12); }
-.sf-band { background: var(--m-bg-band); }
+.sf-band { background: var(--m-bg-editorial); }
 .sf-rule { height: 1px; background: var(--m-border); border: 0; margin: 0; }
 /* 通用分栏（响应式：≥768 多列，<768 单列） */
 .sf-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--m-space-4); }
@@ -176,7 +176,7 @@
   letter-spacing: var(--m-tracking-tight); line-height: var(--m-leading-title-1); margin: 0;
 }
 .sf-h2 {
-  font-family: var(--m-font-display);
+  font-family: var(--m-font-sans);
   font-size: var(--m-text-4xl); font-weight: var(--m-weight-semibold);
   letter-spacing: var(--m-tracking-tight); line-height: var(--m-leading-title-2); margin: 0;
 }
@@ -447,6 +447,10 @@
 .sf-cartline__tools { display: flex; align-items: center; gap: var(--m-space-4); flex-wrap: wrap; }
 .sf-cartline__tools .rm { border: 0; background: none; padding: 0; font: inherit; font-size: var(--m-text-xs); color: var(--m-fg-subtle); text-decoration: underline; cursor: pointer; }
 .sf-cartline__tools .rm:hover { color: var(--m-critical-fg); }
+.sf-cartline__price { font-variant-numeric: tabular-nums; font-weight: var(--m-weight-medium); }
+@media (max-width: 480px) {
+  .sf-cartline__tools .rm { min-height: var(--m-touch-min); min-width: var(--m-touch-min); }
+}
 .sf-cart__aside { position: sticky; top: calc(var(--m-space-16) + var(--m-space-4)); display: flex; flex-direction: column; gap: var(--m-space-4); }
 .sf-summary__row { display: flex; justify-content: space-between; gap: var(--m-space-4); font-size: var(--m-text-sm); }
 .sf-summary__row .v { font-variant-numeric: tabular-nums; font-weight: var(--m-weight-medium); }
@@ -524,7 +528,7 @@
 
 .sf-article { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--m-space-12); align-items: start; }
 .sf-prose { max-width: 68ch; display: flex; flex-direction: column; gap: var(--m-space-4); font-size: var(--m-text-lg); line-height: var(--m-body-leading); }
-.sf-prose h2 { font-family: var(--m-font-display); font-size: var(--m-text-3xl); letter-spacing: var(--m-tracking-tight); margin: var(--m-space-6) 0 0; }
+.sf-prose h2 { font-family: var(--m-font-sans); font-size: var(--m-text-3xl); letter-spacing: var(--m-tracking-tight); margin: var(--m-space-6) 0 0; }
 .sf-prose h3 { font-size: var(--m-text-xl); margin: var(--m-space-4) 0 0; }
 .sf-prose p { margin: 0; }
 /* 正文链接的第二线索由店面层自持：组件层不得引用 sf-* 前缀（G-229 层前缀纪律）。
@@ -667,12 +671,12 @@
 @keyframes sf-fade { from { opacity: 0; } to { opacity: 1; } }
 .rv { animation: sf-rise var(--m-duration-600) var(--m-ease-enter) both; }
 .rv--fade { animation-name: sf-fade; }
-.rv-1 { animation-delay: 60ms; }
-.rv-2 { animation-delay: 120ms; }
-.rv-3 { animation-delay: 180ms; }
-.rv-4 { animation-delay: 240ms; }
-.rv-5 { animation-delay: 300ms; }
-.rv-6 { animation-delay: 360ms; }
+.rv-1 { animation-delay: calc(var(--m-stagger-step) * 1); }
+.rv-2 { animation-delay: calc(var(--m-stagger-step) * 2); }
+.rv-3 { animation-delay: calc(var(--m-stagger-step) * 3); }
+.rv-4 { animation-delay: calc(var(--m-stagger-step) * 4); }
+.rv-5 { animation-delay: calc(var(--m-stagger-step) * 5); }
+.rv-6 { animation-delay: calc(var(--m-stagger-step) * 6); }
 
 /* 14 · 动效守卫（G-229）：组合层自有的入场 keyframes 在减弱动效下直接不播放；
    tokens.css 的全局收缩仍是兜底，两者叠加不改变正常态。 */

@@ -1,0 +1,620 @@
+
+===== $ python search.py "editorial serif display sans body" --domain typography
+## UI Pro Max Search Results
+**Domain:** typography | **Query:** editorial serif display sans body
+**Source:** typography.csv | **Found:** 3 results
+
+### Result 1
+- **Font Pairing Name:** Minimalist Monochrome Editorial
+- **Category:** Serif + Serif + Mono (Triple Stack)
+- **Heading Font:** Playfair Display
+- **Body Font:** Source Serif 4
+- **Mood/Style Keywords:** monochrome, editorial, austere, typographic, pocket manifesto, luxury, high contrast, brutalist mobile
+- **Best For:** Luxury fashion mobile apps, editorial publications, digital exhibitions, portfolio apps, high-contrast e-reader aesthetics
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+- **Tailwind Config:** fontFamily: { display: ['Playfair Display', 'serif'], body: ['Source Serif 4', 'serif'], mono: ['JetBrains Mono', 'monospace'] }
+- **Notes:** Triple stack: Playfair Display 900 tracking-tighter leading-[0.9] for heroes (text-5xl–text-6xl breaks words graphically). Source Serif 4 300–600 for body legibility. JetBrains Mono 400–500 uppercase tracking-widest for tags/dates/labels. NO UI sans-serif — 100% serif/mono.
+
+### Result 2
+- **Font Pairing Name:** Classic Elegant
+- **Category:** Serif + Sans
+- **Heading Font:** Playfair Display
+- **Body Font:** Inter
+- **Mood/Style Keywords:** elegant, luxury, sophisticated, timeless, premium, editorial
+- **Best For:** Luxury brands, fashion, spa, beauty, editorial, magazines, high-end e-commerce
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+- **Tailwind Config:** fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'] }
+- **Notes:** High contrast between elegant heading and clean body. Perfect for luxury/premium.
+
+### Result 3
+- **Font Pairing Name:** Editorial Classic
+- **Category:** Serif + Serif
+- **Heading Font:** Cormorant Garamond
+- **Body Font:** Libre Baskerville
+- **Mood/Style Keywords:** editorial, classic, literary, traditional, refined, bookish
+- **Best For:** Publishing, blogs, news sites, literary magazines, book covers
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
+- **Tailwind Config:** fontFamily: { heading: ['Cormorant Garamond', 'serif'], body: ['Libre Baskerville', 'serif'] }
+- **Notes:** All-serif pairing for traditional editorial feel.
+
+
+===== $ python search.py "glassmorphism dark" --domain style
+## UI Pro Max Search Results
+**Domain:** style | **Query:** glassmorphism dark
+**Source:** styles.csv | **Found:** 1 results
+
+### Result 1
+- **Style ID:** glassmorphism
+- **Style Category:** Glassmorphism
+- **Aliases:** 
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Frosted glass, transparent, blurred background, layered, vibrant background, light source, depth, multi-layer
+- **Primary Colors:** Translucent white: rgba(255,255,255,0.1-0.3)
+- **Effects & Animation:** Backdrop blur (10-20px), subtle border (1px solid rgba white 0.2), light reflection, Z-depth
+- **Best For:** Modern SaaS, financial dashboards, high-end corporate, lifestyle apps, modal overlays, navigation
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:conditional|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|mui|chakra
+- **Complexity:** Medium
+- **AI Prompt Keywords:** Design a glassmorphic interface with frosted glass effect. Use backdrop blur (10-20px), translucent overlays (rgba 10-30% opacity), vibrant background colors, subtle borders, light source reflection, layered depth. Perfect for modern overlays and cards.
+- **CSS/Technical Keywords:** backdrop-filter: blur(15px), background: rgba(255, 255, 255, 0.15), border: 1px solid rgba(255,255,255,0.2), -webkit-backdrop-filter: blur(15px), z-index layering for depth
+- **Implementation Checklist:** ☐ Backdrop-filter blur 10-20px, ☐ Translucent white 15-30% opacity, ☐ Subtle border 1px light, ☐ Vibrant background verified, ☐ Text contrast 4.5:1 checked
+- **Design System Variables:** --blur-amount: 15px, --glass-opacity: 0.15, --border-color: rgba(255,255,255,0.2), --background: vibrant color, --text-color: light/dark based on BG
+- **rtl_level:** full
+
+
+===== $ python search.py "minimalism" --domain style
+## UI Pro Max Search Results
+**Domain:** style | **Query:** minimalism
+**Source:** styles.csv | **Found:** 1 results
+
+### Result 1
+- **Style ID:** minimalism-and-swiss-style
+- **Style Category:** Minimalism & Swiss Style
+- **Aliases:** Minimal|Minimalism|Minimalism (Frame)
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Clean, simple, spacious, functional, white space, high contrast, geometric, sans-serif, grid-based, essential
+- **Primary Colors:** Monochromatic, Black #000000, White #FFFFFF
+- **Effects & Animation:** Subtle hover (200-250ms), smooth transitions, sharp shadows if any, clear type hierarchy, fast loading
+- **Best For:** Enterprise apps, dashboards, documentation sites, SaaS platforms, professional tools
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|bootstrap|mui
+- **Complexity:** Low
+- **AI Prompt Keywords:** Design a minimalist landing page. Use: white space, geometric layouts, sans-serif fonts, high contrast, grid-based structure, essential elements only. Avoid shadows and gradients. Focus on clarity and functionality.
+- **CSS/Technical Keywords:** display: grid, gap: 2rem, font-family: sans-serif, color: #000 or #FFF, max-width: 1200px, clean borders, no box-shadow unless necessary
+- **Implementation Checklist:** ☐ Grid-based layout 12-16 columns, ☐ Typography hierarchy clear, ☐ No unnecessary decorations, ☐ text contrast measured against the chosen project target, ☐ Mobile responsive grid
+- **Design System Variables:** --spacing: 2rem, --border-radius: 0px, --font-weight: 400-700, --shadow: none, --accent-color: single primary only
+- **rtl_level:** full
+
+
+===== $ python search.py "warm neutral paper ecommerce" --domain color
+## UI Pro Max Search Results
+**Domain:** color | **Query:** warm neutral paper ecommerce
+**Source:** colors.csv | **Found:** 3 results
+
+### Result 1
+- **Product Type:** E-commerce
+- **Primary:** #059669
+- **On Primary:** #000000
+- **Secondary:** #10B981
+- **On Secondary:** #0F172A
+- **Accent:** #EA580C
+- **On Accent:** #000000
+- **Background:** #ECFDF5
+- **Foreground:** #064E3B
+- **Card:** #FFFFFF
+- **Card Foreground:** #064E3B
+- **Muted:** #E8F1F3
+- **Muted Foreground:** #475569
+- **Border:** #A7F3D0
+- **Destructive:** #DC2626
+- **On Destructive:** #FFFFFF
+- **Ring:** #059669
+- **Notes:** Success green + urgency orange [Accent adjusted from #F97316]
+
+### Result 2
+- **Product Type:** E-commerce Luxury
+- **Primary:** #1C1917
+- **On Primary:** #FFFFFF
+- **Secondary:** #44403C
+- **On Secondary:** #FFFFFF
+- **Accent:** #A16207
+- **On Accent:** #FFFFFF
+- **Background:** #FAFAF9
+- **Foreground:** #0C0A09
+- **Card:** #FFFFFF
+- **Card Foreground:** #0C0A09
+- **Muted:** #E8ECF0
+- **Muted Foreground:** #475569
+- **Border:** #D6D3D1
+- **Destructive:** #DC2626
+- **On Destructive:** #FFFFFF
+- **Ring:** #1C1917
+- **Notes:** Premium dark + gold accent [Accent adjusted from #CA8A04]
+
+### Result 3
+- **Product Type:** Knowledge Base/Documentation
+- **Primary:** #475569
+- **On Primary:** #FFFFFF
+- **Secondary:** #64748B
+- **On Secondary:** #FFFFFF
+- **Accent:** #2563EB
+- **On Accent:** #FFFFFF
+- **Background:** #F8FAFC
+- **Foreground:** #1E293B
+- **Card:** #FFFFFF
+- **Card Foreground:** #1E293B
+- **Muted:** #EAEFF3
+- **Muted Foreground:** #475569
+- **Border:** #E2E8F0
+- **Destructive:** #DC2626
+- **On Destructive:** #FFFFFF
+- **Ring:** #475569
+- **Notes:** Neutral grey + link blue
+
+
+===== $ python search.py "preserve input failed submit" --domain ux
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** preserve input failed submit
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Forms
+- **Issue:** Preserve Input After Failed Submit
+- **Platform:** All
+- **Description:** Clearing or resetting the form after a validation or server error loses the user's input and forces re-entry
+- **Do:** Show the form again with every value as the user entered it, both passing and failing (secret fields such as passwords may be left empty); mark only the fields that need changes
+- **Don't:** Call form.reset(), clear the failing fields, or reload an empty form after a validation or server error
+- **Code Example Good:** catch (err) { setFieldErrors(err.fieldErrors); } // entered values stay in form state
+- **Code Example Bad:** catch (err) { form.reset(); toast('Error'); }
+- **Severity:** High
+
+### Result 2
+- **Category:** Forms
+- **Issue:** Input Types
+- **Platform:** All
+- **Description:** Use appropriate input types
+- **Do:** Use email tel number url etc
+- **Don't:** Text input for everything
+- **Code Example Good:** type='email'
+- **Code Example Bad:** type='text' for email
+- **Severity:** Medium
+
+### Result 3
+- **Category:** Forms
+- **Issue:** Input Labels
+- **Platform:** All
+- **Description:** Every input needs a visible label
+- **Do:** Always show label above or beside input
+- **Don't:** Placeholder as only label
+- **Code Example Good:** <label>Email</label><input>
+- **Code Example Bad:** placeholder='Email' only
+- **Severity:** High
+
+
+===== $ python search.py "sticky bar occlusion content" --domain ux
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** sticky bar occlusion content
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Navigation
+- **Issue:** Sticky Navigation
+- **Platform:** Web
+- **Description:** Fixed nav should not obscure content
+- **Do:** Add padding-top to body equal to nav height
+- **Don't:** Let nav overlap first section content
+- **Code Example Good:** pt-20 (if nav is h-20)
+- **Code Example Bad:** No padding compensation
+- **Severity:** Medium
+
+### Result 2
+- **Category:** Content
+- **Issue:** Truncation
+- **Platform:** All
+- **Description:** Handle long content gracefully
+- **Do:** Truncate with ellipsis and expand option
+- **Don't:** Overflow or broken layout
+- **Code Example Good:** line-clamp-2 with expand
+- **Code Example Bad:** Overflow or cut off
+- **Severity:** Medium
+
+### Result 3
+- **Category:** Content
+- **Issue:** Placeholder Content
+- **Platform:** All
+- **Description:** Show realistic placeholders during dev
+- **Do:** Use realistic sample data
+- **Don't:** Lorem ipsum everywhere
+- **Code Example Good:** Real sample content
+- **Code Example Bad:** Lorem ipsum
+- **Severity:** Low
+
+
+===== $ python search.py "dtc ecommerce storefront" --domain product
+## UI Pro Max Search Results
+**Domain:** product | **Query:** dtc ecommerce storefront
+**Source:** products.csv | **Found:** 2 results
+
+### Result 1
+- **Product Type:** E-commerce
+- **Keywords:** buy, commerce, e, ecommerce, products, retail, sell, shop, store
+- **Primary Style Recommendation:** Vibrant & Block-based
+- **Secondary Styles:** Aurora UI , Motion-Driven
+- **Landing Page Pattern:** Feature-Rich Showcase
+- **Dashboard Style (if applicable):** Sales Intelligence Dashboard
+- **Color Palette Focus:** Brand primary + success green
+- **rtl_level:** partial
+
+### Result 2
+- **Product Type:** E-commerce Luxury
+- **Keywords:** buy, commerce, e, ecommerce, elegant, exclusive, high-end, luxury, premium, products, retail, sell, shop, store
+- **Primary Style Recommendation:** Liquid Glass + Glassmorphism
+- **Secondary Styles:** 3D & Hyperrealism , Aurora UI
+- **Landing Page Pattern:** Feature-Rich Showcase
+- **Dashboard Style (if applicable):** Sales Intelligence Dashboard
+- **Color Palette Focus:** Premium colors + minimal accent
+- **rtl_level:** partial
+
+
+===== $ python search.py "container query card responsive" --stack html-tailwind
+## UI Pro Max Stack Guidelines
+**Stack:** html-tailwind | **Query:** container query card responsive
+**Source:** stacks/html-tailwind.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Layout
+- **Guideline:** Container queries
+- **Description:** Use built-in container queries and Tailwind 4.3 container-size queries for component responsiveness
+- **Do:** @container with @lg variants and @container-size when both dimensions matter
+- **Don't:** Install the retired container-query plugin
+- **Code Good:** @container @lg:grid-cols-2
+- **Code Bad:** @tailwindcss/container-queries
+- **Severity:** Medium
+- **Docs URL:** https://tailwindcss.com/blog/tailwindcss-v4-3
+- **Applies To:** html-tailwind 4.3
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 2
+- **Category:** Plugins
+- **Guideline:** Official plugins
+- **Description:** Use maintained plugins only for capabilities not built into core
+- **Do:** @tailwindcss/forms or @tailwindcss/typography
+- **Don't:** Install legacy aspect-ratio or container-query plugins
+- **Code Good:** @tailwindcss/forms
+- **Code Bad:** @tailwindcss/aspect-ratio
+- **Severity:** Medium
+- **Docs URL:** https://tailwindcss.com/docs/functions-and-directives#plugin-directive
+- **Applies To:** html-tailwind 4.3
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Cards
+- **Guideline:** Card structure
+- **Description:** Consistent card styling
+- **Do:** rounded-lg shadow-md p-6
+- **Don't:** Inconsistent card styles
+- **Code Good:** rounded-2xl shadow-lg p-6
+- **Code Bad:** Mixed card styling
+- **Severity:** Low
+- **Docs URL:** 
+- **Applies To:** html-tailwind 4.3
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+
+===== $ python search.py "social proof verified reviews" --domain ux
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** social proof verified reviews
+**Source:** ux-guidelines.csv | **Found:** 0 results
+
+No matches. This is not a match with an empty value -- the query did not hit the database. Retry with broader/different keywords before falling back to general defaults, and say explicitly that no database match was found if you do fall back.
+**Closest known terms:** scale
+
+===== $ python search.py "accordion expandable collapse" --domain ux
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** accordion expandable collapse
+**Source:** ux-guidelines.csv | **Found:** 0 results
+
+No matches. This is not a match with an empty value -- the query did not hit the database. Retry with broader/different keywords before falling back to general defaults, and say explicitly that no database match was found if you do fall back.
+**Closest known terms:** readable
+
+===== $ python search.py "fluid type variable font" --domain typography
+## UI Pro Max Search Results
+**Domain:** typography | **Query:** fluid type variable font
+**Source:** typography.csv | **Found:** 3 results
+
+### Result 1
+- **Font Pairing Name:** SaaS Mobile Boutique (Calistoga + Inter)
+- **Category:** Display Serif + Sans + Mono
+- **Heading Font:** Calistoga
+- **Body Font:** Inter
+- **Mood/Style Keywords:** saas, boutique, electric, warm, editorial, bold, premium, fintech, business, dual font, human warmth
+- **Best For:** B2B SaaS mobile, fintech apps, analytics dashboards, marketing tools, operations platforms
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=Calistoga:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=Calistoga:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+- **Tailwind Config:** fontFamily: { display: ['Calistoga', 'serif'], body: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+- **Notes:** Tri-stack: Calistoga (adds human warmth) for heroes 36–42pt leading-1.1; Inter 400–600 for body/UI 16–18pt; JetBrains Mono 12pt uppercase tracking-[1.5] for data labels and section badges. Scale: Hero 36–42pt, Section H2 28–32pt, Body 16–18pt, Label 12pt. Avoid italic Calistoga except editorial call...
+
+### Result 2
+- **Font Pairing Name:** Bold Typography Mobile (Inter Poster)
+- **Category:** Sans + Serif (Display) + Mono
+- **Heading Font:** Inter
+- **Body Font:** Playfair Display
+- **Mood/Style Keywords:** bold typography, editorial, poster, near-black, vermillion, luxury, type-as-hero, manifesto, high-contrast
+- **Best For:** Creative brand flagships, reading platforms, event apps, flash pages, luxury mobile experiences
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital@1
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital@1&display=swap');
+- **Tailwind Config:** fontFamily: { display: ['Inter', 'sans-serif'], quote: ['Playfair Display', 'serif'], mono: ['JetBrains Mono', 'monospace'] }
+- **Notes:** Tri-stack: Inter 600–800 for UI and display type (letterSpacing -1.5px heroes, -0.5px subheads). Playfair Display Italic only for pull quotes. JetBrains Mono for labels and stats. Suggested scale: 12px labels, 16px body, 22px subhead, 32px section, 40px H2, 56px H1, 72px hero statement. Use lineHeig...
+
+### Result 3
+- **Font Pairing Name:** Neumorphism Mobile (Plus Jakarta Sans + System)
+- **Category:** Geometric Sans (System Fallback)
+- **Heading Font:** Plus Jakarta Sans
+- **Body Font:** Plus Jakarta Sans
+- **Mood/Style Keywords:** neumorphism, soft ui, monochromatic, cool grey, minimal, physical, depth, ceramic, system font, utility
+- **Best For:** Smart home controls, minimal tools, aesthetic dashboards, health monitors, brand showcase pages
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+- **Tailwind Config:** fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }
+- **Notes:** Single-family or System fallback: Plus Jakarta Sans Bold/Medium pairs beautifully with the monochromatic #E0E5EC surface — subtle geometry without competing with the depth effect. Heading: 24–32px Bold (700), letterSpacing -0.5 for modern premium feel. Body: 16px Medium (500), lineHeight 1.4. Captio...
+
+
+===== $ python search.py "editorial asymmetric grid" --domain ux
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** editorial asymmetric grid
+**Source:** ux-guidelines.csv | **Found:** 0 results
+
+No matches. This is not a match with an empty value -- the query did not hit the database. Retry with broader/different keywords before falling back to general defaults, and say explicitly that no database match was found if you do fall back.
+
+===== $ python search.py "social proof testimonials trust" --domain landing
+## UI Pro Max Search Results
+**Domain:** landing | **Query:** social proof testimonials trust
+**Source:** landing.csv | **Found:** 2 results
+
+### Result 1
+- **Pattern ID:** hero-testimonials-cta
+- **Pattern Name:** Hero + Testimonials + CTA
+- **Aliases:** Conversion-Optimized + Social Proof|Feature-Rich + Social Proof|Feature-Rich Showcase + Social Proof|Hero-Centric + Social Proof|Minimal & Direct + Social Proof|Social Proof + Conversion|Social Proof + Feature-Rich|Social Proof-Focused|Social Proof-Focused + Conversion|Social Proof-Focused + Feature...
+- **Keywords:** hero, testimonials, social-proof, social-proof-focused, social proof focused, trust, reviews, cta, carousel accessibility, keyboard accessible carousel, pause auto rotation, reduced motion final state
+- **Section Order:** Hero > Problem statement > Solution overview > Testimonials carousel > CTA
+- **Primary CTA Placement:** Hero (sticky) + Post-testimonials
+- **Color Strategy:** Hero: Brand color. Testimonials: Light bg #F5F5F5. Quotes: Italic, muted color #666. CTA: Vibrant
+- **Conversion Optimization:** Social proof before CTA. Use a concise set of verified testimonials with photo, name, and role. CTA after social proof. Provide previous/next and pause controls; stop rotation on focus, hover, and reduced motion; announce slide position. Previous/next buttons and keyboard controls must expose every ...
+
+### Result 2
+- **Pattern ID:** product-review-ratings-focused
+- **Pattern Name:** Product Review/Ratings Focused
+- **Aliases:** 
+- **Keywords:** reviews, ratings, testimonials, social-proof, social-proof-focused, stars
+- **Section Order:** Hero (product + aggregate rating) > Rating breakdown > Individual reviews > Buy/CTA
+- **Primary CTA Placement:** After reviews summary + Buy button alongside reviews
+- **Color Strategy:** Trust colors. Star ratings gold. Verified badge green. Review sentiment colors.
+- **Conversion Optimization:** User-generated content builds trust. Show verified purchases. Filter by rating. Respond to negative reviews.
+
+
+===== $ python search.py "progressive disclosure" --domain ux
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** progressive disclosure
+**Source:** ux-guidelines.csv | **Found:** 1 results
+
+### Result 1
+- **Category:** Typography
+- **Issue:** Heading Line Balance
+- **Platform:** Web
+- **Description:** Short multi-line headings may use balanced wrapping as a progressive visual heuristic
+- **Do:** Bound the measure and test natural-wrap fallback across widths fonts and locales
+- **Don't:** Promise an exact final line or insert blanket nonbreaking spaces or hardcoded br tags
+- **Code Example Good:** .hero-title { max-inline-size: 20ch; text-wrap: balance; }
+- **Code Example Bad:** Heading copy rewritten with forced last-line breaks
+- **Severity:** Medium
+
+
+===== $ python search.py "asymmetric editorial" --domain style
+## UI Pro Max Search Results
+**Domain:** style | **Query:** asymmetric editorial
+**Source:** styles.csv | **Found:** 2 results
+
+### Result 1
+- **Style ID:** editorial-grid-magazine
+- **Style Category:** Editorial Grid / Magazine
+- **Aliases:** Editorial Grid
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Magazine layout, asymmetric grid, editorial typography, pull quotes, drop caps, column layout, print-inspired
+- **Primary Colors:** High contrast: Black #000000, White #FFFFFF, accent brand color
+- **Effects & Animation:** Smooth scroll, reveal on scroll, parallax images, text animations, page-flip transitions
+- **Best For:** News sites, blogs, magazines, editorial content, long-form articles, journalism, publishing
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** css-grid|tailwind
+- **Complexity:** Low
+- **AI Prompt Keywords:** Design an editorial magazine layout. Use: asymmetric grid, pull quotes, drop caps, multi-column text, large imagery, bylines, section dividers, print-inspired typography, article hierarchy, white space balance.
+- **CSS/Technical Keywords:** display: grid with named areas, column-count for text, ::first-letter for drop caps, blockquote styling, figure/figcaption, gap variations, font: serif for body, variable widths
+- **Implementation Checklist:** ☐ Grid asymmetric, ☐ Typography editorial, ☐ Pull quotes styled, ☐ Drop caps present, ☐ Images large/impactful, ☐ Mobile reflows well
+- **Design System Variables:** --grid-cols: asymmetric, --body-font: Georgia/Merriweather, --heading-font: bold sans, --drop-cap-size: 4em, --pull-quote-size: 1.5em, --column-gap: 2rem
+- **rtl_level:** caveats
+
+### Result 2
+- **Style ID:** brutalism
+- **Style Category:** Brutalism
+- **Aliases:** 
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Raw, unpolished, stark, high contrast, plain text, default fonts, visible borders, asymmetric, anti-design
+- **Primary Colors:** Primary: Red #FF0000, Blue #0000FF, Yellow #FFFF00, Black #000000, White #FFFFFF
+- **Effects & Animation:** No smooth transitions (instant), sharp corners (0px), bold typography (700+), visible grid, large blocks
+- **Best For:** Design portfolios, artistic projects, counter-culture brands, editorial/media sites, tech blogs
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|bootstrap
+- **Complexity:** Low
+- **AI Prompt Keywords:** Create a brutalist design with raw, unpolished, stark aesthetic. Use pure primary colors (red, blue, yellow), black & white, no smooth transitions (instant), sharp corners, bold large typography, visible grid lines, default system fonts, intentional 'broken' design elements.
+- **CSS/Technical Keywords:** border-radius: 0px, transition: none or 0s, font-family: system-ui or monospace, font-weight: 700+, border: visible 2-4px, colors: #FF0000, #0000FF, #FFFF00, #000000, #FFFFFF
+- **Implementation Checklist:** ☐ No border-radius (0px), ☐ No transitions (instant), ☐ Bold typography (700+), ☐ Pure primary colors used, ☐ Visible grid/borders, ☐ Asymmetric layout intentional
+- **Design System Variables:** --border-radius: 0px, --transition-duration: 0s, --font-weight: 700-900, --colors: primary only, --border-style: visible, --grid-visible: true
+- **rtl_level:** full
+
+
+===== $ python search.py "bento grid" --domain style
+## UI Pro Max Search Results
+**Domain:** style | **Query:** bento grid
+**Source:** styles.csv | **Found:** 2 results
+
+### Result 1
+- **Style ID:** bento-box-grid
+- **Style Category:** Bento Box Grid
+- **Aliases:** Bento Grids|Masonry Grid
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Modular cards, asymmetric grid, varied sizes, Apple-style, dashboard tiles, negative space, clean hierarchy, cards
+- **Primary Colors:** Neutral base + brand accent, #FFFFFF, #F5F5F5, brand primary
+- **Effects & Animation:** grid-template with varied spans, rounded-xl (16px), subtle shadows, hover scale (1.02), smooth transitions
+- **Best For:** Dashboards, product pages, portfolios, Apple-style marketing, feature showcases, SaaS
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|css-grid
+- **Complexity:** Low
+- **AI Prompt Keywords:** Design a Bento Box grid layout. Use: modular cards with varied sizes (1x1, 2x1, 2x2), Apple-style aesthetic, rounded corners (16-24px), soft shadows, clean hierarchy, asymmetric grid, neutral backgrounds (#F5F5F7), hover effects.
+- **CSS/Technical Keywords:** display: grid, grid-template-columns: repeat(4, 1fr), grid-auto-rows: 200px, gap: 16px, border-radius: 24px, background: #FFFFFF, box-shadow: 0 4px 6px rgba(0,0,0,0.05)
+- **Implementation Checklist:** ☐ Grid responsive (4→2→1 cols), ☐ Card spans varied, ☐ Rounded corners consistent, ☐ Shadows subtle, ☐ Content fits cards, ☐ Hover scale (1.02)
+- **Design System Variables:** --grid-gap: 16px, --card-radius: 24px, --card-bg: #FFFFFF, --page-bg: #F5F5F7, --shadow: 0 4px 6px rgba(0,0,0,0.05), --hover-scale: 1.02
+- **rtl_level:** full
+
+### Result 2
+- **Style ID:** editorial-grid-magazine
+- **Style Category:** Editorial Grid / Magazine
+- **Aliases:** Editorial Grid
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Magazine layout, asymmetric grid, editorial typography, pull quotes, drop caps, column layout, print-inspired
+- **Primary Colors:** High contrast: Black #000000, White #FFFFFF, accent brand color
+- **Effects & Animation:** Smooth scroll, reveal on scroll, parallax images, text animations, page-flip transitions
+- **Best For:** News sites, blogs, magazines, editorial content, long-form articles, journalism, publishing
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** css-grid|tailwind
+- **Complexity:** Low
+- **AI Prompt Keywords:** Design an editorial magazine layout. Use: asymmetric grid, pull quotes, drop caps, multi-column text, large imagery, bylines, section dividers, print-inspired typography, article hierarchy, white space balance.
+- **CSS/Technical Keywords:** display: grid with named areas, column-count for text, ::first-letter for drop caps, blockquote styling, figure/figcaption, gap variations, font: serif for body, variable widths
+- **Implementation Checklist:** ☐ Grid asymmetric, ☐ Typography editorial, ☐ Pull quotes styled, ☐ Drop caps present, ☐ Images large/impactful, ☐ Mobile reflows well
+- **Design System Variables:** --grid-cols: asymmetric, --body-font: Georgia/Merriweather, --heading-font: bold sans, --drop-cap-size: 4em, --pull-quote-size: 1.5em, --column-gap: 2rem
+- **rtl_level:** caveats
+
+
+===== $ python search.py "brutalism" --domain style
+## UI Pro Max Search Results
+**Domain:** style | **Query:** brutalism
+**Source:** styles.csv | **Found:** 1 results
+
+### Result 1
+- **Style ID:** brutalism
+- **Style Category:** Brutalism
+- **Aliases:** 
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Raw, unpolished, stark, high contrast, plain text, default fonts, visible borders, asymmetric, anti-design
+- **Primary Colors:** Primary: Red #FF0000, Blue #0000FF, Yellow #FFFF00, Black #000000, White #FFFFFF
+- **Effects & Animation:** No smooth transitions (instant), sharp corners (0px), bold typography (700+), visible grid, large blocks
+- **Best For:** Design portfolios, artistic projects, counter-culture brands, editorial/media sites, tech blogs
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|bootstrap
+- **Complexity:** Low
+- **AI Prompt Keywords:** Create a brutalist design with raw, unpolished, stark aesthetic. Use pure primary colors (red, blue, yellow), black & white, no smooth transitions (instant), sharp corners, bold large typography, visible grid lines, default system fonts, intentional 'broken' design elements.
+- **CSS/Technical Keywords:** border-radius: 0px, transition: none or 0s, font-family: system-ui or monospace, font-weight: 700+, border: visible 2-4px, colors: #FF0000, #0000FF, #FFFF00, #000000, #FFFFFF
+- **Implementation Checklist:** ☐ No border-radius (0px), ☐ No transitions (instant), ☐ Bold typography (700+), ☐ Pure primary colors used, ☐ Visible grid/borders, ☐ Asymmetric layout intentional
+- **Design System Variables:** --border-radius: 0px, --transition-duration: 0s, --font-weight: 700-900, --colors: primary only, --border-style: visible, --grid-visible: true
+- **rtl_level:** full
+
+
+===== $ python search.py "ecommerce luxury premium" --domain product
+## UI Pro Max Search Results
+**Domain:** product | **Query:** ecommerce luxury premium
+**Source:** products.csv | **Found:** 2 results
+
+### Result 1
+- **Product Type:** E-commerce Luxury
+- **Keywords:** buy, commerce, e, ecommerce, elegant, exclusive, high-end, luxury, premium, products, retail, sell, shop, store
+- **Primary Style Recommendation:** Liquid Glass + Glassmorphism
+- **Secondary Styles:** 3D & Hyperrealism , Aurora UI
+- **Landing Page Pattern:** Feature-Rich Showcase
+- **Dashboard Style (if applicable):** Sales Intelligence Dashboard
+- **Color Palette Focus:** Premium colors + minimal accent
+- **rtl_level:** partial
+
+### Result 2
+- **Product Type:** Luxury/Premium Brand
+- **Keywords:** brand, elegant, exclusive, high-end, luxury, premium
+- **Primary Style Recommendation:** Liquid Glass + Glassmorphism
+- **Secondary Styles:** Minimalism & Swiss Style , 3D & Hyperrealism
+- **Landing Page Pattern:** Storytelling-Driven + Feature-Rich
+- **Dashboard Style (if applicable):** Sales Intelligence Dashboard
+- **Color Palette Focus:** Black + Gold (#FFD700) + White + Minimal accent
+- **rtl_level:** full
+
+
+===== $ python search.py "dark mode color scheme light-dark" --domain ux
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** dark mode color scheme light-dark
+**Source:** ux-guidelines.csv | **Found:** 2 results
+
+### Result 1
+- **Category:** Accessibility
+- **Issue:** Color Only
+- **Platform:** All
+- **Description:** Don't convey information by color alone
+- **Do:** Use icons/text in addition to color
+- **Don't:** Red/green only for error/success
+- **Code Example Good:** Red text + error icon
+- **Code Example Bad:** Red border only for error
+- **Severity:** High
+
+### Result 2
+- **Category:** Maps
+- **Issue:** Map Symbology Not Color Alone
+- **Platform:** Web
+- **Description:** Map markers, status layers and categories need a second cue besides hue, and map color ramps must stay readable with color-vision deficiency
+- **Do:** Pair color with an icon, shape, pattern or label per category; use colorblind-safe map schemes such as ColorBrewer YlGnBu, Blues or RdBu, or Viridis; check the map legend in a deuteranopia simulation
+- **Don't:** Encode alert versus normal or map categories only with red and green fills or circle colors
+- **Code Example Good:** 'icon-image': ['match', ['get', 'status'], 'alert', 'icon-alert', 'ok', 'icon-ok', 'icon-dot']
+- **Code Example Bad:** 'circle-color': ['match', ['get', 'status'], 'alert', 'red', 'ok', 'green', 'gray']
+- **Severity:** High
+

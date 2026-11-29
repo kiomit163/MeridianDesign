@@ -100,7 +100,7 @@ stage 决定默认分离方式：后台 `bg-surface` 白卡 on ink-2 画布（�
 
 | 组件 | 契约要点 |
 |---|---|
-| `ProductCard` | **stretched link**：卡容器 `div` + 名称链接 `::after` 覆盖整卡；swatch/quick add 为兄弟节点并 `z-index:1`；媒体 4:5；徽章 ≤1；见 storefront/10-storefront-plp.md |
+| `ProductCard` | **stretched link**：卡容器 `div` + 名称链接 `::after` 覆盖整卡；swatch/quick add 为兄弟节点，在 `.sf-pcard` 的 `isolation: isolate` 层叠上下文内使用 `z-index: 1`；媒体 4:5；徽章 ≤1；见 storefront/10-storefront-plp.md |
 | `Price` | props: `amount` `compareAt` `market` `locale` **（market 与 locale 均必填，缺一即拒绝）** `perUnit` `size`；`market` 决定货币/税注，`locale` 决定数字与符号格式（CA 双语市场两者可不同）；自动 locale 格式化 + 税注 + tabular-nums；**compareAt 只接受后端 30 天最低价**（Omnibus）；实现入口 `ai/lib/price.mjs` |
 | `Swatch` | 视觉 24px（卡）/32px（PDP），**热区 ≥44×44（实现 48）**（`::before` 承载视觉圆）；边界 `border-strong` ≥3:1；无货=置灰+斜杠；选中双环 + tooltip 色名；颜色走 `--m-swatch-color`（brand-tokens.css） |
 | `QuantityStepper` | −/值/+ 各 44px；与 52px CTA 同排时由 `.sf-buyrow` 整体提升到 52px（三段一起长）；min 1 max=库存/限购；长按步进（400ms 起 80ms 步频） |
@@ -204,6 +204,44 @@ PDP 的「数量步进器 + 加购 CTA」是第二类复合容器，同样受"�
 | 模型/模式选择器 | 用药丸族 + `▾`，`max-width: 14rem`；展开后用 Popover（e2），不使用原生 select |
 | 合规小字 | 固定 12px（`--m-text-xs`）+ `fg-subtle`；位于容器**外部**下方（不属于工具栏基线）。v1.1 迁移说明曾声称已改 12px 但文档漏改，v1.2 补齐 |
 | 与页面关系 | Composer 通常是 sticky 底部；sticky 时用**实底 + 顶边线**，不用渐隐遮罩（渐变会吃掉工具图标对比度） |
+
+---
+
+## `*2` 变体登记（Still House 品牌第二形态）
+
+| 变体 | 源件 | 差异性质 | 状态矩阵归属 |
+|---|---|---|---|
+| `sf-pcard2` | `sf-pcard` | BEM 媒体层 + 第二图 hover + 行内 quick-add；容器查询无容器形态 | ProductCard |
+| `sf-buybox2` | `sf-buybox` | PDP 粘性栏 + 评分入口 + 变体组 | BuyBox |
+| `sf-gallery2` | `sf-gallery` | 5.5rem 缩略图列 + 缩放按钮 | Gallery |
+| `sf-sticky-atc2` | `sf-sticky-atc` | 缩略图 + 价格行 | StickyATC |
+| `sf-reviews2` | `sf-reviews` | 17rem 评分栏 | Reviews |
+| `sf-trustline2` | `sf-trustline` | 单行三承诺 | TrustLine |
+| `sf-drawer2` / `sf-confirm2` | `sf-drawer` / `sf-confirm` | 页面编排 | Drawer / Confirm |
+| `sf-post2` / `sf-pagehead2` / `sf-toolbar2` | 无源件 | 编辑化版式，品牌形态 | Editorial 专用 |
+
+判定口径：`*2` = 品牌第二形态，状态与可达性契约与源件相同。
+
+## `sf-cartline` 契约
+
+- 结构：`.sf-cartline` > `.sf-cartline__media`（96px，4:5，`--m-radius-md`）+ `.sf-cartline__body`（名称 `--m-fg`、变体 `--m-fg-muted`）+ `.m-stepper`（移动端 ≥44）+ `.sf-cartline__price`（`tabular-nums`）+ `.sf-cartline__rm`（可达名称 "Remove <name>"，移动端 ≥44）。
+- 分隔：行间 1px `--m-border`；无底色、无阴影。
+- 状态：default / hover（仅 rm 链接）/ focus-visible（外环 `--m-border-focus`）/ disabled（步进器到边界）/ empty（空态插画 240×160 + "Load demo cart" 按钮）/ error（数量无效时就地说明）。
+- 接入：`cart/index.html` 与全站购物车抽屉；`design-system.html` 样张保留。
+
+## HC-06 状态矩阵
+
+| 组件 | default | hover | focus-visible | active | disabled | loading | empty | error | success |
+|---|---|---|---|---|---|---|---|---|---|
+| `.sf-pcard2` | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — |
+| `.sf-buybox2` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ |
+| `.sf-cartline` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | — |
+| `.sf-drawer2` | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — |
+| `.sf-filterdrawer` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | — |
+| `.m-btn` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| `.m-check` | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | — |
+| `.m-stepper` | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | — |
+| `.m-swatch` | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — |
 
 ---
 

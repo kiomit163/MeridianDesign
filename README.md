@@ -1,6 +1,6 @@
 # Meridian Design System（子午线）
 
-**面向欧美市场的企业级电商视觉设计规范** · v1.6.0 · 2026-11-05
+**面向欧美市场的企业级电商视觉设计规范** · v1.7.0 · 2026-11-29
 
 > 子午线连接东西。一套 token 骨架，驱动两个舞台：**卖货的前台**（信任 · 转化 · 表达）与**运营的后台**（密度 · 效率 · 控制），并且让 AI 能确定性地产出符合规范的界面。
 
@@ -36,11 +36,12 @@
 ├── storefront/                        ← 规范章已裁剪（界面契约转由 components/18 与 showcase 承载）
 ├── admin/                             ← 规范章已裁剪（界面契约转由 components/18 与 design-system.html 承载）
 ├── components/
-│   └── 18-component-contracts.md      15 组组件契约（变体×状态矩阵+挂点）+ 3 份状态契约
+│   └── 18-component-contracts.md      18 组组件契约（变体×状态矩阵+挂点）+ 3 份状态契约
 ├── i18n/                              ← 语言包与 TMS 规则（en 源 / ar / de / 术语表 / QA 规则 / crowdin.yml）
 ├── showcase/
 │   └── dtc-storefront/                DTC 前台对标样张：DTC-Storefront-Benchmark.html + still-house 静态站
-│                                      （独立调色板与内联样式，属对标/参考产物，不参与 ai/ token 门禁）
+│                                      （通过 assets/vendor/meridian/{tokens,brand-tokens,meridian-ui,site}.css 消费系统层字节副本，
+│                                       assets_md5.txt 闭合，verify:showcase 门禁）
 └── ai/                                ← 机器层（AI coding 入口）
     ├── AGENTS.md                      放到仓库根 = AI 自动遵守的规则
     ├── tokens.css                     三层 token（唯一允许色值的地方）
@@ -72,6 +73,12 @@
 **方式 B · 我要人肉设计/评审**：按 `docs/01 → 02 → 04` 顺序读，界面契约看 `components/18-component-contracts.md`，样板页看 `showcase/dtc-storefront/` 与 `design-system.html`。
 
 **方式 C · 我要接入品牌**：改 `ai/tokens.css` 的 brand 色带（docs/02-color-system.md §第八节 配方）+ `--m-font-display` + `--m-radius` 旋钮，语义层与业务代码零改动。
+
+## 令牌同步与门禁
+
+- Still House 通过 `assets/vendor/meridian/{tokens,brand-tokens,meridian-ui,site}.css` 消费系统层（字节副本），`assets_md5.txt` 为闭合集，`npm run showcase:data` 守卫。
+- 门禁：`npm run verify:showcase`（lint → static → data → a11y → visual → behavior → perf）；视觉基线分平台签名（`.design-qa/expected/{win32,linux}`），CI 为 report-only；本地 `--check` 阻塞。
+- 修改 `ai/*.css` 后必须同步 vendored 并更新 md5。
 
 ## 治理
 

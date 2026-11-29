@@ -40,6 +40,7 @@
   --m-rule-editorial: #D9D3C8;
   --m-paper: #FFFFFF;
   --m-paper-warm: #F7F4EE;
+  --m-bg-editorial: var(--m-paper-warm);
 }
 
 /* Brand Kit loads after tokens.css. tokens.css points the storefront stage at

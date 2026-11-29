@@ -48,7 +48,7 @@ Semantic categories: `bg-*` (page/surface/surface-hover/surface-selected/inset/b
 豁免只有一种写法：`/* meridian-allow: <原因> */`（或 `// meridian-allow: <原因>`）。无理由的标记不生效；未被消耗的标记会以 `stale-allow` 失败。文件级白名单已废除。
 
 1. **No raw color values** — never `#hex`, `rgb()`, `hsl()`, `oklch()` outside token files. Use `var(--m-*)` or Tailwind semantic utilities (`bg-surface`, `text-critical`, `border-line`).
-2. **No invented z-index** — only `var(--m-z-raised|nav|drawer|modal|toast|tooltip)` (or `0`/`-1` for local stacking).
+2. z-index 只允许取 `--m-z-*` token；仅在已建立 `isolation: isolate` 的局部层叠上下文（如 `.sf-pcard` 内部）内允许 `0 / 1 / -1`。自造数值 = 校验失败。
 3. **No invented motion values** — durations only from `var(--m-duration-100|150|200|300|450|600)`; easings only `var(--m-ease-standard|enter|exit)`.
 4. **No `!important`** (the reduced-motion block in tokens.css is the only exception).
 5. **Spacing on the 4px grid** — padding/margin/gap use standard steps (`--m-space-1..24`); `2px` (`--m-space-05`) only inside control internals; no arbitrary `[7px]` values.
@@ -69,7 +69,7 @@ Semantic categories: `bg-*` (page/surface/surface-hover/surface-selected/inset/b
 |---|---|---|
 | Root class | 默认（`:root` 即前台）；`.stage-storefront` 可选显式声明 | **`.stage-admin` 必写**（+ `.theme-dark`，可与舞台类同元素或置于根元素） |
 | Page bg | white | `--m-bg-page` gray (ink-2) |
-| Shell topology | A · Canvas+Card (always) | A for record pages, **B · Chrome+Work-surface for multi-pane shells** (docs/02 §五) |
+| Shell topology | Canvas（`--m-bg-page`）+ 按卡型分层（见 docs/02 §五 卡片三分法） | A for record pages, **B · Chrome+Work-surface for multi-pane shells** (docs/02 §五) |
 | Body text | 16px (`text-lg`) | 14px (`text-md`) |
 | Density | airy, sections `--m-space-section` | **row 48px comfortable 默认**；`[data-density="productive"]` 切 36px |
 | Card separation | `tinted` gray card on white, no border; white-card fallback keeps 1px border | filled white card on ink-2, no border; shadow by exception |
@@ -99,12 +99,12 @@ State priority (highest wins): `disabled` → `loading` → `active` → `focus-
 - Solid fills: use `-hover`/`-active` semantic tokens. The single rule is **move away from the current endpoint**: light theme darkens (9→10), dark theme lightens (9→8). Storefront primary is an endpoint colour — near-black in light (hover lightens 8%, pressed 14%) and near-white in dark (hover darkens to `ink-4`, pressed to `ink-5`). Never copy the light-theme direction into dark.
 - Transitions: `transition: background-color, border-color, color, box-shadow var(--m-duration-150) var(--m-ease-standard)`.
 - Every async action shows a loading state within 100ms (button spinner or skeleton — never both a spinner AND a frozen layout).
-- `prefers-reduced-motion`: handled globally in tokens.css; do not add per-component overrides.
+- `prefers-reduced-motion` 由 tokens.css 全局降级；不得用 per-component override 放宽全局降级；组合层自有 keyframes（如 `.rv-*`）必须自带 reduced-motion 守卫（见 `:87`）。
 
 ## 4. Accessibility contract (WCAG 2.2 AA — non-negotiable)
 
 - Text contrast ≥4.5:1 (≥3:1 for ≥24px text); UI borders/icons ≥3:1. Only pre-approved token pairs may be combined.
-- Target size ≥24×24px (WCAG 2.5.8); primary touch targets ≥44×44px; keep ≥8px gap between adjacent targets.
+- 触控尺寸：移动端（≤480px）所有可交互控件 ≥44×44px（含商品卡 CTA、头部工具、色板、复选框、Tab、移除链接）；桌面密集辅助控件 ≥24×24px（WCAG 2.5.8）；相邻主操作间距 ≥8px。行内文本链接不受 44 约束。
 - Form fields: `<label>` bound via `for`/`id`; help text via `aria-describedby`; errors via `aria-invalid` + `role="alert"` message that states **how to fix**.
 - Overlays (modal/drawer): focus trap, Esc to close (except forced steps), focus returns to trigger, `aria-modal="true"`.
 - Toast = `aria-live="polite"`; destructive confirmations & critical banners = `role="alert"`.
