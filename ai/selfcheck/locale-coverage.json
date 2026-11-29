@@ -1,0 +1,11 @@
+{
+  "_readme": "R-19 locale 覆盖真值。complete=有人工审核的译文与关键页面渲染证据；pending=未交付/未审核，不得声称已完成。en 为源语言；en-XA 为伪本地化测试，不是市场语言。",
+  "targets": [
+    { "locale": "en", "market": "en-US", "status": "complete", "source": "i18n/en.json", "note": "源语言，28+ keys" },
+    { "locale": "de", "market": "de-DE", "status": "complete", "source": "i18n/de.json", "note": "真实语言包 + l10n 注入" },
+    { "locale": "ar", "market": "ar-AE", "status": "complete", "source": "i18n/ar.json", "note": "真实语言包 + RTL 注入" },
+    { "locale": "en-CA", "market": "en-CA", "status": "pending", "source": null, "note": "仅有格式差异（CAD/日期）；独立市场文案与审核未交付" },
+    { "locale": "fr-CA", "market": "fr-CA", "status": "pending", "source": null, "note": "法语译文与人工审核未交付；不得用 fr-FR 冒充" },
+    { "locale": "en-XA", "market": null, "status": "test-only", "source": "pseudo", "note": "伪本地化膨胀测试，非市场语言" }
+  ]
+}

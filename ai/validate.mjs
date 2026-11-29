@@ -4,7 +4,8 @@
  *
  * 用法:
  *   node ai/validate.mjs <target…> [--json|--sarif] [--only=R11,R13] [--ignore <seg>] [--exclude <seg>]
- *                        [--baseline <file>] [--emit-manifest <file>]
+ *                        [--baseline <file>] [--no-baseline] [--emit-manifest <file>]
+ *   --no-baseline 只在 MERIDIAN_BASELINE_APPROVED=<理由> 下可用；其余缺失/损坏一律 fail-fast。
  * 退出码: 有有效违规或有失效 allow → 1，否则 0。**与输出模式无关**
  *         （v1 的 `--json` 恒退出 0，等于把门禁换成一条会撒谎的绿线 —— 此处正面修掉。）
  *
@@ -29,7 +30,7 @@ const rel = (abs) => relative(ROOT, abs).replace(/\\/g, "/");
 const die = (msg) => { console.error(`meridian-validate: ${msg}`); process.exit(1); };
 
 /** 取值的标志位——它们后面的那个参数是值，不是目标目录。`--exclude` 必须在此列内。 */
-const PREV_TAKES_VALUE = new Set(["--only", "--baseline", "--ignore", "--exclude", "--emit-manifest"]);
+const PREV_TAKES_VALUE = new Set(["--only", "--baseline", "--ignore", "--exclude", "--emit-manifest", "--config"]);
 
 export function parseArgs(argv) {
   const val = (n) => {
@@ -50,7 +51,9 @@ export function parseArgs(argv) {
     ignores: many("--ignore"),
     excludes: many("--exclude"),
     baseline: val("--baseline"),
+    noBaseline: argv.includes("--no-baseline"),
     manifest: val("--emit-manifest"),
+    config: val("--config"),
   };
 }
 
@@ -88,10 +91,27 @@ export function walk(target, cfg = { ignore: [] }) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const cfg = existsSync("meridian.config.json") ? JSON.parse(readFileSync("meridian.config.json", "utf8")) : { ignore: [] };
+  const configPath = args.config ?? "meridian.config.json";
+  if (args.config && !existsSync(args.config)) die(`config 不存在：${args.config}`);
+  const cfg = existsSync(configPath) ? JSON.parse(readFileSync(configPath, "utf8")) : { ignore: [] };
   if (args.ignores.length) cfg.ignore = [...(cfg.ignore ?? []), ...args.ignores];
-  const baselinePath = args.baseline ?? cfg.baseline;
-  const baseline = baselinePath && existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, "utf8")) : null;
+  const baselinePath = args.noBaseline ? null : (args.baseline ?? cfg.baseline);
+  let baseline = null;
+  if (args.noBaseline) {
+    const reason = process.env.MERIDIAN_BASELINE_APPROVED;
+    if (!reason) die("--no-baseline 需要审批标记 MERIDIAN_BASELINE_APPROVED=<理由>；无审批不得关闭 baseline");
+    console.error(`baseline 已按审批关闭：${reason}`);
+  } else if (baselinePath) {
+    if (!existsSync(baselinePath)) die(`baseline 缺失：${baselinePath}`);
+    let text;
+    try { text = readFileSync(baselinePath, "utf8"); } catch (e) { die(`baseline 不可读：${baselinePath} — ${e.message}`); }
+    try { baseline = JSON.parse(text); } catch (e) { die(`baseline 格式错误：${baselinePath} — ${e.message}`); }
+    if (!baseline || typeof baseline !== "object" || Array.isArray(baseline))
+      die(`baseline 格式错误：${baselinePath} — 顶层必须是对象`);
+    for (const [key, value] of Object.entries(baseline))
+      if (key !== "_readme" && (!Number.isInteger(value) || value < 0))
+        die(`baseline 格式错误：${baselinePath} — ${key} 必须是非负整数`);
+  }
   const activeRules = args.only ? rules.filter((r) => args.only.includes(r.id)) : rules;
 
   const paths = excludePaths(args.targets.flatMap((t) => walk(t, cfg)), args.excludes);

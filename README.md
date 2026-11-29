@@ -32,22 +32,15 @@
 │   ├── 06-accessibility-compliance.md WCAG 2.2 AA 映射 / GDPR / FTC / 暗黑模式禁令
 │   ├── 07-localization.md             US/CA/UK/DE/FR/AU 速查 + 地址矩阵
 │   ├── 08-copywriting.md              文案系统：模板库 + 法律固定文案
-│   ├── 10-art-direction.md            美术指导：影像序列/插画契约/版式原型/字体身份/品牌时刻
-│   └── 09-storefront-foundations.md*  （放 storefront/ 目录）
-├── storefront/                        ← 前台规范
-│   ├── 09-storefront-foundations.md   骨架/区块库/性能预算
-│   ├── 10-storefront-plp.md           集合页：商品卡/筛选/排序/分页
-│   ├── 11-storefront-pdp.md           PDP 全解剖：画廊/变体/价格块/粘性加购
-│   ├── 12-storefront-cart-checkout.md 购物车抽屉/结算三步/SCA/支付矩阵/确认页
-│   └── 13-storefront-trust-conversion.md 信任系统/评价/伦理紧迫感/检查单
-├── admin/                             ← 后台规范
-│   ├── 14-admin-foundations.md        App Shell/Save Bar/Saved Views/⌘K/异步任务
-│   ├── 15-admin-data-tables.md        数据表格全规格
-│   ├── 16-admin-forms-settings.md     表单/校验时机/保存决策/破坏性确认矩阵
-│   └── 17-admin-feedback-dashboard.md Banner/Toast/Modal 决策树/仪表盘
+│   └── 10-art-direction.md            美术指导：影像序列/插画契约/版式原型/字体身份/品牌时刻
+├── storefront/                        ← 规范章已裁剪（界面契约转由 components/18 与 showcase 承载）
+├── admin/                             ← 规范章已裁剪（界面契约转由 components/18 与 design-system.html 承载）
 ├── components/
 │   └── 18-component-contracts.md      15 组组件契约（变体×状态矩阵+挂点）+ 3 份状态契约
 ├── i18n/                              ← 语言包与 TMS 规则（en 源 / ar / de / 术语表 / QA 规则 / crowdin.yml）
+├── showcase/
+│   └── dtc-storefront/                DTC 前台对标样张：DTC-Storefront-Benchmark.html + still-house 静态站
+│                                      （独立调色板与内联样式，属对标/参考产物，不参与 ai/ token 门禁）
 └── ai/                                ← 机器层（AI coding 入口）
     ├── AGENTS.md                      放到仓库根 = AI 自动遵守的规则
     ├── tokens.css                     三层 token（唯一允许色值的地方）
@@ -76,7 +69,7 @@
 6. 需要交互组件时，直接引用 `ai/meridian-behavior.js`（浮层焦点陷阱、tabs/seg 方向键、combobox 键盘）。
 7. 门禁：`npm run behavior`（键盘/焦点）、`npm run ax`（AX 树快照）、`npm run i18n`（语言包）、`npm run l10n`（真实语言包 + 伪本地化排版）。全部一起跑：`npm run verify`。AX 基线有意图变更时用 `npm run ax -- --update` 重建并审阅 diff。
 
-**方式 B · 我要人肉设计/评审**：按 `docs/01 → 02 → 04` 顺序读，前台看 `storefront/`，后台看 `admin/`，评审用 storefront/13-storefront-trust-conversion.md §七与 components/18-component-contracts.md。
+**方式 B · 我要人肉设计/评审**：按 `docs/01 → 02 → 04` 顺序读，界面契约看 `components/18-component-contracts.md`，样板页看 `showcase/dtc-storefront/` 与 `design-system.html`。
 
 **方式 C · 我要接入品牌**：改 `ai/tokens.css` 的 brand 色带（docs/02-color-system.md §第八节 配方）+ `--m-font-display` + `--m-radius` 旋钮，语义层与业务代码零改动。
 

@@ -1,7 +1,7 @@
 {
   "page": "design-system.html",
   "scenario": "default",
-  "count": 495,
+  "count": 520,
   "nodes": [
     {
       "role": "link",
@@ -64,6 +64,10 @@
       "name": "Token 浏览器"
     },
     {
+      "role": "link",
+      "name": "DTC 前台对标样张 ↗"
+    },
+    {
       "role": "button",
       "name": "前台"
     },
@@ -92,6 +96,10 @@
       "level": 3
     },
     {
+      "role": "table",
+      "name": "12 阶语义速查表"
+    },
+    {
       "role": "heading",
       "name": "语义 Token（业务代码唯一可用层）— 随主题实时切换",
       "level": 3
@@ -112,9 +120,17 @@
       "level": 2
     },
     {
+      "role": "region",
+      "name": "字体刻度示例"
+    },
+    {
       "role": "heading",
       "name": "间距 · 网格 · 海拔 · 焦点",
       "level": 2
+    },
+    {
+      "role": "region",
+      "name": "4px 间距刻度示例"
     },
     {
       "role": "button",
@@ -194,6 +210,10 @@
       "level": 3
     },
     {
+      "role": "region",
+      "name": "数据表示例"
+    },
+    {
       "role": "heading",
       "name": "Media · 媒体",
       "level": 3
@@ -207,6 +227,10 @@
       "role": "heading",
       "name": "Toolbar / Composer · 复合容器",
       "level": 3
+    },
+    {
+      "role": "region",
+      "name": "代码块示例"
     },
     {
       "role": "heading",
@@ -308,6 +332,10 @@
     {
       "role": "textbox",
       "name": "Filter tokens"
+    },
+    {
+      "role": "table",
+      "name": "Token 浏览器对照表"
     },
     {
       "role": "heading",
@@ -1723,6 +1751,90 @@
     {
       "role": "button",
       "name": "Fix →"
+    },
+    {
+      "role": "button",
+      "name": "idle"
+    },
+    {
+      "role": "button",
+      "name": "pending"
+    },
+    {
+      "role": "button",
+      "name": "optimistic"
+    },
+    {
+      "role": "button",
+      "name": "confirmed"
+    },
+    {
+      "role": "button",
+      "name": "failed"
+    },
+    {
+      "role": "button",
+      "name": "rolledback"
+    },
+    {
+      "role": "status",
+      "name": "",
+      "text": "idle · 未提交",
+      "live": "polite",
+      "atomic": true,
+      "relevant": "additions text"
+    },
+    {
+      "role": "button",
+      "name": "no-access"
+    },
+    {
+      "role": "button",
+      "name": "deleted-elsewhere"
+    },
+    {
+      "role": "button",
+      "name": "partial"
+    },
+    {
+      "role": "button",
+      "name": "session-expired"
+    },
+    {
+      "role": "status",
+      "name": "",
+      "text": "no-access · 无权限访问",
+      "live": "polite",
+      "atomic": true,
+      "relevant": "additions text"
+    },
+    {
+      "role": "button",
+      "name": "generating"
+    },
+    {
+      "role": "button",
+      "name": "complete"
+    },
+    {
+      "role": "button",
+      "name": "adopted"
+    },
+    {
+      "role": "button",
+      "name": "rejected"
+    },
+    {
+      "role": "button",
+      "name": "failed"
+    },
+    {
+      "role": "status",
+      "name": "",
+      "text": "generating · 正在生成（可停止）",
+      "live": "polite",
+      "atomic": true,
+      "relevant": "additions text"
     },
     {
       "role": "columnheader",

@@ -4,6 +4,11 @@ export const CN_NUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 
 // 因此 numeric 事实携带 heading，规则不必回读全文。
 const NUMERIC_CANDIDATE = /\b(?:450|550|650)\b|(?:font-size|line-height)\s*[:：]|(?:字号|行高)\s*[:：]/;
 
+// R14 只管设计版本。运行时/工具链版本（Node 22、Chrome 131…）不是发布版本，
+// 出现在同一行时按“行有运行时关键词 + 主版本 ≥18”跳过，避免计划/评审文档里的
+// `Node v22.11.0` 被误判为设计版本引用。
+const RUNTIME_CTX = /\b(?:Node(?:\.js)?|node|Chrome|Chromium|Firefox|Safari)\b/;
+
 export function parseDoc(src, path = "") {
   const out = [];
   let heading = "";
@@ -14,8 +19,10 @@ export function parseDoc(src, path = "") {
       out.push({ type: "docref", kind: "section", file: m[1], section: m[2], line: i + 1 });
     for (const m of line.matchAll(/(?:第\s*)?(\d{2})\s*章/g))
       out.push({ type: "docref", kind: "chapter", file: m[1], line: i + 1 });
-    for (const m of line.matchAll(/\bv(\d+\.\d+\.\d+)\b/g))
+    for (const m of line.matchAll(/\bv(\d+\.\d+\.\d+)\b/g)) {
+      if (RUNTIME_CTX.test(line) && Number(m[1].split(".")[0]) >= 18) continue;
       out.push({ type: "docref", kind: "version", target: m[1], line: i + 1 });
+    }
     if (NUMERIC_CANDIDATE.test(line))
       out.push({ type: "numeric", text: line, heading, line: i + 1 });
   });

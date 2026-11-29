@@ -491,6 +491,9 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 .m-price .note { width: 100%; font-size: var(--m-text-xs); color: var(--m-fg-muted); font-weight: var(--m-weight-regular); }
 .m-price .bnpl { width: 100%; font-size: var(--m-text-xs); color: var(--m-fg); font-weight: var(--m-weight-regular); }
 .m-price .bnpl b { font-weight: var(--m-weight-medium); }
+/* 正文内链接不能只靠颜色区分（WCAG 1.4.1）：深色下 fg-link 与正文对比不足 3:1 时，
+   下划线是唯一不依赖色差的线索。 */
+.m-price .bnpl a { color: var(--m-fg-link); text-decoration: underline; text-underline-offset: 0.15em; }
 .m-price--lg .cur { font-size: var(--m-text-2xl); font-weight: var(--m-weight-semibold); }
 /* Swatch：48×48 热区（≥44）+ 24/32 视觉圆。视觉圆由 ::before 承载，
    颜色走 --m-swatch-color（来自 brand-tokens.css），边界用 border-strong（3.54:1）。 */
@@ -744,6 +747,8 @@ table.m-sr-only { table-layout: fixed; max-width: 1px; }
 @container (max-width: 720px) {
   .m-toolbar { flex-wrap: wrap; row-gap: var(--m-space-2); }
   .m-toolbar .spacer { display: none; }
+  /* 窄容器：composer 底栏允许换行，避免徽章 + 发送钮把页面撑出视口 */
+  .m-composer__bar { flex-wrap: wrap; row-gap: var(--m-space-2); }
 }
 
 /* ---- 侧栏折叠（mobile-first：默认 56px 首字徽标，≥1024 展开 240px） ---- */

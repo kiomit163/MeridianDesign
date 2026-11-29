@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前台设计对标：Dawn × Saleor × Still House</title>
+<meta name="description" content="对 Shopify Dawn、Saleor Storefront 与 Still House 的逐页、逐组件前台设计对标研究，含 12 项更优解与 5 个可交互提案原型。">
+<meta name="color-scheme" content="light">
+<style>
+/* ============================================================
+   0. Tokens
+   ============================================================ */
+:root{
+  --paper:#F4F0E7;
+  --paper-2:#EDE7DA;
+  --paper-3:#E4DDCE;
+  --card:#FBF8F1;
+  --ink:#141815;
+  --ink-2:#3C443E;
+  --muted:#6B726C;
+  --rule:color-mix(in oklab, var(--ink) 13%, transparent);
+  --rule-strong:color-mix(in oklab, var(--ink) 26%, transparent);
+  --green:#0F6B57;
+  --green-ink:#0B4F41;
+  --green-soft:#DCE7E1;
+  --clay:#A6533A;
+  --clay-soft:#F0DCD4;
+  --gold:#8A6A2D;
+  --gold-soft:#EEE3C9;
+
+  --font-display:"Fraunces Variable","Songti SC","STSong","SimSun",Georgia,serif;
+  --font-ui:"Inter Variable","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+
+  --rail:232px;
+  --maxw:1200px;
+  --ease:cubic-bezier(.22,.72,.2,1);
+  --shadow:0 1px 0 rgba(20,24,21,.04), 0 12px 32px -24px rgba(20,24,21,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-ui); font-size:15.5px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(color-mix(in oklab,var(--ink) 4%,transparent) .6px, transparent .7px);
+  background-size:22px 22px;
+}
+::selection{background:var(--green); color:#fff}
+a{color:inherit; text-decoration:none}
+a:hover{text-decoration:underline; text-underline-offset:.18em}
+img{max-width:100%; height:auto; display:block}
+button{font:inherit; color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:400; letter-spacing:-.015em; margin:0; line-height:1.1}
+p{margin:0 0 1em}
+ul,ol{margin:0; padding-inline-start:1.15em}
+li{margin-block:.28em}
+.mono{font-family:var(--font-mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute; left:-999px; top:0; background:var(--ink); color:#fff; padding:10px 16px; z-index:99}
+.skip:focus{left:12px; top:12px}
+
+/* ============================================================
+   1. Shell + rail
+   ============================================================ */
+.shell{max-width:1420px; margin:0 auto; padding:0 28px}
+.layout{display:grid; grid-template-columns:var(--rail) minmax(0,1fr); gap:0}
+.rail{
+  position:sticky; top:0; align-self:start; height:100svh;
+  padding:38px 28px 28px 0; border-inline-end:1px solid var(--rule);
+  display:flex; flex-direction:column; gap:22px;
+}
+.rail__mark{display:flex; align-items:center; gap:10px}
+.rail__monogram{
+  inline-size:30px; block-size:30px; border:1px solid var(--ink); border-radius:50%;
+  display:grid; place-items:center; font-family:var(--font-display); font-size:15px;
+}
+.rail__name{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; line-height:1.4; color:var(--muted)}
+.rail nav{display:flex; flex-direction:column; gap:2px}
+.rail nav a{
+  display:grid; grid-template-columns:26px 1fr; align-items:baseline; gap:6px;
+  padding:5px 0; font-size:12.5px; color:var(--muted); border:0;
+}
+.rail nav a b{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.08em; font-weight:500; color:var(--muted)}
+.rail nav a:hover{color:var(--ink); text-decoration:none}
+.rail nav a.active{color:var(--green-ink)}
+.rail nav a.active b{color:var(--green)}
+.rail nav a.active::after{content:""; inline-size:14px; block-size:1px; background:var(--green); display:inline-block; margin-inline-start:6px}
+.rail__foot{margin-block-start:auto; display:flex; flex-direction:column; gap:10px}
+.rail__bar{block-size:2px; background:var(--rule); position:relative; overflow:hidden}
+.rail__bar i{position:absolute; inset-block:0; inset-inline-start:0; inline-size:calc(var(--p,0)*100%); background:var(--green); transition:inline-size .12s linear}
+.rail__meta{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.1em; color:var(--muted); line-height:1.7}
+.main{min-width:0; padding:0 0 100px 46px}
+
+/* ============================================================
+   2. Masthead
+   ============================================================ */
+.masthead{padding:44px 0 30px; position:relative}
+.masthead::before{
+  content:""; position:absolute; inset-block-start:0; inset-inline:0; block-size:100%;
+  background:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 0/25% 100% repeat-x;
+  opacity:.5; pointer-events:none; z-index:-1;
+  mask-image:linear-gradient(to bottom, #000, transparent 88%);
+}
+.masthead__top{display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block-end:34px; border-block-end:1px solid var(--rule)}
+.masthead__kicker{display:flex; align-items:center; gap:12px}
+.masthead__tag{
+  font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+  border:1px solid var(--rule-strong); padding:4px 9px; border-radius:999px; color:var(--ink-2);
+}
+.masthead__date{font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; color:var(--muted)}
+.masthead h1{
+  font-size:clamp(40px,6.4vw,76px); line-height:.98; letter-spacing:-.03em;
+  margin:38px 0 0; max-width:none;
+}
+.masthead h1 em{display:block; font-style:italic; color:var(--green-ink); font-size:.56em; letter-spacing:-.015em; margin-block-start:.2em; line-height:1.06}
+.masthead__sub{
+  margin-block-start:20px; display:flex; align-items:baseline; flex-wrap:wrap; gap:10px 16px;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+}
+.masthead__sub b{color:var(--ink); font-weight:500}
+.masthead__lede{margin-block-start:26px; max-width:62ch; font-size:17px; line-height:1.75; color:var(--ink-2)}
+.masthead__figure{
+  margin:40px 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  border-block:1px solid var(--rule);
+}
+.stat{padding:20px 18px 18px; border-inline-start:1px solid var(--rule)}
+.stat:first-child{border-inline-start:0; padding-inline-start:0}
+.stat b{display:block; font-family:var(--font-display); font-size:34px; line-height:1; letter-spacing:-.02em}
+.stat span{display:block; margin-block-start:8px; font-size:11.5px; color:var(--muted); line-height:1.5}
+.stat span i{display:block; font-family:var(--font-mono); font-style:normal; font-size:9px; letter-spacing:.12em; margin-block-start:3px; color:var(--muted); opacity:.8}
+
+/* ============================================================
+   3. Verdict
+   ============================================================ */
+.verdict{
+  margin-block-start:34px; background:var(--card); border:1px solid var(--rule);
+  box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.verdict::before{content:""; position:absolute; inset-block:0; inset-inline-start:0; inline-size:3px; background:var(--green)}
+.verdict__head{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:14px 24px; border-block-end:1px solid var(--rule); background:color-mix(in oklab,var(--paper-2) 60%, transparent);
+}
+.verdict__head .mono{color:var(--green-ink)}
+.verdict__body{padding:24px 26px 8px}
+.verdict__lead{
+  font-family:var(--font-display); font-size:clamp(22px,2.6vw,30px); line-height:1.32;
+  letter-spacing:-.02em; margin:0 0 18px; max-width:34ch;
+}
+.verdict__lead b{color:var(--green-ink); font-weight:500}
+.verdict__cols{display:grid; grid-template-columns:1fr 1fr; gap:26px; padding-block-end:18px}
+.verdict__cols h4{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-block-end:8px}
+.verdict__cols p{font-size:14px; line-height:1.68; color:var(--ink-2); margin:0 0 .7em}
+.verdict__cols p:last-child{margin:0}
+.verdict__strip{display:grid; grid-template-columns:repeat(3,1fr); border-block-start:1px solid var(--rule); margin:0 26px 24px}
+.verdict__strip div{padding:14px 18px; border-inline-start:1px solid var(--rule)}
+.verdict__strip div:first-child{border:0; padding-inline-start:0}
+.verdict__strip b{display:block; font-size:12.5px; font-weight:600}
+.verdict__strip span{display:block; font-size:11.5px; color:var(--muted); margin-block-start:3px; line-height:1.5}
+
+/* ============================================================
+   4. Chapters + typography
+   ============================================================ */
+.chapter{padding-block-start:92px; scroll-margin-block-start:20px}
+.chapter__head{display:grid; grid-template-columns:64px minmax(0,1fr); gap:16px; padding-block-end:18px; border-block-end:1px solid var(--rule-strong)}
+.chapter__folio{
+  font-family:var(--font-display); font-size:34px; line-height:.9; letter-spacing:-.03em;
+  color:transparent; -webkit-text-stroke:1px var(--rule-strong); padding-block-start:4px;
+}
+.chapter__head h2{font-size:clamp(26px,3.2vw,38px); letter-spacing:-.025em}
+.chapter__head p{margin:8px 0 0; max-width:66ch; color:var(--muted); font-size:13.5px; line-height:1.65}
+.chapter__body{padding-block-start:30px}
+h3.sec{font-size:22px; margin:36px 0 12px; letter-spacing:-.02em}
+h4.sub{font-family:var(--font-mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin:26px 0 10px}
+.lead{font-size:16.5px; line-height:1.8; color:var(--ink-2); max-width:70ch}
+.small{font-size:12.5px; color:var(--muted); line-height:1.6}
+.rule-top{border-block-start:1px solid var(--rule); padding-block-start:18px}
+.fn{font-family:var(--font-mono); font-size:10.5px; color:var(--muted); letter-spacing:.02em; vertical-align:super; text-decoration:none}
+.fn:hover{color:var(--green)}
+
+/* ============================================================
+   5. Ledger tables
+   ============================================================ */
+.ledger-wrap{overflow-x:auto; margin-block:18px 8px; border-block:1px solid var(--rule-strong)}
+table.ledger{width:100%; border-collapse:collapse; font-size:13px; line-height:1.55; min-width:640px}
+.ledger thead th{
+  text-align:start; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:500; color:var(--muted); padding:11px 14px 10px; border-block-end:1px solid var(--rule); white-space:nowrap;
+}
+.ledger tbody td{border-block-start:1px solid var(--rule); padding:11px 14px; vertical-align:top}
+.ledger tbody tr:first-child td{border-block-start:0}
+.ledger tbody tr:hover{background:color-mix(in oklab,var(--green) 3.5%, transparent)}
+.ledger td:first-child{font-weight:500}
+.ledger .c{text-align:center; font-family:var(--font-mono); font-size:12px}
+.ledger caption{caption-side:bottom; text-align:start; font-size:11.5px; color:var(--muted); padding-block-start:9px}
+.dot{display:inline-block; inline-size:7px; block-size:7px; border-radius:50%; background:var(--green); vertical-align:1px}
+.dot--half{background:linear-gradient(90deg,var(--green) 50%,transparent 50%); box-shadow:inset 0 0 0 1px var(--green)}
+.dot--none{background:transparent; box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.tag{font-family:var(--font-mono); font-size:9px; letter-spacing:.09em; padding:3px 7px; border-radius:2px; white-space:nowrap}
+.tag--lead{background:var(--green-soft); color:var(--green-ink)}
+.tag--even{background:var(--paper-3); color:var(--ink-2)}
+.tag--behind{background:var(--clay-soft); color:var(--clay)}
+.tag--p0{background:var(--clay); color:#fff}
+.tag--p1{background:var(--gold-soft); color:#5C4715}
+.tag--p2{background:var(--paper-3); color:var(--ink-2)}
+
+/* Score table */
+.scores{table-layout:fixed; min-width:720px}
+.scores td:nth-child(n+2){text-align:center}
+.scores .bar{display:inline-flex; align-items:center; gap:3px; font-family:var(--font-mono); font-size:11px; color:var(--ink-2)}
+.scores .bar i{display:block; inline-size:5px; block-size:14px; background:var(--paper-3)}
+.scores .bar i.on{background:var(--green)}
+.scores .bar i.mid{background:color-mix(in oklab,var(--green) 45%, var(--paper-3))}
+.scores small{display:block; font-size:10.5px; color:var(--muted); font-family:var(--font-ui); letter-spacing:0; text-align:start; margin-block-start:2px}
+
+/* ============================================================
+   6. Page diagnosis
+   ============================================================ */
+.pages{display:flex; flex-direction:column; gap:0; margin-block-start:8px}
+.page{border-block-start:1px solid var(--rule); padding-block:26px}
+.page:first-child{border-block-start:0}
+.page__head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-block-end:14px}
+.page__head h3{font-size:23px; letter-spacing:-.02em}
+.page__folio{font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; color:var(--muted)}
+.page__route{font-family:var(--font-mono); font-size:10px; letter-spacing:.04em; color:var(--muted); opacity:.8}
+.page__grid{display:grid; grid-template-columns:1fr 1fr; gap:0 30px}
+.page__cell{padding-block:2px}
+.page__cell h4{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-block-end:7px}
+.page__cell p{font-size:13.5px; line-height:1.7; color:var(--ink-2); margin:0 0 .6em}
+.page__cell ul,.page__cell ol{font-size:13px; line-height:1.65; color:var(--ink-2); margin:0}
+.page__better{
+  grid-column:1/-1; margin-block-start:18px; padding:16px 18px 14px;
+  background:var(--card); border:1px solid var(--rule); border-inline-start:2px solid var(--green);
+}
+.page__better h4{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--green-ink); margin:0 0 8px}
+.page__better ol{margin:0; padding-inline-start:1.2em; font-size:13.5px; line-height:1.7}
+.page__better li{margin-block:.35em}
+.page__better li b{font-weight:600}
+.page__better .small{margin-block-start:9px}
+
+/* ============================================================
+   7. Specimens + demos
+   ============================================================ */
+.spec{
+  margin-block:26px 10px; background:var(--card); border:1px solid var(--rule);
+  box-shadow:var(--shadow);
+}
+.spec__bar{
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  padding:10px 16px; border-block-end:1px solid var(--rule);
+  background:color-mix(in oklab,var(--paper-2) 55%, transparent);
+}
+.spec__id{display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2)}
+.spec__live{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:9px; letter-spacing:.12em; color:var(--green-ink)}
+.spec__live::before{content:""; inline-size:5px; block-size:5px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px color-mix(in oklab,var(--green) 16%, transparent)}
+.spec__body{padding:22px 20px}
+.spec__note{border-block-start:1px solid var(--rule); padding:12px 20px; font-size:11.5px; color:var(--muted); line-height:1.6}
+.spec__note b{color:var(--ink-2); font-weight:600}
+.spec-grid{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:24px; align-items:start}
+.spec-grid--wide{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+
+/* Demo: shared shop UI */
+.demo{--demo-bg:#fff; --demo-ink:#141815; --demo-rule:rgba(20,24,21,.12); --demo-green:#0F6B57; font-family:var(--font-ui)}
+.demo-card{max-width:300px; background:var(--demo-bg); position:relative}
+.demo-card__media{position:relative; aspect-ratio:4/5; overflow:hidden; background:#EDE7DA}
+.demo-card__media img{width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease), opacity .35s var(--ease)}
+.demo-card__media img+img{position:absolute; inset:0; opacity:0}
+.demo-card:hover .demo-card__media img+img,.demo-card:focus-within .demo-card__media img+img{opacity:1}
+.demo-card:hover .demo-card__media img{transform:scale(1.02)}
+.demo-card__badge{position:absolute; inset-block-start:10px; inset-inline-start:10px; z-index:2; background:var(--demo-ink); color:#fff; font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; padding:3px 7px}
+.demo-card__body{padding-block-start:10px}
+.demo-card__sub{font-size:11px; color:#6B726C; display:block}
+.demo-card__name{font-family:var(--font-display); font-size:19px; letter-spacing:-.01em; display:inline-block; margin-block:1px 3px; color:var(--demo-ink)}
+.demo-card__rating{font-size:11px; color:#6B726C; display:flex; align-items:center; gap:4px}
+.demo-card__rating svg{width:11px; height:11px; fill:currentColor; color:#141815}
+.demo-card__foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-block-start:6px}
+.demo-price{font-size:13px; font-variant-numeric:tabular-nums}
+.demo-price s{color:#8A918B; margin-inline-start:5px; font-size:11.5px}
+.demo-swatches{display:flex; gap:5px}
+.demo-swatches button{
+  inline-size:16px; block-size:16px; border-radius:50%; border:1px solid rgba(20,24,21,.18);
+  background:var(--sw); padding:0; cursor:pointer; position:relative;
+}
+.demo-swatches button[aria-pressed="true"]{box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px var(--demo-ink)}
+.demo-swatches button[data-sold]{background:linear-gradient(135deg, transparent 45%, rgba(20,24,21,.55) 46%, rgba(20,24,21,.55) 54%, transparent 55%), var(--sw)}
+.demo-cta{
+  display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
+  border:1px solid var(--demo-ink); background:var(--demo-ink); color:#fff;
+  padding:10px 12px; font-size:12px; letter-spacing:.02em; cursor:pointer; margin-block-start:10px;
+  transition:background .2s var(--ease), color .2s var(--ease);
+}
+.demo-cta:hover{background:var(--demo-green); border-color:var(--demo-green)}
+.demo-cta--ghost{background:transparent; color:var(--demo-ink)}
+.demo-cta--ghost:hover{background:var(--demo-ink); color:#fff}
+.demo-cta:focus-visible{outline:2px solid var(--demo-green); outline-offset:2px}
+.demo-cta[disabled]{opacity:.45; cursor:not-allowed}
+.demo-cta__sub{display:block; font-size:10px; opacity:.7; font-weight:400}
+.demo-options{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-block-start:8px;
+  max-block-size:0; overflow:hidden; opacity:0; transition:max-block-size .3s var(--ease), opacity .2s var(--ease), margin .3s var(--ease);
+}
+.demo-options.is-open{max-block-size:80px; opacity:1}
+.demo-options button{
+  border:1px solid var(--demo-rule); background:#fff; padding:7px 4px; font-size:10.5px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--demo-ink);
+}
+.demo-options button i{inline-size:14px; block-size:14px; border-radius:50%; background:var(--sw); border:1px solid rgba(20,24,21,.16); display:block}
+.demo-options button[aria-pressed="true"]{border-color:var(--demo-ink); box-shadow:inset 0 0 0 1px var(--demo-ink)}
+.demo-options button[data-sold]{color:#8A918B}
+.demo-options button[data-sold] i{background:linear-gradient(135deg,transparent 45%,rgba(20,24,21,.5) 46%,rgba(20,24,21,.5) 54%,transparent 55%),var(--sw)}
+.demo-options button[data-sold]::after{content:"缺货"; font-size:8.5px; letter-spacing:.04em}
+.demo-hint{font-size:10.5px; color:#6B726C; margin:7px 0 0; min-block-size:1.2em; line-height:1.45}
+.demo-added{background:var(--demo-green)!important; border-color:var(--demo-green)!important}
+
+/* Demo: buybox */
+.demo-buy{display:grid; grid-template-columns:170px minmax(0,1fr); gap:16px; align-items:start; background:#fff; padding:14px; border:1px solid var(--demo-rule)}
+.demo-buy__media{aspect-ratio:4/5; overflow:hidden; background:#EDE7DA}
+.demo-buy__media img{width:100%; height:100%; object-fit:cover}
+.demo-buy h5{font-family:var(--font-display); font-size:17px; margin:0 0 2px; letter-spacing:-.01em}
+.demo-buy__price{font-size:15px; font-variant-numeric:tabular-nums; margin-block:4px 2px}
+.demo-buy__stock{font-size:11px; color:#6B726C}
+.demo-buy__stock b{color:var(--demo-green); font-weight:600}
+.demo-buy__stock.is-out b{color:#A6533A}
+.demo-chips{display:flex; gap:5px; margin-block:8px 4px; flex-wrap:wrap}
+.demo-chips button{
+  display:inline-flex; align-items:center; gap:5px; border:1px solid var(--demo-rule); background:#fff;
+  padding:5px 8px; font-size:11px; cursor:pointer;
+}
+.demo-chips button i{inline-size:11px; block-size:11px; border-radius:50%; background:var(--sw); border:1px solid rgba(20,24,21,.15)}
+.demo-chips button[aria-pressed="true"]{border-color:var(--demo-ink); box-shadow:inset 0 0 0 1px var(--demo-ink)}
+.demo-chips button[data-sold]{text-decoration:line-through; text-decoration-color:rgba(20,24,21,.35); color:#8A918B}
+.demo-live{
+  margin-block-start:9px; font-size:10.5px; line-height:1.45; color:#6B726C;
+  border-block-start:1px dashed var(--demo-rule); padding-block-start:7px; min-block-size:2.4em;
+}
+
+/* Demo: search */
+.demo-search{position:relative; max-width:460px; background:#fff; border:1px solid var(--demo-rule); padding:14px}
+.demo-search__field{display:flex; align-items:center; gap:8px; border:1px solid var(--demo-rule); padding:8px 10px; background:#fff}
+.demo-search__field svg{width:15px; height:15px; flex:none; color:#6B726C}
+.demo-search__field input{border:0; outline:0; width:100%; font-size:13px; background:transparent; color:var(--demo-ink)}
+.demo-search__field:focus-within{border-color:var(--demo-ink); box-shadow:0 0 0 1px var(--demo-ink)}
+.demo-results{margin-block-start:10px; max-block-size:340px; overflow:auto}
+.demo-results[hidden]{display:none}
+.demo-group__label{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:#8A918B; margin:9px 0 4px}
+.demo-opt{display:flex; align-items:center; gap:9px; padding:6px; cursor:pointer; border:1px solid transparent}
+.demo-opt:hover,.demo-opt[aria-selected="true"]{background:#F4F0E7; border-color:var(--demo-rule)}
+.demo-opt img{width:30px; height:38px; object-fit:cover; flex:none; background:#EDE7DA}
+.demo-opt b{font-size:12px; font-weight:500; display:block; line-height:1.3}
+.demo-opt span{font-size:10.5px; color:#6B726C; display:block}
+.demo-opt__price{margin-inline-start:auto; font-size:11px; white-space:nowrap}
+.demo-opt__meta{font-size:9px; color:#8A918B; white-space:nowrap}
+.demo-empty{padding:10px 4px; font-size:11.5px; color:#6B726C; line-height:1.6}
+.demo-empty b{display:block; color:var(--demo-ink); font-size:12px; margin-block-end:3px}
+.demo-chipline{display:flex; gap:5px; flex-wrap:wrap; margin-block-start:7px}
+.demo-chipline button{border:1px solid var(--demo-rule); background:#fff; font-size:10px; padding:3px 7px; cursor:pointer}
+
+/* Demo: receipt */
+.demo-receipt-wrap{position:relative; min-block-size:210px; background:#FBF8F1; border:1px solid var(--demo-rule); padding:14px; display:flex; flex-direction:column; gap:10px}
+.demo-receipt__row{display:flex; gap:8px; flex-wrap:wrap}
+.demo-mini-btn{border:1px solid var(--demo-ink); background:#fff; padding:7px 10px; font-size:11px; cursor:pointer}
+.demo-mini-btn:hover{background:var(--demo-ink); color:#fff}
+.demo-cartcount{margin-inline-start:auto; font-size:11px; color:#6B726C; align-self:center}
+.demo-progress{block-size:3px; background:#E4DDCE; position:relative; overflow:hidden; margin-block-start:4px}
+.demo-progress i{position:absolute; inset-block:0; inset-inline-start:0; background:var(--demo-green); inline-size:var(--w,0%); transition:inline-size .5s var(--ease)}
+.demo-receipt{
+  margin-block-start:auto; background:#141815; color:#fff; padding:11px 13px;
+  display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:center;
+  transform:translateY(12px); opacity:0; pointer-events:none; transition:transform .35s var(--ease), opacity .3s var(--ease);
+}
+.demo-receipt.is-on{transform:none; opacity:1; pointer-events:auto}
+.demo-receipt b{font-size:11.5px; font-weight:500}
+.demo-receipt p{margin:1px 0 0; font-size:10px; color:rgba(255,255,255,.68); line-height:1.4}
+.demo-receipt__actions{display:flex; gap:6px; grid-row:1/3}
+.demo-receipt__actions a,.demo-receipt__actions button{border:1px solid rgba(255,255,255,.35); background:transparent; color:#fff; font-size:10px; padding:4px 8px; cursor:pointer; white-space:nowrap}
+.demo-receipt__actions a:hover,.demo-receipt__actions button:hover{background:#fff; color:#141815}
+.demo-freebar{font-size:10.5px; color:#6B726C; margin-block-start:4px}
+
+/* Demo: filter */
+.demo-filter{background:#fff; border:1px solid var(--demo-rule); padding:14px; max-width:420px}
+.demo-filter__head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:11px; margin-block-end:9px}
+.demo-filter__head b{font-size:12px; font-weight:600}
+.demo-filter label{display:flex; align-items:center; gap:7px; font-size:12px; padding:3px 0; cursor:pointer}
+.demo-filter input{accent-color:var(--demo-green); width:14px; height:14px}
+.demo-filter label span.n{margin-inline-start:auto; font-size:10.5px; color:#8A918B; font-variant-numeric:tabular-nums}
+.demo-filter label[data-zero]{color:#A0A6A0}
+.demo-filter label[data-zero] span.n{color:#B4573A}
+.demo-matrix{font-size:10.5px; color:#6B726C; margin-block-start:7px; min-block-size:2.2em; line-height:1.5}
+.demo-matrix b{color:var(--demo-ink); font-weight:600}
+
+/* State grid */
+.states{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.state{background:#fff; border:1px solid var(--rule); padding:12px 10px 10px; display:flex; flex-direction:column; gap:8px}
+.state .demo-cta{margin:0; font-size:11px; padding:8px}
+.state small{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+.state .s-load{background:color-mix(in oklab,var(--green) 55%, #141815); border-color:transparent}
+.state .s-load::after{content:""; width:9px; height:9px; border:1.5px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; margin-inline-start:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.state .s-done{background:var(--green); border-color:var(--green)}
+.state .s-out{background:var(--paper-3); border-color:var(--rule-strong); color:var(--muted); cursor:not-allowed}
+.state .s-un{background:transparent; border-style:dashed; color:var(--muted)}
+.state .s-err{background:var(--clay); border-color:var(--clay)}
+.state .s-off{background:#fff; border-color:var(--rule); color:var(--muted)}
+
+/* Compare 3-col */
+.compare{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-block:1px solid var(--rule); margin-block:14px}
+.compare>div{padding:14px 14px 14px 0; border-inline-start:1px solid var(--rule); padding-inline-start:14px}
+.compare>div:first-child{border:0; padding-inline-start:0}
+.compare h5{font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+.compare p{font-size:12px; line-height:1.6; margin:0; color:var(--ink-2)}
+.compare .win{color:var(--green-ink); font-weight:600}
+
+/* Callout */
+.callout{
+  border:1px solid var(--rule); background:color-mix(in oklab,var(--green-soft) 42%, var(--card));
+  padding:16px 18px; margin-block:20px; display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;
+}
+.callout__k{font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--green-ink); padding-block-start:3px}
+.callout p{font-size:13.5px; line-height:1.68; margin:0; color:var(--ink-2)}
+.callout p+p{margin-block-start:.5em}
+
+/* Proposal table */
+.proposals td:first-child{width:26px; font-family:var(--font-mono); color:var(--muted)}
+.proposals td:nth-child(2){font-weight:500; min-width:180px}
+.proposals td:nth-child(3){font-size:12.5px; color:var(--ink-2)}
+.proposals td:last-child{white-space:nowrap; font-family:var(--font-mono); font-size:10.5px; color:var(--muted)}
+
+/* Anti-pattern list */
+.anti{display:grid; grid-template-columns:1fr 1fr; gap:0 30px}
+.anti div{padding:14px 0; border-block-start:1px solid var(--rule)}
+.anti b{display:block; font-family:var(--font-display); font-size:16.5px; font-weight:500; margin-block-end:5px}
+.anti p{font-size:13px; line-height:1.65; color:var(--ink-2); margin:0}
+.anti .why{font-family:var(--font-mono); font-size:9px; letter-spacing:.1em; color:var(--clay); text-transform:uppercase; display:block; margin-block-end:4px}
+
+/* Roadmap */
+.batch{display:grid; grid-template-columns:110px minmax(0,1fr) 180px; gap:18px; padding-block:18px; border-block-start:1px solid var(--rule)}
+.batch__k{font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; color:var(--green-ink); padding-block-start:4px}
+.batch h4{font-size:17px; margin-block-end:6px}
+.batch p{font-size:13px; line-height:1.65; color:var(--ink-2); margin:0}
+.batch ul{font-size:12.5px; color:var(--ink-2); margin:0; padding-inline-start:1.05em}
+.batch ul li{margin-block:.2em}
+.accept{border-inline-start:1px solid var(--rule); padding-inline-start:18px; font-size:12.5px; color:var(--ink-2)}
+.accept b{display:block; font-family:var(--font-mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-block-end:6px}
+
+/* Appendix */
+.appendix a{text-decoration:underline; text-decoration-color:var(--rule-strong); text-underline-offset:.2em}
+.appendix a:hover{text-decoration-color:var(--green)}
+.footnote-list{font-size:12.5px; color:var(--muted); line-height:1.7; padding-inline-start:1.2em}
+.footnote-list li{margin-block:.35em}
+.colophon{margin-block-start:60px; padding-block-start:20px; border-block-start:1px solid var(--rule-strong); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+
+/* Reveal */
+.rv{opacity:0; transform:translateY(10px)}
+.rv.in{opacity:1; transform:none; transition:opacity .55s var(--ease), transform .55s var(--ease)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1; transform:none}
+  *{animation-duration:.001ms!important; transition-duration:.001ms!important}
+}
+
+/* ============================================================
+   8. Responsive
+   ============================================================ */
+@media (max-width:1180px){
+  .layout{grid-template-columns:1fr}
+  .rail{display:none}
+  .main{padding-inline:0}
+  .spec-grid,.spec-grid--wide{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  body{font-size:15px}
+  .shell{padding:0 18px}
+  .masthead{padding-block-start:26px}
+  .masthead__figure{grid-template-columns:1fr 1fr}
+  .stat{padding:14px 12px}
+  .stat:nth-child(3){border-inline-start:0; padding-inline-start:0}
+  .stat:nth-child(3),.stat:nth-child(4){border-block-start:1px solid var(--rule)}
+  .verdict__cols{grid-template-columns:1fr; gap:12px}
+  .verdict__strip{grid-template-columns:1fr; margin-inline:18px}
+  .verdict__strip div{border-inline-start:0; padding-inline-start:0; border-block-start:1px solid var(--rule)}
+  .verdict__strip div:first-child{border-block-start:0}
+  .chapter{padding-block-start:64px}
+  .chapter__head{grid-template-columns:44px 1fr}
+  .chapter__folio{font-size:26px}
+  .page__grid{grid-template-columns:1fr}
+  .page__better{grid-column:auto}
+  .states{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:1fr}
+  .compare>div{border-inline-start:0; padding-inline-start:0; border-block-start:1px solid var(--rule)}
+  .compare>div:first-child{border-block-start:0}
+  .anti{grid-template-columns:1fr}
+  .batch{grid-template-columns:1fr; gap:8px}
+  .accept{border-inline-start:0; padding-inline-start:0; border-block-start:1px solid var(--rule); padding-block-start:10px}
+  .demo-buy{grid-template-columns:1fr}
+  .demo-buy__media{max-width:200px}
+}
+@media print{
+  .rail,.demo-receipt__actions{display:none}
+  body{background:#fff}
+  .spec,.verdict{box-shadow:none}
+  .chapter{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="shell">
+<div class="layout">
+
+  <!-- ================= RAIL ================= -->
+  <aside class="rail" aria-label="目录">
+    <div class="rail__mark">
+      <span class="rail__monogram">S</span>
+      <span class="rail__name">FRONT-OF-HOUSE<br>FIELD STUDY / 01</span>
+    </div>
+    <nav id="toc">
+      <a href="#verdict"><b>—</b><span>结论摘要</span></a>
+      <a href="#ch00"><b>00</b><span>方法与基线</span></a>
+      <a href="#ch01"><b>01</b><span>三家的位置</span></a>
+      <a href="#ch02"><b>02</b><span>逐页诊断</span></a>
+      <a href="#ch03"><b>03</b><span>组件深潜</span></a>
+      <a href="#ch04"><b>04</b><span>十二项更优解</span></a>
+      <a href="#ch05"><b>05</b><span>不该学的</span></a>
+      <a href="#ch06"><b>06</b><span>落地与验收</span></a>
+      <a href="#appendix"><b>A</b><span>参考索引</span></a>
+    </nav>
+    <div class="rail__foot">
+      <div class="rail__bar" aria-hidden="true"><i></i></div>
+      <div class="rail__meta">47 PAGES AUDITED<br>3 BASELINES<br>5 LIVE PROTOTYPES</div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main" id="main">
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead__top">
+        <div class="masthead__kicker">
+          <span class="masthead__tag">Field study</span>
+          <span class="masthead__tag">Front of house</span>
+          <span class="masthead__tag">Page by page</span>
+        </div>
+        <span class="masthead__date">2026.11 · REV 1.0</span>
+      </div>
+
+      <h1>前台设计对标<br><em>Dawn × Saleor × Still House</em></h1>
+      <p class="masthead__sub"><b>Shopify Dawn</b> main + v11 客户账户 <span aria-hidden="true">/</span> <b>saleor/storefront</b> main（Paper 重构）<span aria-hidden="true">/</span> <b>Still House</b> 47 页静态原型</p>
+      <p class="masthead__lede">这不是一份“哪个模板更好看”的评测。它要回答一个更窄的问题：在 DTC 独立站前台，Still House 已经做对的部分之外，逐页、逐个组件，还有没有<strong>更优秀的解决方案</strong>——以及那些方案为什么成立。</p>
+
+      <figure class="masthead__figure">
+        <div class="stat"><b>47</b><span>页面逐页核验<i>PAGES</i></span></div>
+        <div class="stat"><b>3</b><span>套基线对照<i>SYSTEMS</i></span></div>
+        <div class="stat"><b>12</b><span>项可落地更优解<i>PROPOSALS</i></span></div>
+        <div class="stat"><b>5</b><span>个可交互提案原型<i>PROTOTYPES</i></span></div>
+      </figure>
+    </header>
+
+    <!-- Verdict -->
+    <section class="verdict" id="verdict" aria-labelledby="verdict-title">
+      <div class="verdict__head">
+        <span class="mono" id="verdict-title">结论 / Verdict</span>
+        <span class="mono" style="color:var(--muted)">A- / 可越过模板层</span>
+      </div>
+      <div class="verdict__body">
+        <p class="verdict__lead">Still House 的视觉已经越级；它缺的不是版式，而是<b>每个组件的状态空间</b>。</p>
+        <div class="verdict__cols">
+          <div>
+            <h4>已经领先的部分</h4>
+            <p>品牌叙事、编辑化版式、信任构建（交期 / 免邮 / 维修承诺）、设计系统治理（Meridian tokens + 语义化 CSS）、订单时间线——这些已经超过 Dawn 与 Saleor 的默认前台，不是“接近”，是“更好”。</p>
+            <p>它的问题不在于不好看，而在于很多组件只有“正确的外观”，没有“完整的状态”：缺货、不可组合、低库存、加载失败、零结果、离线，这些都没有被设计过。</p>
+          </div>
+          <div>
+            <h4>两套参考真正值钱的地方</h4>
+            <p><strong>Dawn 的价值是状态机。</strong>不可用变体禁用、<span class="mono">?section_id</span> 局部重渲染、combobox 键盘导航、焦点陷阱与还焦、数量保存去抖与结账前 flush——都是“把边界情况做完”的工程。</p>
+            <p><strong>Saleor 的价值是 URL 契约。</strong>筛选、排序、游标、变体、结账步骤全部落到 URL，刷新 / 分享 / 后退都可复现；乐观 UI 与同构骨架把等待感压到最低。</p>
+          </div>
+        </div>
+        <div class="verdict__strip">
+          <div><b>不要照搬 Dawn 的版式</b><span>通用模板的妥协，会稀释编辑化品牌。</span></div>
+          <div><b>不要照搬 Saleor 的检索</b><span>没有预测搜索与分面聚合，是明确的退步。</span></div>
+          <div><b>第三方案：状态机 × 编辑化</b><span>用 Still House 的语言，重写两套机制。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 00 -->
+    <section class="chapter" id="ch00">
+      <div class="chapter__head">
+        <span class="chapter__folio">00</span>
+        <div>
+          <h2>方法与基线</h2>
+          <p>先把“感觉”排除掉：三套系统都按文件核验，而不是按截图印象；Still House 的 47 个页面、6 个资产文件逐个读过。</p>
+        </div>
+      </div>
+      <div class="chapter__body">
+        <div class="compare">
+          <div>
+            <h5>Shopify Dawn</h5>
+            <p>仓库 <span class="mono">Shopify/dawn</span> main 分支，客户账户对照 v11。核验 <span class="mono">templates/*.json</span>、<span class="mono">sections/</span>、<span class="mono">snippets/</span>、<span class="mono">assets/global.js</span>、<span class="mono">facets.js</span>、<span class="mono">product-info.js</span>。它是 OS 2.0 的“最小公共分母”，强在边界情况。</p>
+          </div>
+          <div>
+            <h5>Saleor Storefront</h5>
+            <p>仓库 <span class="mono">saleor/storefront</span> main。2026-03 已重构为 Paper 参考店，路由迁到 <span class="mono">src/app/(storefront)/[locale]/[channel]</span>，结账并入 <span class="mono">src/app/(checkout)</span>。强在 URL 状态与服务端流式。</p>
+          </div>
+          <div>
+            <h5>Still House</h5>
+            <p>47 个静态页 + <span class="mono">still-house/assets/{css,js}</span>。已有 Meridian 设计系统、语义 token、URL 同步、骨架类、焦点陷阱。评级：高保真原型，非生产接线。</p>
+          </div>
+        </div>
+
+        <h4 class="sub">判定口径</h4>
+        <p class="lead">每个页面按五个维度打分（0–10），但不做“总分排名”——总分会把不同性质的问题抹平。真正决定优先级的是最后一列：<em>对标缺口</em>，即“参考实现已经解决、而本站尚未解决”的那一类问题。</p>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead>
+              <tr><th>维度</th><th>看什么</th><th>为什么对 DTC 重要</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>视觉叙事</td><td>版式节奏、摄影使用、字体与留白、品牌语气</td><td>决定“这是不是一个值得多看一眼的品牌”</td></tr>
+              <tr><td>信息架构</td><td>页面区块顺序、层级、跨页一致性、内容与商品的关系</td><td>决定用户能否在 3 次点击内建立判断</td></tr>
+              <tr><td>交易机制</td><td>变体、库存、价格、加购、结账、账户的真实状态处理</td><td>决定“想买的人能不能顺利买成”</td></tr>
+              <tr><td>状态完备</td><td>空 / 零结果 / 错误 / 离线 / 售罄 / 加载</td><td>决定边缘 20% 的用户是否被丢掉</td></tr>
+              <tr><td>无障碍</td><td>键盘路径、焦点管理、读屏播报、对比度、动效降级</td><td>既是合规，也是移动端可用性的底座</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="callout__k">方法说明</span>
+          <div>
+            <p>报告中的“更优解”不是三家功能的并集，而是<strong>在 Still House 的视觉与内容前提下，重新设计一次组件</strong>。凡是照搬会破坏品牌语气或属于过度工程的，都放进第 05 章“不该学的”。</p>
+            <p>第 03 章的 5 个原型是可直接操作的真实 DOM，不是截图；它们只用原生 HTML/CSS/JS，证明这些方案在静态站也能落地。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 01 -->
+    <section class="chapter" id="ch01">
+      <div class="chapter__head">
+        <span class="chapter__folio">01</span>
+        <div>
+          <h2>三家的位置</h2>
+          <p>先看覆盖面，再看能力面。很多“差距”其实是页面缺失，不是设计水平差异。</p>
+        </div>
+      </div>
+      <div class="chapter__body">
+        <h4 class="sub">页面覆盖</h4>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead>
+              <tr><th>页面类型</th><th class="c">Dawn</th><th class="c">Saleor</th><th class="c">Still House</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>首页</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>三家都有，组织逻辑不同</td></tr>
+              <tr><td>集合索引</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot"></span></td><td>Saleor 只有 <span class="mono">[slug]</span>，无索引页</td></tr>
+              <tr><td>列表页 PLP</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>筛选深度差异最大</td></tr>
+              <tr><td>商品页 PDP</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>变体与媒体是分水岭</td></tr>
+              <tr><td>搜索结果页</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>三家的检索能力完全不同</td></tr>
+              <tr><td>预测搜索</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--half"></span></td><td>本站有面板，缺键盘语义</td></tr>
+              <tr><td>购物车抽屉</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>反馈策略不同</td></tr>
+              <tr><td>购物车页</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td>Saleor 页面无步进器</td></tr>
+              <tr><td>结账</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>Dawn 结账由 Shopify 提供，不在主题内</td></tr>
+              <tr><td>订单确认 / 详情</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>本站时间线最完整</td></tr>
+              <tr><td>账户 / 地址簿</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>功能面相近，动作面不同</td></tr>
+              <tr><td>心愿单</td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot"></span></td><td>Dawn / Saleor 均无</td></tr>
+              <tr><td>内容 / 博客</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot"></span></td><td>Saleor 只有 CMS 单页</td></tr>
+              <tr><td>尺码 / 护理 / 工艺</td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot"></span></td><td>本站的差异化内容资产</td></tr>
+              <tr><td>订单追踪</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>Dawn 依赖账户内订单</td></tr>
+              <tr><td>404</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td>Dawn 的 404 没有搜索框</td></tr>
+              <tr><td>密码 / 礼品卡</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--none"></span></td><td>静态原型不需要，非缺口</td></tr>
+            </tbody>
+            <caption><span class="dot"></span> 完整实现　<span class="dot--half"></span> 部分实现　<span class="dot--none"></span> 缺失</caption>
+          </table>
+        </div>
+
+        <h4 class="sub">能力面对照</h4>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead>
+              <tr><th>能力</th><th class="c">Dawn</th><th class="c">Saleor</th><th class="c">Still House</th><th>结论</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>变体可用性矩阵</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--none"></span></td><td>本站最大单点缺口</td></tr>
+              <tr><td>变体 ↔ 媒体联动</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--half"></span></td><td>只换图，不换价与库存</td></tr>
+              <tr><td>预测搜索键盘导航</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--half"></span></td><td>有最近搜索，缺 combobox</td></tr>
+              <tr><td>分面计数重算</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--none"></span></td><td>静态站可构建期解决</td></tr>
+              <tr><td>URL 即状态</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--half"></span></td><td>筛选 / 变体已做，排序未验证</td></tr>
+              <tr><td>加购反馈策略</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot--half"></span></td><td>三家都会打断，见 06</td></tr>
+              <tr><td>内容 ↔ 商品互链</td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--half"></span></td><td>有 Journal，无结构化回路</td></tr>
+              <tr><td>预期管理（交期 / 免邮 / 退货）</td><td class="c"><span class="dot--none"></span></td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td>本站领先，但未同源</td></tr>
+              <tr><td>无障碍基线</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot--half"></span></td><td>本站有焦点陷阱，缺播报</td></tr>
+              <tr><td>结构化数据</td><td class="c"><span class="dot--half"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot--half"></span></td><td>本站缺评分 / 运费 / 退货</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="callout__k">读法</span>
+          <div>
+            <p><strong>Dawn 是“防御型”基线</strong>：它把电商的边界情况做到不出错，但视觉与内容只是容器。<strong>Saleor 是“进攻型”基线</strong>：它假设你有设计与内容团队，把状态与数据契约做干净，剩下交给你。<strong>Still House 已经站在 Saleor 的假设里，却没有接上 Dawn 的防御。</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 02 -->
+    <section class="chapter" id="ch02">
+      <div class="chapter__head">
+        <span class="chapter__folio">02</span>
+        <div>
+          <h2>逐页诊断</h2>
+          <p>十一个页面组，覆盖 47 个实际页面。每组只回答三件事：现在做到了什么、参考实现多做了什么、还值不值得改。</p>
+        </div>
+      </div>
+      <div class="chapter__body">
+
+        <h4 class="sub">评分与缺口</h4>
+        <div class="ledger-wrap">
+          <table class="ledger scores">
+            <thead>
+              <tr><th style="width:150px">页面组</th><th>视觉叙事</th><th>信息架构</th><th>交易机制</th><th>状态完备</th><th>无障碍</th><th style="width:190px">对标缺口（一句话）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>首页</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i>9</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="mid"></i><i></i><i></i>5</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>首屏无商品信号，叙事到购买断了一格</small></td>
+              </tr>
+              <tr>
+                <td>集合索引</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i>9</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><span class="bar"><i class="on"></i><i></i><i></i><i></i><i></i>2</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="mid"></i><i></i><i></i>5</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>编辑页没有价格 / 在售数量 / 材质入口</small></td>
+              </tr>
+              <tr>
+                <td>列表页 PLP</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>计数不随选择重算，零结果选项未禁用</small></td>
+              </tr>
+              <tr>
+                <td>商品页 PDP</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>色点只换图，不换价 / 库存 / CTA</small></td>
+              </tr>
+              <tr>
+                <td>搜索</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i>4</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="mid"></i><i></i><i></i>5</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><small>无 combobox 键盘路径与零结果救援</small></td>
+              </tr>
+              <tr>
+                <td>购物车</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>加购即抢焦点，行级规则与错误缺失</small></td>
+              </tr>
+              <tr>
+                <td>结账与确认</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i>9</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>已完成段落不收束，无顶部错误摘要</small></td>
+              </tr>
+              <tr>
+                <td>账户体系</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i>4</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="mid"></i><i></i><i></i>5</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><small>有状态、没有“下一步动作”</small></td>
+              </tr>
+              <tr>
+                <td>Journal 内容</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i>9</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i></i><i></i><i></i><i></i>2</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="mid"></i><i></i><i></i>5</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>内容没有接回商品，阅读无状态</small></td>
+              </tr>
+              <tr>
+                <td>品牌与服务</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i>9</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i></i><i></i><i></i><i></i>2</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>服务信息仍要跳页，未在决策点出现</small></td>
+              </tr>
+              <tr>
+                <td>异常与空态</td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>6</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i>4</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i>7</span></td>
+                <td><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>8</span></td>
+                <td><small>单页质量高，状态类型不成体系</small></td>
+              </tr>
+            </tbody>
+            <caption>评分为设计判断（非用户测试），用于定位缺口而非排名。5 格 = 10 分制刻度。</caption>
+          </table>
+        </div>
+
+        <div class="pages">
+
+          <!-- P01 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P01</span>
+              <h3>首页</h3>
+              <span class="page__route">index.html</span>
+              <span class="tag tag--lead">视觉领先</span>
+              <span class="tag tag--behind">交易入口落后</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>全幅 hero + 四类目 split + 承诺条 + 品牌长图 + 四张商品卡 + 评价墙 + Journal 双栏 + 订阅。节奏是“主张 → 分类 → 承诺 → 证据 → 社会证明 → 内容”，是成熟 DTC 首页的叙事顺序。</p>
+                <p>但首屏只有一个 CTA，没有任何商品名、价格、库存或交期信号；商品卡没有加购路径，整站第一次可购买动作发生在离开首页之后。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn 的 <span class="mono">templates/index.json</span> 默认是 <span class="mono">image-banner</span> + <span class="mono">featured-collection</span>，商品网格紧接首屏，视觉中性但转化路径短。</li>
+                  <li>Saleor Paper 首页是 <span class="mono">MediaHero</span> → <span class="mono">FeaturedCollectionSection</span> → <span class="mono">CategoryTileGrid</span> → <span class="mono">ImageWithText</span>，模块化更强，但同样没有把“当季主张”与“可买对象”绑在一起。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>首屏加一条“当季三件”微列表</b>：名称 + 价格 + 2 个色点 + 库存状态，横向 3 行，置于 CTA 下方。品牌主张从此直接连到可购买对象，而不是只连到“Shop”。</li>
+                  <li><b>类目 split 每行补三个事实</b>：起价、在售数量、下次补货。现在的“6 objects”只是目录计数，不是购买信号。</li>
+                  <li><b>增加“一文三物”条</b>：把 Journal 的一篇文章与文中三件商品并置，形成内容 → 商品的回路；Dawn 的 <span class="mono">featured-blog</span> 只到文章为止。</li>
+                </ol>
+                <p class="small">前两条改动都在现有版式内，不新增区块；第三条是真正的差异化。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- P02 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P02</span>
+              <h3>集合索引</h3>
+              <span class="page__route">collections/index.html</span>
+              <span class="tag tag--lead">叙事领先</span>
+              <span class="tag tag--behind">无商品信号</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>三个交错的长条（编号 + 数量 + 描述 + 箭头），是全站最好的编辑页之一。问题是它只能“读”，不能“筛”：没有价格、没有在售状态、没有按材质进入的横向路径。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn 的 <span class="mono">main-list-collections</span> 是卡片网格 + 排序 + 分页，纯目录逻辑，没有叙事。</li>
+                  <li>Saleor 干脆没有集合索引：目录里只有 <span class="mono">collections/[slug]</span>；其首页 CTA 指向 <span class="mono">/collections</span>，是可复现的死链风险。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>页首一条材质 chip 行</b>（Stoneware / Glass / Linen / Oak / Wax），直接跳到 PLP 并预置对应 facet，与筛选同一套 URL 契约。</li>
+                  <li><b>每个长条补“起价 + 在售 + 最近补货”</b>，让编辑页也承担“能不能买、要多少钱”的判断。</li>
+                  <li>保留长条，不学 Dawn 的等权网格——这里的编辑节奏本身就是品牌资产。</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- P03 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P03</span>
+              <h3>列表页 PLP</h3>
+              <span class="page__route">shop/index.html + 三个分类页</span>
+              <span class="tag tag--lead">结构接近 Dawn</span>
+              <span class="tag tag--behind">计数不联动</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>五组 facet（类目 / 材质 / 颜色 / 价格 / 可用性）、实时可见计数、已选 chips、排序、Load more、移动端筛选抽屉带 “Show 11 results”、空态、URL 同步；卡片是双图悬停 + 色点 + 评分 + 促销价。结构完整度已经超过多数商业主题。</p>
+                <p>缺陷有三：每个选项后面的数字是硬编码的静态值；已选一个条件后，其他选项不会重算可用性；空态只会说“清除全部”。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn <span class="mono">assets/facets.js</span>：单个表单同时承载筛选与排序；0 计数且未选中的选项置灰；结果数用 <span class="mono">role="status"</span> 播报；<span class="mono">?section_id=</span> 局部重渲染 + <span class="mono">pushState/popstate</span>。</li>
+                  <li>Saleor <span class="mono">use-product-filters.ts</span>：URL 状态 + 乐观 UI，但价格是四个固定桶，选项计数只统计当前页样本，源码注释直接承认 “Saleor has no facet aggregations”。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>构建期生成 facet 矩阵</b>：把每个 SKU 的类目 / 材质 / 颜色 / 价格带 / 库存写成紧凑 JSON，选择后本地重算每个选项的可用数。11 个 SKU 的矩阵只有几 KB，比 Dawn 的整段 section 请求更快，也比 Saleor 的“当前页样本”准确。</li>
+                  <li><b>0 计数选项禁用并解释</b>：不是简单灰掉，而是 title 说明“当前筛选下无结果”。这是 Dawn 有、Saleor 没有的一层。</li>
+                  <li><b>结果解释条</b>替代单一计数：“8 of 11 · 2 filters · price low to high”，让用户随时知道当前视图是怎么来的。</li>
+                  <li><b>空态给可执行建议</b>：“移除 Linen 可多看 3 件”，而不是“清除全部”。这是三家都没有做到的。</li>
+                </ol>
+                <p class="small">见组件 <a href="#c05">C05 筛选与结果解释</a>。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- P04 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P04</span>
+              <h3>商品页 PDP</h3>
+              <span class="page__route">products/*/index.html（11 个）</span>
+              <span class="tag tag--lead">叙事与信任领先</span>
+              <span class="tag tag--behind">变体机制落后</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>缩略图 + 主图 + 计数 + lightbox + 方向键；色点切换名称、图片与 URL；数量步进；加购；四个钱包；交期承诺；三条信任；四个手风琴（描述 / 规格 / 运输 / 护理）；工坊卡；评分直方图 + 标签筛选 + 加载更多；搭配 rail；移动端 sticky 加购；Product JSON-LD。</p>
+                <p>这是全站最强的一页，maker note、交期与“维修而非替换”是 Dawn / Saleor 都没有的信任资产。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn <span class="mono">product-variant-picker.liquid</span> + <span class="mono">product-info.js</span>：不可用组合禁用；切换变体时 <span class="mono">?variant=</span> + <span class="mono">section_id</span> 拉回整段 HTML，价格 / 库存 / 数量规则 / 媒体一并更新。</li>
+                  <li>Saleor <span class="mono">variant-selection-section.tsx</span>：乐观高亮 + 跨属性可用性提示；<span class="mono">gallery-layout.ts</span> 提供 immersive 宽画廊 + sticky 买盒。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>变体矩阵四联动</b>：价格、库存、媒体、CTA 文案同时变化；切换时用 <span class="mono">aria-live</span> 播报一次“Moss · $28 · 有货”。</li>
+                  <li><b>售罄色点不禁用，改为可选 + Notify</b>：Dawn 直接禁用，等于把“这个颜色存在过”的信息藏起来；允许查看证据再转为到货通知，更符合品牌语气与收集需求。</li>
+                  <li><b>媒体证据序列</b>：物件 / 细节 / 釉面 / 工坊四类标签，配尺寸标注与 2× 缩放；现有 3 张图只是“多角度”，不是“多证据”。</li>
+                  <li><b>把 maker note 与护理合并为“这件东西的一生”</b>：泥 → 釉 → 用 → 修，同时承担售后与维修入口。</li>
+                </ol>
+                <p class="small">见组件 <a href="#c02">C02 变体选择</a>、<a href="#c03">C03 媒体证据</a>。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- P05 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P05</span>
+              <h3>搜索</h3>
+              <span class="page__route">search/index.html + 全站搜索面板</span>
+              <span class="tag tag--even">强于 Saleor</span>
+              <span class="tag tag--behind">键盘不可达</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>全局面板：即时本地匹配（最多 6 件）、最近搜索（localStorage）、建议词、Esc 关闭；结果页分 Products / Journal 两个 tab，URL 带 <span class="mono">?q=</span>，无结果有提示。最近搜索这一点比 Dawn 做得更好。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn <span class="mono">predictive-search.js</span>：<span class="mono">combobox</span> + <span class="mono">aria-activedescendant</span>，上下键移动、回车打开、Esc 收起；结果按建议 / 页面+文章 / 商品分组；隐藏 live region 播报结果总数。</li>
+                  <li>Saleor 没有预测搜索：header 是普通表单，提交后整页跳转 <span class="mono">/search?query=</span>，无 debounce、无联想。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>补齐 combobox 语义与键盘路径</b>：上下键移动、Enter、Esc、<span class="mono">aria-activedescendant</span>，并播报“3 个商品，2 篇文章”。</li>
+                  <li><b>结果按“商品 / 内容 / 材质”分组</b>，每组给一条“为什么匹配”（名称命中 / 材质命中 / 文中提到）。</li>
+                  <li><b>零结果救援</b>：3 件最接近的商品 + 2 个材质同义词 + “告诉我们你在找什么”，把失败搜索变成需求收集。</li>
+                </ol>
+                <p class="small">见组件 <a href="#c04">C04 预测搜索</a>。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- P06 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P06</span>
+              <h3>购物车</h3>
+              <span class="page__route">cart/index.html + 全站抽屉</span>
+              <span class="tag tag--lead">功能面领先</span>
+              <span class="tag tag--behind">反馈打断</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>抽屉与页面双形态；免邮进度条；行内步进 / 删除 / 移入心愿单；订单备注；摘要与支付图标；搭配推荐；“空货架”线稿插画 + 双 CTA。功能覆盖已经超过两家参考。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn <span class="mono">cart-drawer.js</span>：打开时 <span class="mono">trapFocus()</span>，关闭还焦；数量改动 300ms 去抖，结账前 <span class="mono">waitForQuantitySave</span> 强制 flush，失败只做行内报错并阻止跳转。但没有免邮条、折扣码与交叉销售。</li>
+                  <li>Saleor <span class="mono">cart-drawer.tsx</span>：免邮阈值同时驱动进度、文案与摘要；串行 mutation 防连点；购物车页面反而没有步进器，两处体验不一致。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>加购回执条替代自动开抽屉</b>：底部出现 4 秒回执，含商品、金额、免邮差额、View cart / Checkout 两个动作；<span class="mono">aria-live="polite"</span>，不抢焦点。只有用户点购物车图标或连续第二次加购才打开抽屉。</li>
+                  <li><b>行级规则与错误</b>：min / max / step、“仅剩 2 件”、保存失败时的行内提示与重试。</li>
+                  <li><b>promise 单一数据源</b>：免邮阈值、到达日期、退货承诺收敛成一个函数，抽屉 / 页面 / 结账三处同源，不再各写一遍。</li>
+                </ol>
+                <p class="small">见组件 <a href="#c06">C06 加购回执与免邮</a>。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- P07 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P07</span>
+              <h3>结账与订单确认</h3>
+              <span class="page__route">checkout/index.html + confirmation</span>
+              <span class="tag tag--lead">结构已是交集</span>
+              <span class="tag tag--even">细节待收束</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>真正的单页结账：Contact / Shipping / Payment 三段常显，无中间 Continue；提交时一次性校验并聚焦首错；四个钱包 + 卡；3DS 弹窗；移动端 sticky 支付条；摘要含折扣码；确认页有 3 步时间线与欧盟 14 天撤回入口。</p>
+                <p>上一轮改造已经把它从“伪三步”拉到了 Shopify 单页与 Saleor 步骤模型的交集。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn 的结账不在这套主题里，由 Shopify 托管：单页、express 在顶部、地址自动补全、字段级与顶部错误摘要并存。</li>
+                  <li>Saleor <span class="mono">flow.ts</span>：步骤落 URL（<span class="mono">?step=</span>），浏览器后退可回退；摘要桌面 sticky、移动端默认折叠；配送方式是大号单选卡。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>已完成段落收束</b>：填完后头部折叠为一行“Ship to Chicago · Standard · Edit”，让下一段成为唯一焦点；比全展开更省滚动，也不牺牲可回退性。</li>
+                  <li><b>顶部错误摘要 + 字段级错误</b>：摘要列出“3 处需要修正”并可点击定位，避免用户在长表单里找不到红框。</li>
+                  <li><b>支付方式改为单选列表</b>（Card / Wallet / BNPL），选中后再展开字段；现在四钱包 + 完整卡表单同时出现，首屏压力偏大。</li>
+                  <li><b>地址自动补全</b>与“上次使用”排序，减少移动端输入。</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- P08 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P08</span>
+              <h3>账户体系</h3>
+              <span class="page__route">account/*（8 页）</span>
+              <span class="tag tag--lead">订单时间线领先</span>
+              <span class="tag tag--behind">无下一步动作</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>概览（最近订单 / 默认地址 / 收藏）、订单列表、3 个订单详情（时间线 + 发票 + 退货入口）、地址簿、心愿单（移入购物车）、登录 / 注册。订单详情的时间线比 Dawn 的表格与 Saleor 的卡片都更清楚。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn v11 客户账户是单 section 表格：信息齐全，但没有“下一步”。</li>
+                  <li>Saleor <span class="mono">account/</span> 未登录直接同页渲染登录表单，减少一次跳转；订单页只有列表与 “Load more”。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>订单卡带“下一步”</b>：Packed → Track；Shipped → 预计到达；Delivered → Reorder / Repair。状态不只是展示，而是动作。</li>
+                  <li><b>一键复购保留变体</b>：缺货变体给出“换一个颜色”的替代，而不是整单失败。</li>
+                  <li><b>把“维修而非替换”变成按钮</b>：订单里的每件器物都有“申请维修 / 寄回重釉”，这是品牌承诺的兑现点。</li>
+                  <li>地址簿与结账共享“上次使用”排序（Saleor 的登录同页思路也值得借用）。</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- P09 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P09</span>
+              <h3>Journal 内容</h3>
+              <span class="page__route">journal/*（3 页）</span>
+              <span class="tag tag--lead">内容层领先</span>
+              <span class="tag tag--behind">无商品回路</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>杂志式索引（1 大 + 1 中 + 侧栏），文章页有小标题、Read next 与订阅。文风与摄影都服务于品牌，不是 SEO 填充物。</p>
+                <p>但没有目录、没有阅读进度、没有“文中物件”卡片，文章读完就结束；从内容到商品的路径仍然要用户自己回搜。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn <span class="mono">main-blog</span>（collage 布局）+ <span class="mono">main-article</span>（封面 / 分享 / 评论可选），是通用博客，不承担卖货。</li>
+                  <li>Saleor 没有博客，只有 <span class="mono">pages/[slug]</span> 的 CMS 单页。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>文中物件卡片轨</b>：文章内嵌 2–3 张商品卡，带价格、库存、直达变体；这是两家都没有的内容电商回路。</li>
+                  <li><b>阅读状态</b>：桌面 sticky 目录 + 顶部阅读进度，脚注式材料参数；移动端只在长文出现。</li>
+                  <li><b>双向引用</b>：PDP 的“制作笔记”链到文章对应段落，文章链回商品并预选变体。</li>
+                  <li>补 <span class="mono">Article</span> 结构化数据（作者、日期、封面），这是现在缺的。</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- P10 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P10</span>
+              <h3>品牌与服务内容</h3>
+              <span class="page__route">about / craft / care / size-guide / faq / shipping / contact / track</span>
+              <span class="tag tag--lead">明显领先</span>
+              <span class="tag tag--even">投递位置待优化</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>About 三章叙事、Craft 七步工艺、Care 按材质、Size guide 带 cm/in 切换、FAQ 六组、Shipping &amp; Returns、Track order、Contact。这是 Dawn / Saleor 完全不覆盖的内容资产。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn 全部靠 CMS page；没有尺码表、没有工艺页，商家要装 App 或自建 section。</li>
+                  <li>Saleor 只有 <span class="mono">pages/[slug]</span>，内容模型更薄。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>服务信息在决策点出现</b>：PDP 规格表直接内联“这件器物的尺寸 / 护理”三条，保留“完整指南”链接；结账与购物车各出现一条最相关的 FAQ。</li>
+                  <li><b>交付承诺组件化</b>：同一份 promise 数据在 PDP / 购物车 / 结账 / 订单页复用，日期会随节假日与目的地变化。</li>
+                  <li><b>尺码指南预选当前商品</b>：从 PDP 进入时直接定位到该器物的尺寸行，而不是从表格顶部重新找。</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- P11 -->
+          <article class="page">
+            <div class="page__head">
+              <span class="page__folio">P11</span>
+              <h3>异常与空态</h3>
+              <span class="page__route">404 / 空车 / 空筛选 / 空搜索</span>
+              <span class="tag tag--even">单页合格</span>
+              <span class="tag tag--behind">体系缺失</span>
+            </div>
+            <div class="page__grid">
+              <div class="page__cell">
+                <h4>现状</h4>
+                <p>404 有搜索框、插画与返回入口（比 Dawn 的 404 更好）；空车有“空货架”线稿 + 双 CTA；空筛选与空搜索都有文案；<span class="mono">.sf-skel</span> 骨架样式已定义但只在 PLP 附近使用。</p>
+              </div>
+              <div class="page__cell">
+                <h4>参考差异</h4>
+                <ul>
+                  <li>Dawn 的 404 只有标题与“返回全部商品”，没有搜索；空态文案通用。</li>
+                  <li>Saleor 404 有两个 CTA；<span class="mono">ProductGridSkeleton</span> 与真实布局同构，CLS 为 0；但 collection / category 的 empty slot 传了 <span class="mono">null</span>。</li>
+                </ul>
+              </div>
+              <div class="page__better">
+                <h4>更优解</h4>
+                <ol>
+                  <li><b>StateKit 五态</b>：空 / 零结果 / 错误 / 离线 / 售罄，统一结构“发生了什么 → 你能做什么 → 一个主行动”，每种状态一条品牌语气规则。</li>
+                  <li><b>骨架与真实布局同构</b>：卡片、筛选计数、摘要行都有对应骨架，避免加载时高度跳动。</li>
+                  <li><b>404 用“最近浏览 + 三件畅销”</b>替代单纯的返回按钮；错误页给“重试 / 联系”两条路径。</li>
+                </ol>
+                <p class="small">见组件 <a href="#c07">C07 状态套件</a>。</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="callout">
+          <span class="callout__k">小结</span>
+          <div>
+            <p>十一组里，<strong>五组视觉领先、三组结构持平、三组机制落后</strong>。落后项高度集中：变体、计数、搜索结果、加购反馈、订单动作。这五个点都不是“版式问题”，而是“状态问题”——也正是第 03 章要逐个拆开的。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 03 -->
+    <section class="chapter" id="ch03">
+      <div class="chapter__head">
+        <span class="chapter__folio">03</span>
+        <div>
+          <h2>组件深潜</h2>
+          <p>十个组件，逐个拆开。带 <span class="mono">LIVE</span> 标记的是可直接操作的原型：它们不是效果图，而是本报告里真实运行的 DOM。</p>
+        </div>
+      </div>
+      <div class="chapter__body">
+
+        <!-- C01 -->
+        <div class="spec" id="c01">
+          <div class="spec__bar">
+            <span class="spec__id">C01 / 商品卡 · 意图分流</span>
+            <span class="spec__live">Live prototype</span>
+          </div>
+          <div class="spec__body">
+            <div class="spec-grid spec-grid--wide">
+              <div class="demo">
+                <div class="demo-card" id="demo-card">
+                  <figure class="demo-card__media" style="margin:0">
+                    <span class="demo-card__badge">Last of the run</span>
+                    <img src="still-house/assets/img/sh-prod-mug-01-800.jpg" width="800" height="1000" alt="Sable Stoneware Mug">
+                    <img src="still-house/assets/img/sh-prod-mug-02-800.jpg" width="800" height="1000" alt="" aria-hidden="true">
+                  </figure>
+                  <div class="demo-card__body">
+                    <span class="demo-card__sub">Stoneware · 320 ml</span>
+                    <a class="demo-card__name" href="#c01">Sable Stoneware Mug</a>
+                    <span class="demo-card__rating">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4Z"/></svg>
+                      4.9 <span style="color:#8A918B">(211)</span>
+                    </span>
+                    <div class="demo-card__foot">
+                      <span class="demo-price">$28.00</span>
+                      <div class="demo-swatches" role="group" aria-label="Colour">
+                        <button type="button" style="--sw:#E8E1D3" aria-label="Chalk" aria-pressed="true"></button>
+                        <button type="button" style="--sw:#4E5D4C" aria-label="Moss" aria-pressed="false" data-sold></button>
+                        <button type="button" style="--sw:#B0664A" aria-label="Terracotta" aria-pressed="false"></button>
+                      </div>
+                    </div>
+                    <div class="demo-options" id="card-options" role="group" aria-label="Choose a colour">
+                      <button type="button" style="--sw:#E8E1D3" data-colour="Chalk" aria-pressed="true"><i></i>Chalk</button>
+                      <button type="button" style="--sw:#4E5D4C" data-colour="Moss" data-sold><i></i>Moss</button>
+                      <button type="button" style="--sw:#B0664A" data-colour="Terracotta" aria-pressed="false"><i></i>Terracotta</button>
+                    </div>
+                    <button class="demo-cta" type="button" id="card-cta" aria-expanded="false" aria-controls="card-options">Choose colour</button>
+                    <p class="demo-hint" id="card-hint">三种颜色，Moss 本轮售罄。</p>
+                  </div>
+                </div>
+                <p class="small" style="margin-block-start:10px; max-width:300px">试一下：点按钮展开颜色 → 选 Moss → 再选回 Chalk。卡片本身没有任何跳转也可以完成意图表达。</p>
+              </div>
+              <aside>
+                <h4 class="sub">三家现状</h4>
+                <p class="small"><b>Dawn</b>：多变量显示 “Choose options” 打开 quick-add 弹窗；单变量直接加购；卡片无颜色 swatch。<br>
+                <b>Saleor</b>：单变量 hover 出现 quick add，移动端隐藏；有颜色点，但只作为信息，不可在卡上选择。<br>
+                <b>Still House</b>：有颜色点，但点击只换图，没有加购入口。</p>
+                <h4 class="sub">为什么这样更好</h4>
+                <ul class="small">
+                  <li>把“选择”留在卡片里，省掉一次跳转与一次回退。</li>
+                  <li>一个按钮承担三种意图：选色 / 加购 / 到货通知，标签随状态变化。</li>
+                  <li>售罄用斜线纹理而非仅颜色，不依赖色觉。</li>
+                  <li>移动端不依赖 hover，按钮常显。</li>
+                </ul>
+                <h4 class="sub">实现要点</h4>
+                <ul class="small">
+                  <li>卡片与 PDP 共用同一份 variant JSON（颜色、价格、库存、媒体 id）。</li>
+                  <li>按钮状态：<span class="mono">choose → add → added / notify</span>，用 <span class="mono">aria-expanded</span> 控制选项面板。</li>
+                  <li>加购后不改按钮宽度（预留最短标签），避免布局跳动。</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>与参考的差别：</b>Dawn 的 quick-add 是“弹窗式”的，Saleor 的是“单变量限定”的；这里做的是“行内分流”——不离开卡片、不限制变量数，且把售罄当作一种可表达的状态而不是隐藏。</div>
+        </div>
+
+        <!-- C02 -->
+        <div class="spec" id="c02">
+          <div class="spec__bar">
+            <span class="spec__id">C02 / 变体选择 · 可用性矩阵</span>
+            <span class="spec__live">Live prototype</span>
+          </div>
+          <div class="spec__body">
+            <div class="spec-grid spec-grid--wide">
+              <div class="demo">
+                <div class="demo-buy" id="demo-buy">
+                  <div class="demo-buy__media">
+                    <img src="still-house/assets/img/sh-prod-plate-01-800.jpg" width="800" height="1000" alt="Ridge Dinner Plate">
+                  </div>
+                  <div>
+                    <h5>Ridge Dinner Plate</h5>
+                    <p class="demo-buy__stock" id="buy-sub" style="margin:0">Stoneware · 27 cm</p>
+                    <div class="demo-buy__price" id="buy-price">$32.00</div>
+                    <p class="demo-buy__stock" id="buy-stock"><b>In stock</b> · ships in 2 days</p>
+                    <div class="demo-chips" id="buy-chips" role="group" aria-label="Colour">
+                      <button type="button" style="--sw:#E4D9C0" data-variant="Oat" data-price="32" data-stock="in" aria-pressed="true"><i></i>Oat</button>
+                      <button type="button" style="--sw:#4E5D4C" data-variant="Moss" data-price="32" data-stock="out" data-sold><i></i>Moss</button>
+                      <button type="button" style="--sw:#E8E1D3" data-variant="Chalk" data-price="34" data-stock="low" aria-pressed="false"><i></i>Chalk</button>
+                    </div>
+                    <button class="demo-cta" type="button" id="buy-cta">Add to cart — Oat</button>
+                    <p class="demo-live" id="buy-live" aria-live="polite">已选 Oat · $32.00 · 有货</p>
+                  </div>
+                </div>
+                <p class="small" style="margin-block-start:10px">试一下：选 Moss（售罄，仍可查看）→ 选 Chalk（仅剩 3 件，价格不同）。注意按钮与播报同时变化。</p>
+              </div>
+              <aside>
+                <h4 class="sub">参考差异</h4>
+                <p class="small"><b>Dawn</b> 会 <span class="mono">disabled</span> 不可用组合，切换时重新请求整段 section，价格 / 库存 / 媒体全部更新。<br>
+                <b>Saleor</b> 用乐观高亮 + URL 多参数，并提示“这个颜色没有该尺寸”。<br>
+                <b>Still House</b> 只同步名称与图片。</p>
+                <h4 class="sub">更好的取舍</h4>
+                <ul class="small">
+                  <li><b>组合不存在</b>（如某色不出某尺寸）→ 禁用，并在组下方解释原因。</li>
+                  <li><b>存在但售罄</b> → 可选中，让用户看证据；CTA 变 “Notify me”，并给下次补货时间。</li>
+                  <li>价格随变体变化时，差价写在颜色名旁，不要让用户点开才发现。</li>
+                  <li>每次切换只播报一次，避免读屏连续打断。</li>
+                </ul>
+                <h4 class="sub">实现要点</h4>
+                <ul class="small">
+                  <li>数据：<span class="mono">{ colour, price, inventory, mediaId }</span> 一次内嵌。</li>
+                  <li>状态：<span class="mono">available / sold_out / combination_missing / low_stock</span> 四态。</li>
+                  <li>URL：保留 <span class="mono">?variant=</span>，刷新与分享可复现。</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>为什么比两家都好：</b>Dawn 把售罄藏起来（禁用），Saleor 只解决“组合不存在”。这里把“存在但售罄”单独建模——这是库存波动最频繁、也最容易被浪费的需求。</div>
+        </div>
+
+        <!-- C03 -->
+        <div class="spec" id="c03">
+          <div class="spec__bar">
+            <span class="spec__id">C03 / 媒体 · 证据序列</span>
+            <span class="spec__live" style="color:var(--muted)">Specimen</span>
+          </div>
+          <div class="spec__body">
+            <div class="spec-grid spec-grid--wide">
+              <div>
+                <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px">
+                  <figure style="margin:0">
+                    <img src="still-house/assets/img/sh-prod-plate-01-800.jpg" width="800" height="1000" alt="The plate, full view" style="aspect-ratio:4/5; object-fit:cover">
+                    <figcaption class="mono" style="margin-block-start:6px; color:var(--muted)">01 · OBJECT</figcaption>
+                  </figure>
+                  <figure style="margin:0">
+                    <img src="still-house/assets/img/sh-prod-plate-02-800.jpg" width="800" height="1000" alt="Close view of a glazed plate rim" style="aspect-ratio:4/5; object-fit:cover">
+                    <figcaption class="mono" style="margin-block-start:6px; color:var(--muted)">02 · DETAIL</figcaption>
+                  </figure>
+                  <figure style="margin:0">
+                    <img src="still-house/assets/img/sh-prod-mug-02-800.jpg" width="800" height="1000" alt="Macro of an unglazed base meeting a chalk glaze" style="aspect-ratio:4/5; object-fit:cover">
+                    <figcaption class="mono" style="margin-block-start:6px; color:var(--muted)">03 · GLAZE</figcaption>
+                  </figure>
+                  <figure style="margin:0">
+                    <img src="still-house/assets/img/sh-craft-hands-02-800.jpg" width="800" height="1000" alt="Throwing tools, a sponge and a wheel head in the workshop" style="aspect-ratio:4/5; object-fit:cover">
+                    <figcaption class="mono" style="margin-block-start:6px; color:var(--muted)">04 · WORKSHOP</figcaption>
+                  </figure>
+                </div>
+                <div style="margin-block-start:16px; border:1px dashed var(--rule-strong); padding:14px 16px; background:#fff">
+                  <p class="mono" style="margin:0 0 6px; color:var(--muted)">PROPOSED / SCALE OVERLAY</p>
+                  <div style="display:flex; align-items:flex-end; gap:10px; min-block-size:64px">
+                    <span style="inline-size:112px; block-size:16px; border:1px solid var(--ink); border-block-start:0; display:block; position:relative"><span class="mono" style="position:absolute; inset-block-end:2px; inset-inline-start:4px; font-size:8px">27 cm</span></span>
+                    <span style="inline-size:64px; block-size:16px; border:1px solid var(--ink); border-block-start:0; display:block; position:relative"><span class="mono" style="position:absolute; inset-block-end:2px; inset-inline-start:4px; font-size:8px">18 cm</span></span>
+                    <span class="small" style="margin-inline-start:auto; max-width:220px; font-size:10.5px">尺寸线只出现在“比例”这一张，避免每张图都堆标注。</span>
+                  </div>
+                </div>
+              </div>
+              <aside>
+                <h4 class="sub">参考差异</h4>
+                <p class="small"><b>Dawn</b> 支持视频 / 外链视频 / 3D，缩略图条与移动 slider 共用 <span class="mono">slider-component</span>，双缩放方案（lightbox 或 magnify）。<br>
+                <b>Saleor</b> 用 Embla，桌面缩略图 + 移动圆点，<span class="mono">zoom-pan-pinch</span> 最大 4×。<br>
+                <b>Still House</b> 三张静态图 + lightbox + 方向键，无视频、无缩放、无比例信息。</p>
+                <h4 class="sub">为什么“证据序列”更好</h4>
+                <ul class="small">
+                  <li>手作品类的购买阻力是“不确定”，不是“看得不够多”：比例、釉面、工坊比第三张角度更有用。</li>
+                  <li>给媒体类型命名后，用户知道自己在看什么；也为读屏提供可描述的语义。</li>
+                  <li>视频只在“工坊”位使用：3 秒静音循环 + 海报帧，避免首屏视频拖慢 LCP。</li>
+                </ul>
+                <h4 class="sub">实现要点</h4>
+                <ul class="small">
+                  <li>移动端 <span class="mono">scroll-snap</span> 轮播 + 索引，桌面 2 列网格 + sticky 买盒。</li>
+                  <li>比例图用 SVG 尺寸线，<span class="mono">aria-label</span> 描述“直径 27 厘米”。</li>
+                  <li>变体切换时只替换带 <span class="mono">data-media-id</span> 的节点。</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>判定：</b>媒体不是“图库”，是“证据链”。两家参考都把它当图库做；这里把它当 PDP 的说服结构做。</div>
+        </div>
+
+        <!-- C04 -->
+        <div class="spec" id="c04">
+          <div class="spec__bar">
+            <span class="spec__id">C04 / 预测搜索 · 三段证据</span>
+            <span class="spec__live">Live prototype</span>
+          </div>
+          <div class="spec__body">
+            <div class="spec-grid spec-grid--wide">
+              <div class="demo">
+                <div class="demo-search" id="demo-search">
+                  <div class="demo-search__field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                    <input type="text" id="search-input" placeholder="Try “linen” or “stoneware”"
+                           role="combobox" aria-expanded="false" aria-controls="search-list" aria-autocomplete="list"
+                           aria-activedescendant="" aria-label="Search products and journal" autocomplete="off">
+                  </div>
+                  <div class="demo-results" id="search-list" role="listbox" aria-label="Search suggestions" hidden></div>
+                  <p class="small" style="margin:8px 0 0; font-size:10px; color:#8A918B">↑ ↓ 移动 · Enter 打开 · Esc 收起</p>
+                  <p class="sr-only" id="search-live" aria-live="polite" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+                </div>
+              </div>
+              <aside>
+                <h4 class="sub">参考差异</h4>
+                <p class="small"><b>Dawn</b> 有完整 combobox 语义与分组，但没有最近搜索。<br>
+                <b>Saleor</b> 没有预测搜索，必须整页提交。<br>
+                <b>Still House</b> 有即时结果与最近搜索，但没有键盘路径、没有分组、没有结果播报。</p>
+                <h4 class="sub">为什么是“三段证据”</h4>
+                <ul class="small">
+                  <li><b>商品</b>：图、价、库存——直接回答“有没有”。</li>
+                  <li><b>内容</b>：文章——回答“为什么/怎么做”。</li>
+                  <li><b>材质词</b>：把模糊需求（“给杯子用的”）导向类目，而不是零结果。</li>
+                  <li>零结果不是终点：给最接近的三件 + 同义词 + 需求收集入口。</li>
+                </ul>
+                <h4 class="sub">实现要点</h4>
+                <ul class="small">
+                  <li><span class="mono">aria-activedescendant</span> 指向当前 option；列表项 <span class="mono">role="option"</span>。</li>
+                  <li>隐藏 live region 只播报“3 个商品，2 篇文章”，不逐项朗读。</li>
+                  <li>最近搜索与建议词共用一组 chip，点击即填入。</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>与参考的差别：</b>Dawn 解决“能不能用键盘”，这里额外解决“失败之后怎么办”。后者对独立站更值钱，因为搜索失败往往直接等于离开。</div>
+        </div>
+
+        <!-- C05 -->
+        <div class="spec" id="c05">
+          <div class="spec__bar">
+            <span class="spec__id">C05 / 筛选 · 结果解释与零结果</span>
+            <span class="spec__live">Live prototype</span>
+          </div>
+          <div class="spec__body">
+            <div class="spec-grid spec-grid--wide">
+              <div class="demo">
+                <div class="demo-filter" id="demo-filter">
+                  <div class="demo-filter__head"><b>Filter</b><span style="color:#8A918B">6 objects</span></div>
+                  <div class="demo-group__label" style="margin-block-start:0">Category</div>
+                  <label><input type="checkbox" data-f="cat" value="tableware"><span>Tableware</span><span class="n" data-n="cat:tableware">3</span></label>
+                  <label><input type="checkbox" data-f="cat" value="textiles"><span>Textiles</span><span class="n" data-n="cat:textiles">2</span></label>
+                  <label><input type="checkbox" data-f="cat" value="lighting"><span>Lighting</span><span class="n" data-n="cat:lighting">1</span></label>
+                  <div class="demo-group__label">Material</div>
+                  <label><input type="checkbox" data-f="mat" value="stoneware"><span>Stoneware</span><span class="n" data-n="mat:stoneware">2</span></label>
+                  <label><input type="checkbox" data-f="mat" value="glass"><span>Glass</span><span class="n" data-n="mat:glass">1</span></label>
+                  <label><input type="checkbox" data-f="mat" value="linen"><span>Linen</span><span class="n" data-n="mat:linen">2</span></label>
+                  <label><input type="checkbox" data-f="mat" value="oak"><span>Oak</span><span class="n" data-n="mat:oak">1</span></label>
+                  <p class="demo-matrix" id="filter-matrix"><b>6 of 6</b> · 0 filters · no selection</p>
+                  <div class="demo-chipline" id="filter-chips"></div>
+                </div>
+              </div>
+              <aside>
+                <h4 class="sub">参考差异</h4>
+                <p class="small"><b>Dawn</b> 服务端返回分面计数，0 计数置灰，结果数用 <span class="mono">role="status"</span> 播报。<br>
+                <b>Saleor</b> 无聚合计数，价格是固定桶，计数只按当前页样本。<br>
+                <b>Still House</b> 计数是静态 HTML，选择后不重算。</p>
+                <h4 class="sub">为什么更好</h4>
+                <ul class="small">
+                  <li>11 个 SKU 的矩阵只有几 KB，本地重算即可达到 Dawn 的服务端体验，且离线可用。</li>
+                  <li>“结果解释条”让状态可读：几个结果、几个筛选、什么排序。</li>
+                  <li>零结果时计算“放宽哪一个筛选收益最大”，给出具体数字而不是空话。</li>
+                  <li>0 计数选项禁用并解释，避免用户点进死路。</li>
+                </ul>
+                <h4 class="sub">实现要点</h4>
+                <ul class="small">
+                  <li>矩阵结构：<span class="mono">{cat, mat, colors[], band, avail}</span>。</li>
+                  <li>每次变更重算所有 facet 的可用数；与 URL 同步用 <span class="mono">replaceState</span>。</li>
+                  <li>移动抽屉的“Show N results”复用同一计数函数。</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>判定：</b>这里不是学 Dawn 的“服务端分面”，而是把同一体验用构建期数据在静态站实现——更快、更准，也不牺牲可分享的 URL。</div>
+        </div>
+
+        <!-- C06 -->
+        <div class="spec" id="c06">
+          <div class="spec__bar">
+            <span class="spec__id">C06 / 加购反馈 · 回执条</span>
+            <span class="spec__live">Live prototype</span>
+          </div>
+          <div class="spec__body">
+            <div class="spec-grid spec-grid--wide">
+              <div class="demo">
+                <div class="demo-receipt-wrap" id="demo-receipt-wrap">
+                  <div class="demo-receipt__row">
+                    <button class="demo-mini-btn" type="button" data-add-demo="28">Add Sable Mug · $28</button>
+                    <button class="demo-mini-btn" type="button" data-add-demo="118">Add Linen Throw · $118</button>
+                    <span class="demo-cartcount" id="demo-cartcount">Cart · 0 items</span>
+                  </div>
+                  <div>
+                    <p class="demo-freebar" id="demo-freebar">You are $120.00 away from free shipping</p>
+                    <div class="demo-progress" role="progressbar" aria-label="Progress toward free shipping" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0" id="demo-freeprog"><i style="--w:0%"></i></div>
+                  </div>
+                  <div class="demo-receipt" id="demo-receipt" role="status" aria-live="polite">
+                    <div>
+                      <b id="receipt-title">Added — Sable Mug ×1 · $28.00</b>
+                      <p id="receipt-sub">$92.00 to free shipping · 30-day returns</p>
+                    </div>
+                    <div class="demo-receipt__actions">
+                      <a href="#c06">View cart</a>
+                      <a href="#c06">Checkout</a>
+                    </div>
+                  </div>
+                </div>
+                <p class="small" style="margin-block-start:10px">试一下：连续加两次。回执不抢焦点，鼠标移入会暂停自动消失。</p>
+              </div>
+              <aside>
+                <h4 class="sub">参考差异</h4>
+                <p class="small"><b>Dawn</b> 用 cart-notification，会移动焦点并 trap；<br>
+                <b>Saleor</b> 只 <span class="mono">refresh()</span>，几乎没有反馈；<br>
+                <b>Still House</b> 加购后自动开抽屉并抢焦点。</p>
+                <h4 class="sub">为什么回执更好</h4>
+                <ul class="small">
+                  <li>加购后用户通常还想继续逛；强制开抽屉会打断浏览，且在小屏上遮住商品。</li>
+                  <li>回执能同时承担“确认 + 免邮差额 + 下一步”，信息密度高于抽屉首屏。</li>
+                  <li>不移动焦点，键盘与读屏用户不会被劫持；<span class="mono">polite</span> 播报即可。</li>
+                  <li>第二次连续加购再开抽屉，是对“正在批量加购”的合理推断。</li>
+                </ul>
+                <h4 class="sub">实现要点</h4>
+                <ul class="small">
+                  <li>4 秒自动收起，hover/focus 暂停；可手动关闭。</li>
+                  <li>免邮进度与文案共用同一阈值函数。</li>
+                  <li>失败时同一位置变为错误条：原因 + 重试，不弹 toast。</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>判定：</b>三家都把“加购”当成打开抽屉的借口。更好的做法是把回执当成一个轻量、可撤销、带承诺的状态条。</div>
+        </div>
+
+        <!-- C07 -->
+        <div class="spec" id="c07">
+          <div class="spec__bar">
+            <span class="spec__id">C07 / 状态套件 · 买按钮的八个状态</span>
+            <span class="spec__live" style="color:var(--muted)">State grid</span>
+          </div>
+          <div class="spec__body">
+            <div class="states">
+              <div class="state"><small>Default</small><button class="demo-cta" type="button">Add to cart</button></div>
+              <div class="state"><small>Focus</small><button class="demo-cta" type="button" style="outline:2px solid var(--green); outline-offset:2px">Add to cart</button></div>
+              <div class="state"><small>Loading</small><button class="demo-cta s-load" type="button" aria-busy="true">Adding</button></div>
+              <div class="state"><small>Added</small><button class="demo-cta s-done" type="button">Added — view cart</button></div>
+              <div class="state"><small>Sold out</small><button class="demo-cta s-out" type="button" disabled>Sold out · notify me</button></div>
+              <div class="state"><small>Unavailable</small><button class="demo-cta s-un" type="button">Choose a colour</button></div>
+              <div class="state"><small>Error</small><button class="demo-cta s-err" type="button">Couldn’t add · retry</button></div>
+              <div class="state"><small>Offline</small><button class="demo-cta s-off" type="button">You’re offline</button></div>
+            </div>
+            <p class="small" style="margin-block-start:14px; max-width:78ch">这八个状态在 Still House 里目前只实现了 3 个（默认、加载的视觉、成功 toast）。缺失的五个恰好是转化最容易漏掉的：错误、离线、不可组合、售罄、已加入后的下一步。建议把它们做成设计系统里的 <span class="mono">.btn--state-*</span>，而不是每个页面各写一遍。</p>
+          </div>
+          <div class="spec__note"><b>参考差异：</b>Dawn 有 <span class="mono">role="alert"</span> 错误区 + <span class="mono">aria-disabled</span> 防重复；Saleor 用 <span class="mono">useFormStatus</span> 管 pending。两者都没有把“离线”纳入按钮状态。</div>
+        </div>
+
+        <!-- C08 -->
+        <div class="spec" id="c08">
+          <div class="spec__bar">
+            <span class="spec__id">C08 / 价格语义</span>
+            <span class="spec__live" style="color:var(--muted)">Specimen</span>
+          </div>
+          <div class="spec__body">
+            <div class="ledger-wrap" style="margin-block-start:0">
+              <table class="ledger">
+                <thead><tr><th style="width:170px">场景</th><th>现在的处理</th><th>更优做法</th></tr></thead>
+                <tbody>
+                  <tr><td>单一价格</td><td>$28.00，无税说明</td><td>价格下方加“Tax calculated at checkout”，与购物车一致</td></tr>
+                  <tr><td>促销价</td><td>划线价 + 红色促销价</td><td>加一行“Save 20%”，并把折扣写进 <span class="mono">AggregateOffer</span>；不要只靠颜色</td></tr>
+                  <tr><td>区间价</td><td>未处理（11 个 SKU 都是单值）</td><td>用 “From $28” 并说明差异来自尺寸；Dawn 用 <span class="mono">price_varies</span>，Saleor 用 <span class="mono">priceRange</span></td></tr>
+                  <tr><td>分期</td><td>Klarna 4 期，文案内联</td><td>保留，但把“0 利息”与总价并列，避免只看到每期金额</td></tr>
+                  <tr><td>单位价</td><td>无</td><td>蜡烛等按克/毫升计价的品类应补 unit price（Dawn 有 <span class="mono">unit-price</span> snippet）</td></tr>
+                  <tr><td>多市场</td><td>切换器只换符号，不换金额</td><td>明确标注“展示币种，结账以 USD 结算”或接入真实汇率；否则是信任风险</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="spec__note"><b>判定：</b>价格不是数字排版，是承诺。参考实现的共同点是“任何价格变化都能被解释”，而本站的多市场切换目前还解释不了。</div>
+        </div>
+
+        <!-- C09 -->
+        <div class="spec" id="c09">
+          <div class="spec__bar">
+            <span class="spec__id">C09 / 结账分段 · 已完成态收束</span>
+            <span class="spec__live" style="color:var(--muted)">Wireframe</span>
+          </div>
+          <div class="spec__body">
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:18px; align-items:start">
+              <div style="display:flex; flex-direction:column; gap:8px">
+                <div style="border:1px solid var(--rule); background:#fff; padding:12px 14px; display:flex; align-items:center; gap:10px">
+                  <span class="mono" style="color:var(--green); font-size:9px">01</span>
+                  <div style="flex:1">
+                    <b style="font-size:12.5px; font-weight:600">Contact</b>
+                    <span class="small" style="display:block; font-size:11px">jane@example.com</span>
+                  </div>
+                  <button class="demo-mini-btn" type="button" style="font-size:10px">Edit</button>
+                </div>
+                <div style="border:1px solid var(--ink); background:#fff; padding:14px">
+                  <div style="display:flex; align-items:center; gap:10px; margin-block-end:10px">
+                    <span class="mono" style="color:var(--green); font-size:9px">02</span>
+                    <b style="font-size:12.5px; font-weight:600">Shipping</b>
+                    <span class="mono" style="margin-inline-start:auto; color:var(--muted); font-size:8.5px">IN PROGRESS</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px">
+                    <div style="border:1px solid var(--rule); block-size:30px; background:var(--paper-2)"></div>
+                    <div style="border:1px solid var(--rule); block-size:30px; background:var(--paper-2)"></div>
+                    <div style="border:1px solid var(--rule); block-size:30px; background:var(--paper-2); grid-column:1/-1"></div>
+                    <div style="border:1px solid var(--green); block-size:30px; background:#fff; grid-column:1/-1; display:flex; align-items:center; padding-inline:8px"><span class="small" style="font-size:10px">Standard · 3–5 days · Free over $120</span></div>
+                  </div>
+                </div>
+                <div style="border:1px dashed var(--rule-strong); background:transparent; padding:12px 14px; display:flex; align-items:center; gap:10px; opacity:.7">
+                  <span class="mono" style="font-size:9px">03</span>
+                  <div style="flex:1"><b style="font-size:12.5px; font-weight:600">Payment</b><span class="small" style="display:block; font-size:11px">Card, wallet or BNPL</span></div>
+                  <span class="mono" style="font-size:8.5px; color:var(--muted)">NEXT</span>
+                </div>
+                <p class="small" style="margin:2px 0 0">收束后的段落只占一行，下一步是页面上唯一展开的区域；点 Edit 可回到完整字段，不丢输入。</p>
+              </div>
+              <aside style="border:1px solid var(--rule); background:var(--card); padding:12px">
+                <p class="mono" style="margin:0 0 8px; color:var(--muted); font-size:9px">STICKY SUMMARY</p>
+                <div style="display:flex; gap:8px; margin-block-end:8px">
+                  <img src="still-house/assets/img/sh-pdp-arden-01-400.jpg" width="40" height="50" alt="" style="object-fit:cover">
+                  <img src="still-house/assets/img/sh-prod-mug-01-400.jpg" width="40" height="50" alt="" style="object-fit:cover">
+                  <span class="small" style="font-size:10px; align-self:center">2 items</span>
+                </div>
+                <p class="small" style="margin:0 0 4px; display:flex; justify-content:space-between"><span>Subtotal</span><b>$96.00</b></p>
+                <p class="small" style="margin:0 0 4px; display:flex; justify-content:space-between"><span>Shipping</span><b>Free</b></p>
+                <p class="small" style="margin:0 0 8px; display:flex; justify-content:space-between"><span>Tax</span><b>$7.92</b></p>
+                <p style="margin:0; display:flex; justify-content:space-between; border-block-start:1px solid var(--rule); padding-block-start:6px"><b style="font-size:13px">Total</b><b style="font-size:13px">$103.92</b></p>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>参考差异：</b>Dawn 用 Shopify 的单页结账，Saleor 用 URL 步骤。收束式单页把两者的优点合并：不丢上下文（单页），也不让已完成字段占空间（步骤）。移动端保持现有 sticky 支付条。</div>
+        </div>
+
+        <!-- C10 -->
+        <div class="spec" id="c10">
+          <div class="spec__bar">
+            <span class="spec__id">C10 / 评价 · 证据而非装饰</span>
+            <span class="spec__live" style="color:var(--muted)">Specimen</span>
+          </div>
+          <div class="spec__body">
+            <div class="spec-grid spec-grid--wide">
+              <div>
+                <div style="display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; background:#fff; border:1px solid var(--rule); padding:16px">
+                  <div>
+                    <span style="font-family:var(--font-display); font-size:44px; line-height:1">4.9</span>
+                    <p class="small" style="margin:2px 0 8px">211 reviews</p>
+                    <p class="small" style="margin:0; color:var(--green); font-size:11px">94% would buy again</p>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:4px">
+                    <div style="display:grid; grid-template-columns:34px 1fr 26px; gap:6px; align-items:center; font-size:10.5px"><span>5 star</span><span style="block-size:3px; background:var(--paper-3); position:relative"><i style="position:absolute; inset:0 auto 0 0; inline-size:67%; background:var(--ink)"></i></span><span>141</span></div>
+                    <div style="display:grid; grid-template-columns:34px 1fr 26px; gap:6px; align-items:center; font-size:10.5px"><span>4 star</span><span style="block-size:3px; background:var(--paper-3); position:relative"><i style="position:absolute; inset:0 auto 0 0; inline-size:21%; background:var(--ink)"></i></span><span>44</span></div>
+                    <div style="display:grid; grid-template-columns:34px 1fr 26px; gap:6px; align-items:center; font-size:10.5px"><span>3 star</span><span style="block-size:3px; background:var(--paper-3); position:relative"><i style="position:absolute; inset:0 auto 0 0; inline-size:8%; background:var(--ink)"></i></span><span>17</span></div>
+                    <div style="display:grid; grid-template-columns:34px 1fr 26px; gap:6px; align-items:center; font-size:10.5px"><span>2 star</span><span style="block-size:3px; background:var(--paper-3); position:relative"><i style="position:absolute; inset:0 auto 0 0; inline-size:3%; background:var(--ink)"></i></span><span>6</span></div>
+                    <div style="display:grid; grid-template-columns:34px 1fr 26px; gap:6px; align-items:center; font-size:10.5px"><span>1 star</span><span style="block-size:3px; background:var(--paper-3); position:relative"><i style="position:absolute; inset:0 auto 0 0; inline-size:1%; background:var(--ink)"></i></span><span>2</span></div>
+                  </div>
+                </div>
+                <div style="border:1px solid var(--rule); border-block-start:0; background:#fff; padding:14px 16px">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-block-end:10px">
+                    <button class="m-tag" type="button" style="border:1px solid var(--rule); background:#fff; font-size:10px; padding:4px 8px">With photos (38)</button>
+                    <button class="m-tag" type="button" style="border:1px solid var(--rule); background:#fff; font-size:10px; padding:4px 8px">Mentions “glaze” (12)</button>
+                    <button class="m-tag" type="button" style="border:1px solid var(--rule); background:#fff; font-size:10px; padding:4px 8px">3 stars only (17)</button>
+                  </div>
+                  <p class="small" style="margin:0 0 6px"><b>Marta K. · Berlin</b> · 3/5 · Verified buyer · <span style="color:#8A918B">owns Fold Linen Throw</span></p>
+                  <p style="font-size:12.5px; line-height:1.65; margin:0">“The clay reads warmer than the photo. Returns were easy and the refund arrived in four days.”</p>
+                </div>
+              </div>
+              <aside>
+                <h4 class="sub">参考差异</h4>
+                <p class="small"><b>Dawn</b> 本身没有评论：评分只读 <span class="mono">metafields.reviews.rating</span>，由 App 写入。<br>
+                <b>Saleor</b> 没有评论模型，也没有对应查询。<br>
+                <b>Still House</b> 已有直方图、标签筛选、验证标记与加载更多，是三家最完整的。</p>
+                <h4 class="sub">还能更好</h4>
+                <ul class="small">
+                  <li>标签从“星级”改成“被反复提到的词”（glaze / weight / packaging），更接近购买疑虑。</li>
+                  <li>把 3 星评价放在默认可见区，可信度高于全 5 星。</li>
+                  <li>每条评价标注“使用时长”，对耐用品比“日期”更有意义。</li>
+                  <li>补 <span class="mono">AggregateRating</span> 与 <span class="mono">Review</span> 结构化数据；现在只有 Product 基础信息。</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div class="spec__note"><b>判定：</b>这一项已经是本站领先，不需要向参考学习；需要的是把它从“展示”升级为“可被搜索与结构化引用的证据”。</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CH 04 -->
+    <section class="chapter" id="ch04">
+      <div class="chapter__head">
+        <span class="chapter__folio">04</span>
+        <div>
+          <h2>十二项更优解</h2>
+          <p>把前面拆开的结论收敛成一份可执行清单。排序依据是“对转化的影响 ÷ 改动成本”，不是“看起来是否高级”。</p>
+        </div>
+      </div>
+      <div class="chapter__body">
+        <div class="ledger-wrap">
+          <table class="ledger proposals">
+            <thead>
+              <tr><th>#</th><th>更优解</th><th>它解决了什么 / 与参考的差别</th><th>优先级</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>商品卡意图分流</td>
+                <td>卡片内完成“选色 → 加购 / 通知”，一个按钮三种状态。比 Dawn 的弹窗更轻，比 Saleor 的单变量 quick add 覆盖更广，也解决移动端无 hover 的问题。</td>
+                <td><span class="tag tag--p0">P0</span></td>
+              </tr>
+              <tr>
+                <td>02</td>
+                <td>变体可用性矩阵</td>
+                <td>价格、库存、媒体、CTA 四联动；区分“组合不存在”与“存在但售罄”。Dawn 禁用售罄、Saleor 只处理组合缺失，这里把四种状态都建模。</td>
+                <td><span class="tag tag--p0">P0</span></td>
+              </tr>
+              <tr>
+                <td>03</td>
+                <td>加购回执条</td>
+                <td>非阻塞、不抢焦点、含免邮差额与撤销。Dawn 抢焦点，Saleor 几乎无反馈，本站自动开抽屉打断浏览。</td>
+                <td><span class="tag tag--p0">P0</span></td>
+              </tr>
+              <tr>
+                <td>04</td>
+                <td>搜索 combobox + 三段证据</td>
+                <td>键盘可达、结果分组、零结果救援。Dawn 有键盘但无最近搜索；Saleor 没有预测搜索；本站有最近搜索但键盘不可达。</td>
+                <td><span class="tag tag--p0">P0</span></td>
+              </tr>
+              <tr>
+                <td>05</td>
+                <td>筛选矩阵与结果解释</td>
+                <td>构建期分面计数，选择后本地重算；0 计数禁用；空态给“放宽哪个条件最划算”的具体数字。Dawn 服务端做到一半，Saleor 没有聚合。</td>
+                <td><span class="tag tag--p0">P0</span></td>
+              </tr>
+              <tr>
+                <td>06</td>
+                <td>结账段落收束</td>
+                <td>已完成段落压成一行 + Edit；顶部错误摘要；支付方式先选后展开。合并 Shopify 单页与 Saleor 步骤的优点。</td>
+                <td><span class="tag tag--p1">P1</span></td>
+              </tr>
+              <tr>
+                <td>07</td>
+                <td>媒体证据序列</td>
+                <td>物件 / 细节 / 釉面 / 工坊四类，配比例标注与 2× 缩放。两家参考都只做“图库”，没有“证据”结构。</td>
+                <td><span class="tag tag--p1">P1</span></td>
+              </tr>
+              <tr>
+                <td>08</td>
+                <td>行级规则与 promise 同源</td>
+                <td>min / max / step、低库存、行内错误；免邮阈值、到达日期、退货承诺收敛为一个函数，三处复用。</td>
+                <td><span class="tag tag--p1">P1</span></td>
+              </tr>
+              <tr>
+                <td>09</td>
+                <td>结构化数据补全</td>
+                <td>在现有 Product 上补 AggregateOffer / AggregateRating / OfferShippingDetails / hasMerchantReturnPolicy；文章补 Article；补 BreadcrumbList。成本低、收益直接。</td>
+                <td><span class="tag tag--p1">P1</span></td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>订单的下一步动作</td>
+                <td>Packed → Track、Delivered → Reorder / Repair；复购保留变体，缺货给替代色。两家参考都停在“展示状态”。</td>
+                <td><span class="tag tag--p2">P2</span></td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>内容 ↔ 商品互链</td>
+                <td>文章内嵌文中物件卡片，PDP 链到对应段落并预选变体；补阅读进度与目录。Dawn 的博客不承担卖货，Saleor 没有博客。</td>
+                <td><span class="tag tag--p2">P2</span></td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>StateKit 五态</td>
+                <td>空 / 零结果 / 错误 / 离线 / 售罄，统一结构与文案规则；404 用“最近浏览 + 三件畅销”替代纯返回。</td>
+                <td><span class="tag tag--p2">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="callout__k">如果只做三件</span>
+          <div>
+            <p><strong>02 变体矩阵</strong>（把商品页从“展示”变成“可买”）、<strong>03 回执条</strong>（把加购从“打断”变成“确认”）、<strong>05 筛选矩阵</strong>（把列表页从“能筛”变成“筛得明白”）。这三件覆盖了本次诊断中影响最直接的三个断点，且都不需要改信息架构。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 05 -->
+    <section class="chapter" id="ch05">
+      <div class="chapter__head">
+        <span class="chapter__folio">05</span>
+        <div>
+          <h2>不该学的</h2>
+          <p>对标最容易犯的错，是把参考实现的“妥协”当成“最佳实践”。以下八条，都是看起来合理、在这个项目里会变差的做法。</p>
+        </div>
+      </div>
+      <div class="chapter__body">
+        <div class="anti">
+          <div><span class="why">Anti-pattern 01</span><b>照搬 Dawn 的 section 版式</b><p>Dawn 的中性是为了适配百万商家；Still House 的编辑化节奏才是资产。学它的结构，不学它的脸。</p></div>
+          <div><span class="why">Anti-pattern 02</span><b>把售罄变体直接禁用</b><p>禁用等于告诉用户“这个颜色不存在”。允许查看、转为到货通知，才是不浪费需求的做法。</p></div>
+          <div><span class="why">Anti-pattern 03</span><b>学 Saleor 的整页搜索</b><p>没有联想、没有键盘、没有零结果救援，在 SKU 少的品牌站是明显退步。它的强项在 URL 契约，不在检索。</p></div>
+          <div><span class="why">Anti-pattern 04</span><b>把 quick add 做成 hover-only</b><p>移动端没有 hover。桌面 hover 是加速，移动端常显才是基线。</p></div>
+          <div><span class="why">Anti-pattern 05</span><b>加购即开抽屉并抢焦点</b><p>用户加购后通常还在逛。打断一次，可能就少看两件商品。</p></div>
+          <div><span class="why">Anti-pattern 06</span><b>为 11 个 SKU 做价格滑块与服务端分面</b><p>这是过度工程。构建期矩阵足够，还能离线与瞬时响应。</p></div>
+          <div><span class="why">Anti-pattern 07</span><b>用骨架屏掩盖图片管线的慢</b><p>骨架只改变感知，不改变加载。先修 <span class="mono">sizes</span>、<span class="mono">fetchpriority</span> 与格式，再谈骨架。</p></div>
+          <div><span class="why">Anti-pattern 08</span><b>用虚假紧迫感换转化</b><p>假倒计时、假库存、假“刚刚有人购买”，会直接摧毁这个品牌最值钱的东西：可信。</p></div>
+        </div>
+
+        <div class="callout" style="background:color-mix(in oklab,var(--clay-soft) 40%, var(--card)); border-color:var(--rule)">
+          <span class="callout__k" style="color:var(--clay)">底线</span>
+          <div><p>Still House 的差异化来自“少而久、可修、可解释”。任何让页面更“会卖”但更不可信的改动，都不在当前范围内——这不是道德判断，是品牌定位判断。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 06 -->
+    <section class="chapter" id="ch06">
+      <div class="chapter__head">
+        <span class="chapter__folio">06</span>
+        <div>
+          <h2>落地与验收</h2>
+          <p>三个批次，按依赖顺序推进：先做组件（不改结构），再做页面（复用组件），最后做系统（统一承诺与状态）。</p>
+        </div>
+      </div>
+      <div class="chapter__body">
+
+        <div class="batch">
+          <div class="batch__k">BATCH 01</div>
+          <div>
+            <h4>组件层：把状态补齐</h4>
+            <p>不动信息架构，只替换组件实现。风险最低，也最容易验证。</p>
+            <ul>
+              <li>商品卡意图分流（01）</li>
+              <li>变体可用性矩阵（02）</li>
+              <li>加购回执条（03）</li>
+              <li>搜索 combobox（04）</li>
+              <li>筛选计数重算（05）</li>
+            </ul>
+          </div>
+          <div class="accept">
+            <b>验收</b>
+            <p>不用鼠标，只用键盘完成一次“搜索 → 选变体 → 加购 → 进购物车”的完整路径；每一步焦点可见、读屏有播报。</p>
+          </div>
+        </div>
+
+        <div class="batch">
+          <div class="batch__k">BATCH 02</div>
+          <div>
+            <h4>页面层：把结构收束</h4>
+            <p>复用批次一的组件，改三页：PLP、PDP、结账。</p>
+            <ul>
+              <li>PLP：结果解释条 + 空态建议 + 零计数禁用</li>
+              <li>PDP：媒体证据序列 + 变体播报 + 售罄通知</li>
+              <li>结账：段落收束 + 顶部错误摘要 + 支付单选</li>
+            </ul>
+          </div>
+          <div class="accept">
+            <b>验收</b>
+            <p>筛选后每个选项的计数与结果一致；PDP 切换变体后价格 / 库存 / CTA / URL 四者一致；结账提交空表单时顶部摘要与字段错误同时出现。</p>
+          </div>
+        </div>
+
+        <div class="batch">
+          <div class="batch__k">BATCH 03</div>
+          <div>
+            <h4>系统层：把承诺同源</h4>
+            <p>跨页面的数据与内容关系，需要一次性建模。</p>
+            <ul>
+              <li>promise 单一数据源（免邮 / 到达 / 退货）</li>
+              <li>StateKit 五态 + 404 推荐</li>
+              <li>Journal ↔ PDP 双向互链</li>
+              <li>结构化数据补全与验收</li>
+            </ul>
+          </div>
+          <div class="accept">
+            <b>验收</b>
+            <p>同一个购物车在抽屉、购物车页、结账页显示一致的免邮差额与到达日期；PDP / 文章 / 首页三处引用同一份商品数据；Rich Results 测试通过 Product 与 Article。</p>
+          </div>
+        </div>
+
+        <h4 class="sub">上线前的五个硬指标</h4>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead><tr><th style="width:210px">指标</th><th>通过标准</th><th style="width:120px">测量方式</th></tr></thead>
+            <tbody>
+              <tr><td>键盘完整性</td><td>首页 → PLP → PDP → 购物车 → 结账，全程可只用键盘完成，无焦点丢失</td><td>手动走查</td></tr>
+              <tr><td>变体一致性</td><td>任一情况下，价格、库存、CTA 文案、URL 四者不矛盾</td><td>抽查 11 个 SKU</td></tr>
+              <tr><td>筛选可信度</td><td>每个选项显示的计数 = 勾选后实际结果数</td><td>脚本比对</td></tr>
+              <tr><td>反馈不打断</td><td>加购后焦点仍在触发按钮，4 秒内可撤销</td><td>手动 + 读屏</td></tr>
+              <tr><td>承诺同源</td><td>免邮差额与到达日期在三处页面完全一致</td><td>跨页比对</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPENDIX -->
+    <section class="chapter" id="appendix">
+      <div class="chapter__head">
+        <span class="chapter__folio">A</span>
+        <div>
+          <h2>参考索引与局限</h2>
+          <p>所有判断都能回到具体文件；所有原型都能在本地打开。以下是索引，以及这份研究的边界。</p>
+        </div>
+      </div>
+      <div class="chapter__body appendix">
+
+        <h4 class="sub">Dawn · 关键文件</h4>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead><tr><th style="width:300px">文件</th><th>它定义了什么</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/templates/product.json" target="_blank" rel="noopener">templates/product.json</a></td><td>PDP 区块顺序、sticky 信息、画廊布局、缩放方式</td></tr>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/templates/collection.json" target="_blank" rel="noopener">templates/collection.json</a></td><td>PLP 的 banner + facets + grid + pagination</td></tr>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/snippets/card-product.liquid" target="_blank" rel="noopener">snippets/card-product.liquid</a></td><td>比例盒、双图悬停、徽标优先级、quick-add 三态</td></tr>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/snippets/product-variant-picker.liquid" target="_blank" rel="noopener">snippets/product-variant-picker.liquid</a></td><td>不可用组合的禁用与读屏文案</td></tr>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/snippets/facets.liquid" target="_blank" rel="noopener">snippets/facets.liquid</a> / <a href="https://github.com/Shopify/dawn/blob/main/assets/facets.js" target="_blank" rel="noopener">assets/facets.js</a></td><td>筛选 + 排序单表单、局部重渲染、pushState/popstate</td></tr>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/assets/predictive-search.js" target="_blank" rel="noopener">assets/predictive-search.js</a></td><td>combobox 键盘路径与 live region</td></tr>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/assets/cart.js" target="_blank" rel="noopener">assets/cart.js</a></td><td>数量保存去抖、结账前 flush、行内错误</td></tr>
+              <tr><td><a href="https://github.com/Shopify/dawn/blob/main/assets/global.js" target="_blank" rel="noopener">assets/global.js</a></td><td>trapFocus / removeTrapFocus、slider、disclosure</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="sub">Saleor · 关键文件</h4>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead><tr><th style="width:300px">文件</th><th>它定义了什么</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">src/app/(storefront)/[locale]/[channel]/(main)/products</a></td><td>PLP 路由、CategoryHero、FilterBar、ProductGrid、Pagination</td></tr>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">product-card-base.tsx</a></td><td>3/4 比例、hover 图、折扣百分比、4 个色点 + N</td></tr>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">variant-selection-section.tsx</a></td><td>乐观选择、URL 多参数、跨属性可用性</td></tr>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">image-carousel.tsx / product-image-viewer.tsx</a></td><td>Embla 轮播、缩略图、zoom-pan-pinch</td></tr>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">use-product-filters.ts</a></td><td>筛选的 URL 契约与乐观 UI（计数无聚合）</td></tr>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">cart-drawer.tsx</a></td><td>免邮阈值同源、串行 mutation</td></tr>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">checkout/flow.ts</a></td><td>步骤落 URL、可回退</td></tr>
+              <tr><td><a href="https://github.com/saleor/storefront" target="_blank" rel="noopener">seo/json-ld.ts / seo/metadata.ts</a></td><td>Product AggregateOffer、canonical、hreflang</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="sub">Still House · 对照页面</h4>
+        <p class="small" style="max-width:76ch">下列页面可在本地直接打开，与本报告中的判断逐一对照。建议从首页、商品页、列表页、结账页四个开始。</p>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead><tr><th style="width:180px">页面</th><th>路径</th><th>本报告涉及的组件</th></tr></thead>
+            <tbody>
+              <tr><td>首页</td><td><a href="still-house/index.html">still-house/index.html</a></td><td>hero、cat split、review wall、journal rail</td></tr>
+              <tr><td>列表页</td><td><a href="still-house/shop/index.html">still-house/shop/index.html</a></td><td>C01、C05、分面抽屉、空态</td></tr>
+              <tr><td>商品页</td><td><a href="still-house/products/sable-mug/index.html">still-house/products/sable-mug/index.html</a></td><td>C02、C03、C07、C10</td></tr>
+              <tr><td>购物车</td><td><a href="still-house/cart/index.html">still-house/cart/index.html</a></td><td>C06、免邮、行级操作、交叉销售</td></tr>
+              <tr><td>结账</td><td><a href="still-house/checkout/index.html">still-house/checkout/index.html</a></td><td>C09、3DS、sticky 支付条</td></tr>
+              <tr><td>订单详情</td><td><a href="still-house/account/orders/sh-1042/index.html">still-house/account/orders/sh-1042/index.html</a></td><td>时间线、发票、退货入口</td></tr>
+              <tr><td>Journal 文章</td><td><a href="still-house/journal/imperfect-glaze/index.html">still-house/journal/imperfect-glaze/index.html</a></td><td>阅读结构、文中物件（提案）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="sub">这份研究的边界</h4>
+        <ol class="footnote-list">
+          <li><b>版本：</b>Dawn 核验于 main 分支，客户账户参考 v11 模板；Saleor 核验于 2026-03 重构后的 Paper 版本。两者都仍在演进，结论以“机制”而非“单文件”为准。</li>
+          <li><b>性质：</b>Still House 是高保真静态原型，没有真实后端。因此本报告讨论的是前台设计与前端机制，不涉及支付、库存同步、税务与物流接入。</li>
+          <li><b>方法：</b>评分为设计判断，不是用户测试或转化数据。真正的优先级应在上线后用搜索放弃率、加购失败率、结账完成率来校正。</li>
+          <li><b>未覆盖：</b>多语言 / 多市场的完整信息架构、邮件模板、售后工单系统、App 端。这些会影响承诺组件的实现方式，但不改变本报告的结论。</li>
+          <li><b>原型：</b>第 03 章的五个 LIVE 原型只依赖原生 HTML/CSS/JS，可直接作为实现验收的交互基准；它们不是生产代码，未包含持久化与网络请求。</li>
+        </ol>
+
+        <div class="colophon">
+          <span>Field study 01 · Front of house</span>
+          <span>Prepared 2026.11 · Still House × Dawn × Saleor</span>
+          <span>Set in Fraunces &amp; Inter</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- rail: scrollspy + progress ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a"));
+  var targets = links.map(function (a) {
+    return document.querySelector(a.getAttribute("href"));
+  }).filter(Boolean);
+  var bar = document.querySelector(".rail__bar i");
+
+  function onScroll() {
+    var y = window.scrollY + 140;
+    var current = 0;
+    targets.forEach(function (t, i) { if (t.offsetTop <= y) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle("active", i === current); });
+    if (bar) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty("--p", h > 0 ? Math.min(1, window.scrollY / h) : 0);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- gentle reveal (progressive) ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var revealTargets = document.querySelectorAll(".spec, .page, .callout, .batch, .verdict");
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    revealTargets.forEach(function (el) {
+      el.classList.add("rv");
+      ro.observe(el);
+    });
+    window.addEventListener("load", function () {
+      document.querySelectorAll(".rv:not(.in)").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight) el.classList.add("in");
+      });
+    });
+  }
+
+  /* ---------- C01: product card intent split ---------- */
+  var card = document.getElementById("demo-card");
+  if (card) {
+    var cta = document.getElementById("card-cta");
+    var opts = document.getElementById("card-options");
+    var hint = document.getElementById("card-hint");
+    var optBtns = Array.prototype.slice.call(opts.querySelectorAll("button"));
+    var dotBtns = Array.prototype.slice.call(card.querySelectorAll(".demo-swatches button"));
+    var colour = "Chalk";
+    var open = false;
+    var added = false;
+
+    function paintCard() {
+      optBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.colour === colour));
+      });
+      dotBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("aria-label") === colour));
+      });
+      var sold = optBtns.some(function (b) { return b.dataset.colour === colour && b.hasAttribute("data-sold"); });
+      if (!open) { cta.textContent = "Choose colour"; return; }
+      if (sold) {
+        cta.textContent = "Notify me — " + colour;
+        cta.classList.add("demo-cta--ghost");
+        hint.textContent = colour + " 本轮售罄，可留邮箱等到货通知。";
+      } else {
+        cta.textContent = "Add to cart — " + colour;
+        cta.classList.remove("demo-cta--ghost");
+        hint.textContent = colour + " 有货，2 天内发出。";
+      }
+    }
+
+    function openPanel() {
+      open = true;
+      opts.classList.add("is-open");
+      cta.setAttribute("aria-expanded", "true");
+      paintCard();
+    }
+
+    cta.addEventListener("click", function () {
+      if (!open) { openPanel(); return; }
+      var sold = optBtns.some(function (b) { return b.dataset.colour === colour && b.hasAttribute("data-sold"); });
+      if (sold) {
+        cta.textContent = "We’ll email you";
+        hint.textContent = "已记录：" + colour + " 补货时通知。";
+        window.setTimeout(paintCard, 1800);
+        return;
+      }
+      if (!added) {
+        added = true;
+        cta.classList.add("demo-added");
+        cta.textContent = "Added — " + colour;
+        window.setTimeout(function () {
+          added = false;
+          cta.classList.remove("demo-added");
+          paintCard();
+        }, 1600);
+      }
+    });
+
+    optBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        colour = b.dataset.colour;
+        paintCard();
+      });
+    });
+    dotBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        colour = b.getAttribute("aria-label");
+        if (!open) openPanel(); else paintCard();
+      });
+    });
+  }
+
+  /* ---------- C02: variant matrix ---------- */
+  var buy = document.getElementById("demo-buy");
+  if (buy) {
+    var chips = Array.prototype.slice.call(buy.querySelectorAll("#buy-chips button"));
+    var priceEl = document.getElementById("buy-price");
+    var stockEl = document.getElementById("buy-stock");
+    var buyCta = document.getElementById("buy-cta");
+    var live = document.getElementById("buy-live");
+    var current = { name: "Oat", price: 32, stock: "in" };
+
+    function paintBuy() {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.variant === current.name)); });
+      priceEl.textContent = "$" + current.price.toFixed(2);
+      stockEl.classList.toggle("is-out", current.stock === "out");
+      if (current.stock === "in") stockEl.innerHTML = "<b>In stock</b> · ships in 2 days";
+      if (current.stock === "low") stockEl.innerHTML = "<b>Only 3 left</b> · ships in 2 days";
+      if (current.stock === "out") stockEl.innerHTML = "<b>Sold out</b> · next run in November";
+      if (current.stock === "out") {
+        buyCta.textContent = "Notify me — " + current.name;
+        buyCta.classList.add("demo-cta--ghost");
+      } else {
+        buyCta.textContent = (current.price !== 32 ? "Add to cart — " + current.name + " · $" + current.price : "Add to cart — " + current.name);
+        buyCta.classList.remove("demo-cta--ghost");
+      }
+      var stateText = current.stock === "out" ? "售罄，可到货通知" : (current.stock === "low" ? "仅剩 3 件" : "有货");
+      live.textContent = "已选 " + current.name + " · $" + current.price.toFixed(2) + " · " + stateText;
+    }
+
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        current = { name: c.dataset.variant, price: Number(c.dataset.price), stock: c.dataset.stock };
+        paintBuy();
+      });
+    });
+
+    buyCta.addEventListener("click", function () {
+      if (current.stock === "out") {
+        buyCta.textContent = "We’ll email you";
+        live.textContent = "已记录：" + current.name + " 补货时会通知你。";
+        window.setTimeout(paintBuy, 1700);
+        return;
+      }
+      buyCta.classList.add("demo-added");
+      buyCta.textContent = "Added — " + current.name;
+      live.textContent = "已加入购物车：" + current.name + " ×1";
+      window.setTimeout(function () {
+        buyCta.classList.remove("demo-added");
+        paintBuy();
+      }, 1500);
+    });
+  }
+
+  /* ---------- C04: predictive search ---------- */
+  var searchRoot = document.getElementById("demo-search");
+  if (searchRoot) {
+    var input = document.getElementById("search-input");
+    var list = document.getElementById("search-list");
+    var liveEl = document.getElementById("search-live");
+
+    var products = [
+      { name: "Sable Stoneware Mug", price: "$28.00", meta: "Stoneware · in stock", img: "still-house/assets/img/sh-prod-mug-01-400.jpg", mat: "stoneware", href: "still-house/products/sable-mug/index.html" },
+      { name: "Arden Carafe", price: "$68.00", meta: "Glass · in stock", img: "still-house/assets/img/sh-pdp-arden-01-400.jpg", mat: "glass", href: "still-house/products/arden-carafe/index.html" },
+      { name: "Fold Linen Throw", price: "$118.00", meta: "Linen · last of run", img: "still-house/assets/img/sh-prod-throw-01-400.jpg", mat: "linen", href: "still-house/products/fold-linen-throw/index.html" },
+      { name: "Ridge Dinner Plate", price: "$32.00", meta: "Stoneware · in stock", img: "still-house/assets/img/sh-prod-plate-01-400.jpg", mat: "stoneware", href: "still-house/products/ridge-dinner-plate/index.html" },
+      { name: "Haven Table Lamp", price: "$240.00", meta: "Oak · in stock", img: "still-house/assets/img/sh-prod-lamp-01-400.jpg", mat: "oak", href: "still-house/products/haven-table-lamp/index.html" },
+      { name: "Loom Table Runner", price: "$64.00", meta: "Linen · in stock", img: "still-house/assets/img/sh-prod-runner-02-400.jpg", mat: "linen", href: "still-house/products/loom-runner/index.html" }
+    ];
+    var posts = [
+      { name: "The case for the imperfect glaze", meta: "Materials · 6 min", href: "still-house/journal/imperfect-glaze/index.html" },
+      { name: "A kitchen in Copenhagen", meta: "Places · 4 min", href: "still-house/journal/copenhagen-kitchen/index.html" }
+    ];
+    var terms = ["Linen", "Stoneware", "Glass", "Oak", "Care"];
+    var active = -1;
+    var flat = [];
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+    function render(q) {
+      var term = q.trim().toLowerCase();
+      var foundP = products.filter(function (p) {
+        return !term || (p.name + " " + p.mat + " " + p.meta).toLowerCase().indexOf(term) > -1;
+      });
+      var foundJ = posts.filter(function (p) { return !term || p.name.toLowerCase().indexOf(term) > -1; });
+      var foundT = terms.filter(function (t) { return !term || t.toLowerCase().indexOf(term) > -1; });
+      flat = [];
+      var html = "";
+
+      if (!term) {
+        html += '<div class="demo-group__label">Recent searches</div>' +
+          '<div class="demo-chipline" style="margin:0 0 4px">' + terms.slice(0, 3).map(function (t) {
+            return '<button type="button" data-term="' + esc(t) + '">' + esc(t) + "</button>";
+          }).join("") + "</div>" +
+          '<div class="demo-group__label">Most looked at</div>';
+        foundP = products.slice(0, 3);
+        foundJ = [];
+        foundT = [];
+      } else {
+        if (foundP.length) html += '<div class="demo-group__label">Products · ' + foundP.length + "</div>";
+      }
+
+      foundP.forEach(function (p) {
+        var id = "opt-p-" + flat.length;
+        flat.push({ id: id, href: p.href });
+        html += '<a class="demo-opt" id="' + id + '" role="option" aria-selected="false" href="' + p.href + '">' +
+          '<img src="' + p.img + '" alt="" width="30" height="38">' +
+          "<span><b>" + esc(p.name) + "</b><span>" + esc(p.meta) + "</span></span>" +
+          '<span class="demo-opt__price">' + p.price + "</span></a>";
+      });
+
+      if (foundJ.length) {
+        html += '<div class="demo-group__label">Journal · ' + foundJ.length + "</div>";
+        foundJ.forEach(function (p) {
+          var id = "opt-j-" + flat.length;
+          flat.push({ id: id, href: p.href });
+          html += '<a class="demo-opt" id="' + id + '" role="option" aria-selected="false" href="' + p.href + '">' +
+            '<span><b>' + esc(p.name) + "</b><span>" + esc(p.meta) + "</span></span>" +
+            '<span class="demo-opt__meta">READ</span></a>';
+        });
+      }
+
+      if (foundT.length) {
+        html += '<div class="demo-group__label">Materials</div><div class="demo-chipline">' +
+          foundT.map(function (t) { return '<button type="button" data-term="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") +
+          "</div>";
+      }
+
+      if (term && !foundP.length && !foundJ.length) {
+        html = '<div class="demo-empty"><b>No results for “' + esc(q) + '”.</b>' +
+          "Try a material, or one of these three objects. We also read every search that finds nothing.</div>" +
+          '<div class="demo-group__label">Closest objects</div>';
+        flat = [];
+        products.slice(0, 3).forEach(function (p) {
+          var id = "opt-p-" + flat.length;
+          flat.push({ id: id, href: p.href });
+          html += '<a class="demo-opt" id="' + id + '" role="option" aria-selected="false" href="' + p.href + '">' +
+            '<img src="' + p.img + '" alt="" width="30" height="38">' +
+            "<span><b>" + esc(p.name) + "</b><span>" + esc(p.meta) + "</span></span>" +
+            '<span class="demo-opt__price">' + p.price + "</span></a>";
+        });
+        html += '<div class="demo-chipline">' + ["Linen", "Stoneware", "Tell us what you need"].map(function (t) {
+          return '<button type="button" data-term="' + esc(t) + '">' + esc(t) + "</button>";
+        }).join("") + "</div>";
+      }
+
+      list.innerHTML = html;
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      active = -1;
+      input.setAttribute("aria-activedescendant", "");
+      var nP = foundP.length, nJ = foundJ.length;
+      liveEl.textContent = term ? (nP + " 个商品，" + nJ + " 篇文章") : "显示最近搜索";
+    }
+
+    function close() {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.setAttribute("aria-activedescendant", "");
+      active = -1;
+    }
+
+    function move(dir) {
+      if (!flat.length) return;
+      active = (active + dir + flat.length + 1) % (flat.length + 1);
+      if (active === flat.length) active = dir > 0 ? 0 : flat.length - 1;
+      flat.forEach(function (f, i) {
+        var el = document.getElementById(f.id);
+        if (el) el.setAttribute("aria-selected", String(i === active));
+      });
+      if (flat[active]) {
+        input.setAttribute("aria-activedescendant", flat[active].id);
+        var el = document.getElementById(flat[active].id);
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    input.addEventListener("input", function () { render(input.value); });
+    input.addEventListener("focus", function () { if (!input.value.trim()) render(""); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+      else if (e.key === "Escape") { close(); }
+      else if (e.key === "Enter") {
+        if (active > -1 && flat[active]) { window.location.href = flat[active].href; }
+        else if (input.value.trim()) { window.location.href = "still-house/search/index.html?q=" + encodeURIComponent(input.value.trim()); }
+      }
+    });
+    searchRoot.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-term]");
+      if (t) { input.value = t.dataset.term; input.focus(); render(t.dataset.term); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!searchRoot.contains(e.target)) close();
+    });
+  }
+
+  /* ---------- C05: facet matrix ---------- */
+  var filterRoot = document.getElementById("demo-filter");
+  if (filterRoot) {
+    var data = [
+      { n: "Arden Carafe", cat: "tableware", mat: "glass" },
+      { n: "Sable Mug", cat: "tableware", mat: "stoneware" },
+      { n: "Ridge Plate", cat: "tableware", mat: "stoneware" },
+      { n: "Fold Throw", cat: "textiles", mat: "linen" },
+      { n: "Loom Runner", cat: "textiles", mat: "linen" },
+      { n: "Haven Lamp", cat: "lighting", mat: "oak" }
+    ];
+    var boxes = Array.prototype.slice.call(filterRoot.querySelectorAll("input[type=checkbox]"));
+    var matrixEl = document.getElementById("filter-matrix");
+    var chipsEl = document.getElementById("filter-chips");
+    var headCount = filterRoot.querySelector(".demo-filter__head span");
+
+    function selected() {
+      var sel = { cat: [], mat: [] };
+      boxes.forEach(function (b) { if (b.checked) sel[b.dataset.f].push(b.value); });
+      return sel;
+    }
+    function matches(p, sel) {
+      return (!sel.cat.length || sel.cat.indexOf(p.cat) > -1) && (!sel.mat.length || sel.mat.indexOf(p.mat) > -1);
+    }
+    function visible(sel) { return data.filter(function (p) { return matches(p, sel); }); }
+
+    function paint() {
+      var sel = selected();
+      var vis = visible(sel);
+      var n = sel.cat.length + sel.mat.length;
+
+      boxes.forEach(function (b) {
+        var probe = { cat: sel.cat.slice(), mat: sel.mat.slice() };
+        probe[b.dataset.f] = [b.value];
+        var c = visible(probe).length;
+        var label = b.closest("label");
+        var num = label.querySelector("[data-n]");
+        if (num) num.textContent = c;
+        label.setAttribute("data-zero", String(c === 0 && !b.checked));
+        b.setAttribute("aria-disabled", String(c === 0 && !b.checked));
+        b.title = (c === 0 && !b.checked) ? "当前筛选下无结果" : "";
+      });
+
+      headCount.textContent = vis.length + " objects";
+      matrixEl.innerHTML = "<b>" + vis.length + " of " + data.length + "</b> · " + n + " filter" + (n === 1 ? "" : "s") + " · " +
+        (vis.length === 0 ? "<span style='color:#A6533A'>no results</span>" : "sorted by featured");
+
+      chipsEl.innerHTML = "";
+      [["cat", sel.cat], ["mat", sel.mat]].forEach(function (pair) {
+        pair[1].forEach(function (v) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = v + " ✕";
+          b.addEventListener("click", function () {
+            boxes.forEach(function (x) { if (x.dataset.f === pair[0] && x.value === v) x.checked = false; });
+            paint();
+          });
+          chipsEl.appendChild(b);
+        });
+      });
+
+      if (!vis.length) {
+        var best = null;
+        [["cat", sel.cat], ["mat", sel.mat]].forEach(function (pair) {
+          pair[1].forEach(function (v) {
+            var probe = { cat: sel.cat.filter(function (x) { return !(pair[0] === "cat" && x === v); }), mat: sel.mat.filter(function (x) { return !(pair[0] === "mat" && x === v); }) };
+            var c = visible(probe).length;
+            if (c > 0 && (!best || c > best.c)) best = { v: v, c: c };
+          });
+        });
+        if (best) {
+          matrixEl.innerHTML = "<b>0 结果</b> · 移除 “" + best.v + "” 可多看 <b>" + best.c + "</b> 件";
+        }
+      }
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", paint); });
+    paint();
+  }
+
+  /* ---------- C06: add-to-cart receipt ---------- */
+  var wrap = document.getElementById("demo-receipt-wrap");
+  if (wrap) {
+    var receipt = document.getElementById("demo-receipt");
+    var rTitle = document.getElementById("receipt-title");
+    var rSub = document.getElementById("receipt-sub");
+    var freeText = document.getElementById("demo-freebar");
+    var prog = document.getElementById("demo-freeprog");
+    var progFill = prog.querySelector("i");
+    var cartEl = document.getElementById("demo-cartcount");
+    var subtotal = 0, count = 0, hideTimer = null, paused = false;
+
+    function money(n) { return "$" + n.toFixed(2); }
+
+    function scheduleHide() {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        if (!paused) receipt.classList.remove("is-on");
+      }, 4000);
+    }
+
+    function addItem(name, value) {
+      subtotal += value;
+      count += 1;
+      var remain = Math.max(0, 120 - subtotal);
+      cartEl.textContent = "Cart · " + count + " item" + (count === 1 ? "" : "s");
+      rTitle.textContent = "Added — " + name + " ×1 · " + money(value);
+      rSub.textContent = remain > 0
+        ? money(remain) + " to free shipping · 30-day returns"
+        : "Free shipping unlocked · 30-day returns";
+      freeText.textContent = remain > 0
+        ? "You are " + money(remain) + " away from free shipping"
+        : "Free shipping unlocked — ships in 2 business days";
+      var pct = Math.min(100, (subtotal / 120) * 100);
+      progFill.style.setProperty("--w", pct + "%");
+      prog.setAttribute("aria-valuenow", String(Math.min(subtotal, 120)));
+      prog.setAttribute("aria-valuetext", remain > 0 ? money(remain) + " away from free shipping" : "Free shipping unlocked");
+      receipt.classList.add("is-on");
+      scheduleHide();
+    }
+
+    wrap.querySelectorAll("[data-add-demo]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = Number(b.dataset.addDemo);
+        addItem(v === 118 ? "Linen Throw" : "Sable Mug", v);
+      });
+    });
+    ["mouseenter", "focusin"].forEach(function (ev) {
+      receipt.addEventListener(ev, function () { paused = true; window.clearTimeout(hideTimer); });
+    });
+    ["mouseleave", "focusout"].forEach(function (ev) {
+      receipt.addEventListener(ev, function () { paused = false; if (receipt.classList.contains("is-on")) scheduleHide(); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

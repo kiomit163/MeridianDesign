@@ -85,13 +85,11 @@ Never import admin patterns (data tables, save bars) into storefront, and never 
 
 - **前缀纪律**：`ad-*` 只出现在后台组合层与后台页面，`sf-*` 只出现在店面组合层与店面页面，**互不引用**；组合层**不新增 `m-*` 的规则块**（`m-*` 归 `meridian-ui.css`；组合层可组合使用它，也可在自己的 `ad-*`/`sf-*` 作用域里补上下文规则）。**舞台作用域**（`stage-admin` / `stage-storefront`）只在 `tokens.css`。跨层重复的同一个类只许留一份 —— 删副本，而不是留两份同值。
 - **`.rv` 动效守卫**：`site.css` 的入场动效族（`.rv` / `.rv--fade` / `.rv-N`）必须自带 `@media (prefers-reduced-motion: reduce)` 段；新增任何组合层 keyframes 同此。`tokens.css` 的全局收缩是兜底，不是免写守卫的理由。
-- **门**：`node ai/checks/prototypes-gate.mjs` 的 G-229 探针（CSS 层五件全扫 + 前缀纪律 + `.rv` 守卫）。
+- **门**：`npm run lint`（R01/R11/R15/R16 等静态规则）与 `npm test`。原 G-229 的 CSS 层前缀/`.rv` 探针随 `prototypes/` 移除而退役；前缀纪律仍为评审条款，新增组合层规则须在评审中核对。
 
-### 2.2 反向接线门（G-231）
+### 2.2 反向接线（G-231，已退役）
 
-G-229 只保证"用到的类存在"，不保证"声明的类被用"——零消费者的 CSS 会继续被 CI 守护属性写法。G-231 反向计量五层的每个类是否被签署屏 / 演示页 / 行为层消费：死类逐名登记在 `ai/selfcheck/wiring-baseline.json` 的 ticket（理由 + 目标批次），`deadMax` 只准下调且必须等于当前债量，`defsFloor` 只准上调（删类=MAJOR），`layers[*].own` 与实测全等。重算用 `node ai/selfcheck/lib/wiring.mjs --emit`；清偿后须同步改小 `deadMax`，新增类必须与消费者同批出厂（不变量 #7）。
-
-- **门**：`npm test` 的 `ai/selfcheck/wiring.test.mjs`（G-231 五条）。字符串级消费判定由 `runtime-behavior.mjs` 的真实计算样式断言兜底（例如 Sidebar v2 的 240/64/56px 图标轨与 localStorage 持久化）。
+G-231 的观测面是 11 张签署原型；`prototypes/` 移除后，`wiring.test.mjs` 与 `wiring-baseline.json` 一并退役，避免把整层 `ad-*`/`sf-*` 判成无消费者死类。**纪律不变**：新增 CSS 类必须与消费者同批出厂（不变量 #7），零消费者的声明不得由 CI 守护。新增页面/样张重新建立消费面后，再按原口径恢复反向计量。
 
 ## 3. Interaction state contract
 

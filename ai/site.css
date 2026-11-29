@@ -393,7 +393,7 @@
 }
 .sf-acc summary::-webkit-details-marker { display: none; }
 .sf-acc summary svg { color: var(--m-fg-muted); transition: rotate var(--m-duration-200); }
-.sf-acc details[open] summary svg { rotate: 45deg; }
+.sf-acc details[open] summary svg { rotate: 180deg; }
 .sf-acc__body { padding-block: 0 var(--m-space-4); font-size: var(--m-text-sm); color: var(--m-fg-muted); line-height: var(--m-leading-copy); }
 .sf-acc__body p { margin: 0 0 var(--m-space-2); }
 
@@ -575,6 +575,7 @@
 .sf-footer__col b { font-size: var(--m-text-sm); font-weight: var(--m-weight-semibold); margin-bottom: var(--m-space-1); }
 .sf-footer__col a { font-size: var(--m-text-sm); color: var(--m-fg-muted); }
 .sf-footer__col a:hover { color: var(--m-fg); }
+.sf-footer__col a, .sf-footer__legal a, .sf-footer__reg a { display: inline-flex; align-items: center; min-block-size: 24px; line-height: var(--m-body-leading); }
 .sf-footer__bottom {
   display: flex; align-items: center; justify-content: space-between; gap: var(--m-space-4);
   flex-wrap: wrap;
@@ -680,3 +681,16 @@
      显式落到终态，否则内容会消失到动画被跳过的那一刻。 */
   .rv, .rv--fade { animation: none; opacity: 1; translate: none; }
 }
+
+/* 15 · 到货通知（PDP Notify me）· 组合层承载布局，页面只挂类名 */
+.sf-notify-body { display: flex; flex-direction: column; gap: var(--m-space-2); }
+.sf-notify-body p { margin: 0; }
+.sf-notify-error { color: var(--m-critical-fg); }
+.sf-notify-status { color: var(--m-success-fg); }
+
+/* 16 · PDP 信息区 accordion（信息 Tab 已按 components/18 废弃） */
+.sf-pdp-acc { background: var(--m-bg-surface); }
+.sf-pdp-acc .acc-body p { margin: 0 0 var(--m-space-3); }
+.sf-pdp-acc .acc-body p:last-child { margin-bottom: 0; }
+.sf-pdp-acc .acc-body p + p { color: var(--m-fg-muted); }
+.sf-pdp-acc .m-desc { align-content: start; }

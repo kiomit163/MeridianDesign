@@ -1,0 +1,50 @@
+/* ============================================================================
+   STILL HOUSE — Brand Kit
+   ----------------------------------------------------------------------------
+   The only stylesheet in this project allowed to hold raw colour values
+   (Meridian governance: Brand Kit is the brand slot). Everything downstream
+   references semantic tokens.
+
+   Load order:
+     tokens.css → brand-tokens.css → brand-still-house.css
+     → meridian-ui.css → site.css → storefront.css
+   ============================================================================ */
+
+:root {
+  /* ---- Display face: Fraunces, used only for H1 and the wordmark ---- */
+  --m-font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --m-font-sans: "Inter Variable", "Inter", "Inter Fallback", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* ---- Brand moments. Pine green appears only in the seven sanctioned slots ---- */
+  --m-brand-mark: #0F6B57;       /* wordmark, brand band ground, footer promise */
+  --m-announce-bg: #0F6B57;
+  --m-announce-fg: #FFFFFF;
+  --m-brand-band-bg: #0F6B57;
+  --m-brand-band-fg: #FFFFFF;
+  --m-brand-band-fg-muted: #CFE3DC;
+  --m-brand-band-rule: #2E7F6D;
+
+  /* ---- Material swatches. Product colour, not UI colour. ---- */
+  --m-swatch-clear:      #DDE4E3;
+  --m-swatch-smoke:      #6F6B64;
+  --m-swatch-oat:        #DCD3C3;
+  --m-swatch-moss:       #6B7A63;
+  --m-swatch-chalk:      #EFEAE1;
+  --m-swatch-pine:       #2F5D50;
+  --m-swatch-clay:       #B07A5E;
+  --m-swatch-natural:    #C9A87C;
+  --m-swatch-terracotta: #B4553A;
+
+  /* ---- Editorial rules: the 1px line is a typographic device here ---- */
+  --m-rule-editorial: #D9D3C8;
+  --m-paper: #FFFFFF;
+  --m-paper-warm: #F7F4EE;
+}
+
+/* Brand Kit loads after tokens.css. tokens.css points the storefront stage at
+   a system-serif stack; restate Fraunces here (equal specificity, later file
+   wins) so the self-hosted display face actually renders on H1/wordmark. */
+.stage-storefront {
+  --m-font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+}

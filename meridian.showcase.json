@@ -1,0 +1,18 @@
+{
+  "ignore": [
+    "node_modules",
+    ".git",
+    "_audit",
+    ".design-qa",
+    "reports",
+    "DTC-Storefront-Benchmark.html",
+    "brand-still-house.css"
+  ],
+  "componentAliases": {
+    "Urgency": [],
+    "Price": [],
+    "ReviewItem": []
+  },
+  "demoRegions": {},
+  "baseline": "ai/selfcheck/r18-showcase-baseline.json"
+}

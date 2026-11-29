@@ -8,11 +8,19 @@
     "lint": "node ai/validate.mjs . --exclude ai/selfcheck/fixtures --baseline ai/selfcheck/r18-baseline.json && npm test",
     "a11y": "node ai/selfcheck/runtime-a11y.mjs",
     "behavior": "node ai/selfcheck/runtime-behavior.mjs",
-    "batch3": "node ai/selfcheck/runtime-batch3.mjs",
     "ax": "node ai/selfcheck/runtime-ax.mjs",
     "i18n": "node ai/i18n/validate-catalogues.mjs",
     "l10n": "node ai/selfcheck/runtime-l10n.mjs",
-    "verify": "npm run lint && npm run a11y && npm run behavior && npm run batch3 && npm run ax && npm run i18n && npm run l10n"
+    "verify": "npm run lint && npm run a11y && npm run behavior && npm run ax && npm run i18n && npm run l10n",
+    "showcase:lint": "node ai/validate.mjs showcase/dtc-storefront/still-house --config meridian.showcase.json",
+    "showcase:static": "node ai/selfcheck/showcase-static.mjs",
+    "showcase:data": "node --test ai/selfcheck/showcase-vendor-sync.test.mjs ai/selfcheck/showcase-data.test.mjs",
+    "showcase:a11y": "node ai/selfcheck/runtime-a11y.mjs --profile showcase",
+    "showcase:a11y:all": "node ai/selfcheck/runtime-a11y.mjs --profile showcase-all",
+    "showcase:visual": "node ai/selfcheck/showcase-visual.mjs --check",
+    "showcase:behavior": "node ai/selfcheck/showcase-behavior.mjs",
+    "showcase:perf": "node ai/selfcheck/showcase-perf.mjs",
+    "verify:showcase": "npm run showcase:lint && npm run showcase:static && npm run showcase:data && npm run showcase:a11y && npm run showcase:visual && npm run showcase:behavior && npm run showcase:perf"
   },
   "devDependencies": {
     "axe-core": "^4.14.0"

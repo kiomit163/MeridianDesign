@@ -1,0 +1,835 @@
+{
+  "_readme": "组件质量合同（R-13）。每个 design-system specimen 必须有条目；status=complete 需要状态/键盘/内容/变体/主题-locale-断点与至少一个非 specimen 证据。缺失状态写 incomplete，展示页存在不等于完成。抽查审计见 audit。",
+  "schemaVersion": 1,
+  "audit": {
+    "date": "2026-11-28",
+    "completed": 10,
+    "sampled": [
+      "c01",
+      "c07",
+      "c19",
+      "c25",
+      "c30",
+      "c32",
+      "c38",
+      "c39",
+      "c49",
+      "c66"
+    ],
+    "note": "10 个关键组件可追溯；其余标记 incomplete，待逐批补证。"
+  },
+  "components": {
+    "c01": {
+      "name": "Button 按钮",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c01",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-behavior.mjs"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "loading"
+      ],
+      "keyboard": [
+        "Tab 到达",
+        "Enter/Space 激活"
+      ],
+      "content": [
+        "verb+noun CTA",
+        "后台无感叹号",
+        "一屏一个 primary"
+      ],
+      "variants": [
+        "primary/secondary/tertiary/ghost/destructive",
+        "sm/md/lg/cta"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c02": {
+      "name": "IconButton 图标按钮",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c03": {
+      "name": "ButtonGroup 按钮组",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c04": {
+      "name": "SplitButton 分裂按钮",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c05": {
+      "name": "ActionMenu 动作菜单",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c06": {
+      "name": "Link 链接",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c07": {
+      "name": "TextField 文本框",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c07",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-a11y.mjs"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard": [
+        "Tab 到达",
+        "输入/粘贴",
+        "错误后可继续编辑"
+      ],
+      "content": [
+        "label 顶部",
+        "help 常显",
+        "错误说修法"
+      ],
+      "variants": [
+        "default/error"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c08": {
+      "name": "Textarea 多行文本",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c09": {
+      "name": "Select 下拉选择",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c10": {
+      "name": "Combobox 可搜索选择",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c11": {
+      "name": "DatePicker 日期选择",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c12": {
+      "name": "SearchField 搜索框",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c13": {
+      "name": "OTPInput 验证码输入",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c14": {
+      "name": "Checkbox 复选框",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c15": {
+      "name": "Radio 单选框",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c16": {
+      "name": "Switch 开关",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c17": {
+      "name": "SegmentedControl 分段控件",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c18": {
+      "name": "Slider 滑块",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c19": {
+      "name": "QuantityStepper 数量步进器",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c19",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-a11y.mjs"
+      ],
+      "states": [
+        "default",
+        "focus-visible",
+        "disabled",
+        "min",
+        "max"
+      ],
+      "keyboard": [
+        "Tab 到达 −/输入/+",
+        "输入可直接改值"
+      ],
+      "content": [
+        "min 1",
+        "max=库存/限购"
+      ],
+      "variants": [
+        "默认 44",
+        "sf-buyrow 52"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "de",
+          "en"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c20": {
+      "name": "Badge 徽章",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c21": {
+      "name": "StatusBadge 订单状态徽章",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c22": {
+      "name": "Tag 可移除标签",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c23": {
+      "name": "Banner 横幅",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c24": {
+      "name": "InlineError 行内错误",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c25": {
+      "name": "Toast 轻提示",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c25",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-behavior.mjs"
+      ],
+      "states": [
+        "neutral",
+        "success",
+        "with-action"
+      ],
+      "keyboard": [
+        "动作可 Tab 到达",
+        "错误不得只用 Toast 承载"
+      ],
+      "content": [
+        "≤3 词",
+        "1 个动作",
+        "5s"
+      ],
+      "variants": [
+        "status",
+        "alert（危险确认）"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c26": {
+      "name": "Progress 进度条",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c27": {
+      "name": "Spinner 加载指示",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c28": {
+      "name": "Skeleton 骨架屏",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c29": {
+      "name": "EmptyState 空状态",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c30": {
+      "name": "Modal 模态",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c30",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-behavior.mjs"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "keyboard": [
+        "打开焦点入内",
+        "Tab 禁锢",
+        "Esc 关闭",
+        "焦点归还"
+      ],
+      "content": [
+        "标题 + 决策 + 动作",
+        "破坏性需确认"
+      ],
+      "variants": [
+        "default",
+        "confirm",
+        "command-palette"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c31": {
+      "name": "ConfirmDialog 确认对话框",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c32": {
+      "name": "Drawer 抽屉",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c32",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-behavior.mjs"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "keyboard": [
+        "打开焦点入内",
+        "Tab 禁锢",
+        "Esc 关闭",
+        "焦点归还",
+        "body 锁滚动"
+      ],
+      "content": [
+        "标题 + 明细 + 底部动作"
+      ],
+      "variants": [
+        "cart",
+        "filter"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c33": {
+      "name": "Popover 气泡卡片",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c34": {
+      "name": "Tooltip 工具提示",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c35": {
+      "name": "CommandPalette 命令面板",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c36": {
+      "name": "FilterDrawer 筛选抽屉",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c37": {
+      "name": "Lightbox 灯箱",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c38": {
+      "name": "Tabs 标签页",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c38",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-behavior.mjs"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "selected",
+        "focus-visible"
+      ],
+      "keyboard": [
+        "←→ roving",
+        "Home/End",
+        "Enter/Space 激活"
+      ],
+      "content": [
+        "标签短且互斥",
+        "PDP 信息区禁用 Tabs"
+      ],
+      "variants": [
+        "underline",
+        "pill"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c39": {
+      "name": "Accordion 手风琴",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c39",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/slot-contract.test.mjs"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "keyboard": [
+        "Tab 到 summary",
+        "Enter/Space 展开/折叠"
+      ],
+      "content": [
+        "默认展开 Description",
+        "关键配送信息在 summary 可见"
+      ],
+      "variants": [
+        "single",
+        "multi"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c40": {
+      "name": "Breadcrumbs 面包屑",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c41": {
+      "name": "Pagination 分页",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c42": {
+      "name": "Sidenav 侧边导航",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c43": {
+      "name": "PageHeader 页面标题",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c44": {
+      "name": "SaveBar 保存栏",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c45": {
+      "name": "TopBar 顶栏",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c46": {
+      "name": "AnnouncementBar 宣告条",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c47": {
+      "name": "ProgressSteps 步骤指示器",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c48": {
+      "name": "Card 卡片",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c50": {
+      "name": "FilterChips 已选筛选",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c49": {
+      "name": "DataTable 数据表格",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c49",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/runtime-behavior.mjs"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "loading",
+        "sorted"
+      ],
+      "keyboard": [
+        "roving ↑↓",
+        "Home/End",
+        "Space 由行内控件处理",
+        "Tab 离开表格"
+      ],
+      "content": [
+        "数字右对齐 tnum",
+        "表头 aria-sort"
+      ],
+      "variants": [
+        "comfortable 48",
+        "productive 36"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c51": {
+      "name": "DescriptionList 描述列表",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c52": {
+      "name": "KpiCard 指标卡",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c53": {
+      "name": "Sparkline 迷你趋势图",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c54": {
+      "name": "LineChart 折线图",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c55": {
+      "name": "BarChart 柱状图",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c56": {
+      "name": "DonutChart 环形图",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c57": {
+      "name": "Timeline 时间线",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c58": {
+      "name": "Avatar 头像",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c59": {
+      "name": "Thumbnail 缩略图",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c60": {
+      "name": "CopyField 复制字段",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c61": {
+      "name": "Checklist 列表清单",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c62": {
+      "name": "MediaGallery 媒体画廊",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c63": {
+      "name": "AspectRatio 宽高比容器",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c64": {
+      "name": "ImageWithAlt 图像与替代文本",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c65": {
+      "name": "ProductCard 商品卡",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c66": {
+      "name": "Price 价格组件",
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c66",
+        "components/18-component-contracts.md",
+        "ai/lib/price.test.mjs",
+        "ai/selfcheck/slot-contract.test.mjs"
+      ],
+      "states": [
+        "default",
+        "sale",
+        "compare",
+        "oos"
+      ],
+      "keyboard": [
+        "只读组件，不进入 Tab 序"
+      ],
+      "content": [
+        "market+locale 必填",
+        "compareAt=30 天最低价",
+        "税注随市场"
+      ],
+      "variants": [
+        "default",
+        "sale",
+        "lg"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en-US",
+          "de-DE",
+          "ar",
+          "en-CA",
+          "fr-CA"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
+    },
+    "c67": {
+      "name": "Swatch 色号样本",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c68": {
+      "name": "Rating 星级评分",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c69": {
+      "name": "ReviewItem 评价条目",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c70": {
+      "name": "CartLineItem 购物车行",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c71": {
+      "name": "FreeShippingBar 免邮进度",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c72": {
+      "name": "TrustStrip 信任条",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c73": {
+      "name": "UrgencyBadge 紧迫感提示",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c74": {
+      "name": "ExpressCheckout 快捷支付",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c75": {
+      "name": "PaymentMethodsRow 支付方式行",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c76": {
+      "name": "BNPLMessage 分期消息",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c77": {
+      "name": "WithdrawalButton 一键撤回",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c78": {
+      "name": "ConsentBanner Cookie 合意",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c79": {
+      "name": "SizeGuide 尺码表",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c80": {
+      "name": "EmailCapture 邮件订阅",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c81": {
+      "name": "Toolbar 工具栏容器",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c82": {
+      "name": "Tool 工具形状族",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c83": {
+      "name": "Composer 输入容器",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c84": {
+      "name": "OverflowMenu 溢出菜单",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c85": {
+      "name": "StickyComposer 粘性输入区",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c86": {
+      "name": "ToolGroup 工具分组",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c87": {
+      "name": "CodeBlock 代码块",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    },
+    "c88": {
+      "name": "Mutation state 状态机",
+      "status": "incomplete",
+      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+    }
+  }
+}

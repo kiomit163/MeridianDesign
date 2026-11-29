@@ -18,6 +18,8 @@
 | 主流支付方式 | Cards/Wallets/PayPal/Klarna | Cards/PayPal | PayPal/Clearpay/Klarna | **PayPal/发票/Klarna**（卡占比低） | Cards/PayPal | Cards/PayPal/Afterpay |
 | 法定特殊项 | Prop 65（CA） | 双语（EN/FR 法定） | 14 天撤回 | **Impressum**（两跳内可达）+ Widerruf | 14 天撤回 | — |
 
+> 覆盖真值：`ai/selfcheck/locale-coverage.json`。en-CA/fr-CA 的独立译文与人工审核本轮未交付，状态 `pending`，不得用 en/fr-FR 冒充。
+
 > **CA 是双语市场，不是单一格式市场**：日期、货币、税注随 **locale** 切换，不能只按 `market=CA` 决定。`Price` / `DatePicker` 必须同时接收 `market + locale`，并分别快照 EN-CA 与 FR-CA。
 
 > **首发市场边界**：本表覆盖 US/CA/UK/DE/FR/AU 六个市场；NL/BE/IT/ES 沿用同一 `market + locale` 模型扩展（支付矩阵已列出 NL/BE 的 iDEAL/Bancontact，但地址与税则需先补表再上线）。
@@ -26,10 +28,10 @@
 
 | 组件 | 本地化 props |
 |---|---|
-| `Price` | `market` + `locale`（共同决定货币/千分位/符号位置/税注）、`compareAt`（Omnibus 由后端注入）、`perUnit`（DE/FR/IT） |
+| `Price` | `market` + `locale`（共同决定货币/千分位/符号位置/税注；**两者均为必填，缺一即失败，不回落到 en-US**）、`compareAt`（Omnibus 由后端注入）、`perUnit`（DE/FR/IT）；实现与契约测试见 `ai/lib/price.mjs` |
 | `AddressForm` | 按 country schema 渲染字段（docs/07 §三），`autocomplete` 全覆盖 |
 | `DatePicker` | 永远 locale 格式化；输入框旁显示解析预览（"Wed, Sep 17"） |
-| `PaymentMethods` | `market` → 方法排序（storefront/12-storefront-cart-checkout.md §五），顺序本地化不全局化 |
+| `PaymentMethods` | `market` → 方法排序（支付方法矩阵，顺序本地化不全局化） |
 | `WithdrawalButton` | EU/UK 市场渲染（一键撤回，2026-06-19 新规），非 EU 市场不渲染 |
 | `LegalFooter` | DE 注入 Impressum 链接；CA 双语切换；所有市场含退订/条款/隐私 |
 

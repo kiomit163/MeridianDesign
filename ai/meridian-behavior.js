@@ -48,6 +48,7 @@
     document.body.classList.add("is-overlay-open");
     overlay.inert = false;
     overlay.classList.add("is-open");
+    if (overlay.hasAttribute("data-slot")) overlay.setAttribute("data-state", "open");
     if (!overlay.hasAttribute("role")) overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     if (!overlay.hasAttribute("tabindex")) overlay.setAttribute("tabindex", "-1");
@@ -61,6 +62,7 @@
     var rec = overlays.get(overlay);
     if (!rec) return;
     overlay.classList.remove("is-open");
+    if (overlay.hasAttribute("data-slot")) overlay.setAttribute("data-state", "closed");
     overlay.removeAttribute("aria-modal");
     overlay.inert = true;
     rec.inerted.forEach(function (el) { el.inert = false; });
@@ -359,11 +361,340 @@
     return setTheme(THEME_MODES[(THEME_MODES.indexOf(getTheme()) + 1) % THEME_MODES.length]);
   }
 
+  /* v1.8 · 状态契约 A 演示：idle/pending/optimistic/confirmed/failed/rolledback 封闭枚举。
+     pending 自动确认（模拟服务端 700ms），live region 播报当前状态。 */
+  var STATE_LABEL = {
+    idle: "未提交", pending: "已提交，等待确认", optimistic: "本地已先行",
+    confirmed: "服务端已确认", failed: "失败并已回滚", rolledback: "乐观写入已撤销",
+    "no-access": "无权限访问", "deleted-elsewhere": "已被他人删除", partial: "部分数据可读", "session-expired": "会话失效",
+  };
+  var AI_STATE_LABEL = {
+    generating: "正在生成（可停止）", complete: "生成完成（待采纳）", adopted: "已采纳（保留 provenance）",
+    rejected: "已拒绝", failed: "失败（区分配额/超时/限流）",
+  };
+  function initStateDemo(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-state-demo]"), function (box) {
+      var status = box.querySelector("[role=status]");
+      var buttons = Array.prototype.slice.call(box.querySelectorAll("[data-set-state]"));
+      function set(state) {
+        box.setAttribute("data-state", state);
+        var labels = box.getAttribute("data-state-kind") === "ai" ? AI_STATE_LABEL : STATE_LABEL;
+        if (status) status.textContent = state + " · " + (labels[state] || STATE_LABEL[state] || "");
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var state = btn.getAttribute("data-set-state");
+          set(state);
+          if (state === "pending") {
+            buttons.forEach(function (b) { b.disabled = true; });
+            window.setTimeout(function () {
+              buttons.forEach(function (b) { b.disabled = false; });
+              set("confirmed");
+            }, 700);
+          }
+        });
+      });
+    });
+  }
+
+  /* v1.8 · Builder 发布生命周期（R-15）。draft/review/scheduled/published/failed/rolledback
+     是页面级状态，不是组件 data-state 封闭枚举，故用 data-builder-state。
+     审计日志只追加；冲突/权限/预览各有独立面板。 */
+  var BUILDER_LABEL = {
+    draft: "未提交发布", review: "审核中", scheduled: "已定时发布",
+    published: "已发布", failed: "发布失败（可回滚）", rolledback: "已回滚到上一版",
+  };
+  function initBuilderLifecycle(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-builder-lifecycle]"), function (box) {
+      var drawer = box.closest(".m-drawer");
+      var badge = box.querySelector("[data-builder-badge]");
+      var status = box.querySelector("[data-builder-status]");
+      var audit = box.querySelector("[data-builder-audit]");
+      var preview = box.querySelector("[data-builder-preview]");
+      var conflict = box.querySelector("[data-builder-conflict]");
+      var permissionText = box.querySelector("[data-builder-permission-text]");
+      function log(action) {
+        if (!audit) return;
+        var li = document.createElement("li");
+        var t = new Date();
+        var hh = String(t.getHours()).padStart(2, "0");
+        var mm = String(t.getMinutes()).padStart(2, "0");
+        li.textContent = hh + ":" + mm + " · " + box.getAttribute("data-builder-state") + " · " + action;
+        audit.appendChild(li);
+      }
+      function set(state, message, action) {
+        box.setAttribute("data-builder-state", state);
+        if (badge) badge.textContent = state;
+        if (status) status.textContent = state + " · " + (message || BUILDER_LABEL[state] || "");
+        if (action) log(action);
+      }
+      box.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-builder-action]");
+        if (!btn || !box.contains(btn)) return;
+        var action = btn.getAttribute("data-builder-action");
+        if (action === "preview") {
+          if (preview) preview.hidden = false;
+          if (status) status.textContent = "预览中 · 确认后才会发布";
+          log("preview");
+        } else if (action === "cancel-preview") {
+          if (preview) preview.hidden = true;
+          if (status) status.textContent = "已取消预览，未发布";
+          log("cancel-preview");
+        } else if (action === "publish") {
+          if (preview && preview.hidden) return;   // 高风险发布必须先预览
+          if (preview) preview.hidden = true;
+          set("published", "已发布到线上店面", "publish");
+        } else if (action === "review") {
+          set("review", BUILDER_LABEL.review + "（Owner 审批后可变更为已发布）", "review");
+        } else if (action === "schedule") {
+          set("scheduled", "已定时：今晚 20:00（可取消）", "schedule");
+        } else if (action === "fail") {
+          set("failed", "发布失败：媒体缺少真实摄影（阻断），已加载内容未变", "fail");
+        } else if (action === "rollback") {
+          set("rolledback", "已回滚到 10-21 09:47 版本", "rollback");
+        } else if (action === "conflict") {
+          if (conflict) conflict.hidden = false;
+          if (status) status.textContent = "检测到编辑冲突：需先解决再发布";
+          log("conflict-detected");
+        } else if (action === "resolve") {
+          if (conflict) conflict.hidden = true;
+          if (status) status.textContent = "冲突已解决（保留远端版本），可重新预览发布";
+          log("conflict-resolved");
+        } else if (action === "request") {
+          if (permissionText) permissionText.textContent = "已向 Owner 发送发布权限申请；审批前发布按钮保持阻断。";
+          if (status) status.textContent = "权限申请已发送（pending）";
+          log("permission-requested");
+        }
+      });
+      if (drawer) drawer.addEventListener("meridian:open", function () {
+        var first = box.querySelector("[data-builder-action]");
+        if (first) first.focus({ preventScroll: true });
+      });
+    });
+  }
+
+  /* v1.8 · AI 输出生命周期（R-16）。流式追加可停止；停止后不得再追加。
+     失败分类（配额/超时/权限）不复用一条“网络错误”；provenance 只在采纳后常显。 */
+  var AI_LABEL = {
+    idle: "未生成",
+    generating: "正在生成（可停止）", stopped: "已停止（部分输出）", complete: "生成完成（未采纳）",
+    adopted: "已采纳（保留 provenance=ai）", rejected: "已拒绝（输出已移除）",
+    failed: "失败", rolledback: "已回滚到上一版本",
+  };
+  function initAiLifecycle(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-ai-lifecycle]"), function (box) {
+      var output = box.querySelector("[data-ai-output]");
+      var status = box.querySelector("[data-ai-status]");
+      var sources = box.querySelector("[data-ai-sources]");
+      var provenance = box.querySelector("[data-ai-provenance]");
+      var badge = box.querySelector("[data-ai-badge]");
+      var timer = null, run = 0, previous = "";
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      function set(state, message) {
+        box.setAttribute("data-ai-state", state);
+        if (badge) badge.textContent = state;
+        if (status) status.textContent = state + " · " + (message || AI_LABEL[state] || "");
+      }
+      function start() {
+        stop();
+        run++;
+        var my = run;
+        previous = output ? output.textContent : previous;
+        if (output) output.textContent = "";
+        if (provenance) provenance.hidden = true;
+        if (sources) sources.hidden = false;
+        set("generating", AI_LABEL.generating);
+        var chunks = ["根据最近 30 天订单，", "德国站销售额较上周上升 12%，", "峰值出现在周五 18–21 点。"];
+        var i = 0;
+        timer = window.setInterval(function () {
+          if (my !== run) { stop(); return; }
+          if (i >= chunks.length) {
+            stop();
+            set("complete", "生成完成；含 2 个来源，待人工采纳");
+            return;
+          }
+          if (output) output.textContent += chunks[i++];
+        }, 220);
+      }
+      box.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-ai-action]");
+        if (!btn || !box.contains(btn)) return;
+        var action = btn.getAttribute("data-ai-action");
+        if (action === "generate" || action === "regenerate") {
+          start();
+        } else if (action === "stop") {
+          if (!timer) return;
+          stop();
+          set("stopped", "已停止；不再追加内容，已输出部分保留");
+        } else if (action === "adopt") {
+          stop();
+          previous = output ? output.textContent : previous;
+          if (provenance) provenance.hidden = false;
+          set("adopted", "已采纳；provenance 与来源保留供审计与撤回");
+        } else if (action === "reject") {
+          stop();
+          if (output) output.textContent = "";
+          if (provenance) provenance.hidden = true;
+          set("rejected", "已拒绝；生成内容已移除，正文未变更");
+        } else if (action === "fail-quota") {
+          stop();
+          set("failed", "配额不足：本月 AI 查询额度已用完，下月 1 日恢复");
+        } else if (action === "fail-timeout") {
+          stop();
+          set("failed", "超时：模型 30s 未返回；可重试或缩小问题范围");
+        } else if (action === "fail-permission") {
+          stop();
+          set("failed", "权限拒绝：当前角色不可读取订单明细；请申请 Analytics 权限");
+        } else if (action === "rollback") {
+          stop();
+          if (output) output.textContent = previous;
+          if (provenance) provenance.hidden = true;
+          set("rolledback", "已回滚到采纳前文本");
+        }
+      });
+    });
+  }
+
+  /* v1.8 · 到货通知（PDP 无货尺码）。原生 <dialog>：Esc/焦点归还由平台承担；
+     本层只补 open 触发、邮箱校验、重复订阅与 pending/confirmed/failed 状态机。
+     静态原型不请求真实后端；失败/成功后状态由 live region 播报。 */
+  var NOTIFY_KEY = "meridian.notify.emails";
+  var notifyFail = new WeakSet();
+  function notifySeen() {
+    try { return JSON.parse(localStorage.getItem(NOTIFY_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function initNotify(root) {
+    var dialogs = Array.prototype.slice.call(root.querySelectorAll("dialog[data-notify]"));
+    if (!dialogs.length) return;
+    dialogs.forEach(function (dlg) {
+      var form = dlg.querySelector("form");
+      var input = dlg.querySelector("input");
+      var status = dlg.querySelector("[role=status]");
+      var error = dlg.querySelector("[data-notify-error]");
+      var submit = form && form.querySelector("[type=submit]");
+      var setState = function (state, message, isError) {
+        if (form) form.setAttribute("data-state", state);
+        if (status) status.textContent = isError ? "" : (message || "");
+        if (error) {
+          error.textContent = isError ? (message || "") : "";
+          error.hidden = !isError;
+        }
+      };
+      function close() {
+        if (typeof dlg.close === "function" && dlg.open) dlg.close();
+        else dlg.removeAttribute("open");
+      }
+      Array.prototype.forEach.call(dlg.querySelectorAll("[data-notify-close]"), function (b) {
+        b.addEventListener("click", close);
+      });
+      dlg.addEventListener("close", function () {
+        dlg.setAttribute("data-state", "closed");
+        if (dlg._returnTo && dlg._returnTo.isConnected) dlg._returnTo.focus({ preventScroll: true });
+      });
+      if (!form) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = String(input && input.value || "").trim();
+        setState("idle", "", false);
+        if (!email) { setState("failed", "请输入邮箱地址", true); input.focus(); return; }
+        if (email.length > 254) { setState("failed", "邮箱过长，请检查后再试", true); input.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setState("failed", "邮箱格式不正确，请检查后再试", true);
+          input.focus();
+          return;
+        }
+        submit.disabled = true;
+        setState("pending", "正在提交…", false);
+        window.setTimeout(function () {
+          submit.disabled = false;
+          if (notifyFail.has(dlg)) {
+            notifyFail.delete(dlg);
+            setState("failed", "网络异常，请稍后重试", true);
+            return;
+          }
+          var seen = notifySeen();
+          if (seen.indexOf(email) > -1) {
+            setState("confirmed", "你已在名单中：到货后会通知 " + email, false);
+            return;
+          }
+          seen.push(email);
+          try { localStorage.setItem(NOTIFY_KEY, JSON.stringify(seen)); } catch (err) {}
+          setState("confirmed", "已登记：到货后会邮件通知 " + email, false);
+        }, 450);
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-notify-open]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var dlg = document.getElementById(btn.getAttribute("data-notify-open"));
+        if (!dlg) return;
+        dlg._returnTo = btn;
+        dlg.setAttribute("data-state", "open");
+        if (typeof dlg.showModal === "function") dlg.showModal();
+        else dlg.setAttribute("open", "");
+        var input = dlg.querySelector("input");
+        if (input) setTimeout(function () { input.focus(); }, 30);
+      });
+    });
+  }
+
+  /* v1.8 · PLP Load more（唯一分页机制；数字分页已废弃）。
+     pending/confirmed/failed 三态写回 [data-state]，live region 播报进度。
+     MeridianBehavior.loadMore.failNext(btn) 供门禁注入一次网络失败。 */
+  var loadFail = new WeakSet();
+  function initLoadMore(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-load-more]"), function (btn) {
+      var box = btn.closest("[data-slot=load-more]") || btn.parentElement;
+      var grid = document.getElementById(btn.getAttribute("aria-controls") || "");
+      var status = box ? box.querySelector("[role=status], [aria-live]") : null;
+      var total = Number(btn.getAttribute("data-total") || 0);
+      var shown = Number(btn.getAttribute("data-shown") || 0);
+      var step = Number(btn.getAttribute("data-step") || 0);
+      if (!box || !total || !step) return;
+      function render(state, message) {
+        box.setAttribute("data-state", state);
+        if (status) status.textContent = message;
+      }
+      function finish() {
+        btn.disabled = true;
+        btn.textContent = "已全部加载";
+        render("confirmed", "已显示全部 " + total + " 件");
+      }
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "加载中…";
+        if (grid) grid.setAttribute("aria-busy", "true");
+        render("pending", "正在加载更多商品…");
+        window.setTimeout(function () {
+          if (grid) grid.removeAttribute("aria-busy");
+          btn.disabled = false;
+          if (loadFail.has(btn)) {
+            loadFail.delete(btn);
+            btn.textContent = "重试";
+            render("failed", "加载失败，已加载的商品仍保留。请重试。");
+            return;
+          }
+          shown = Math.min(total, shown + step);
+          btn.setAttribute("data-shown", String(shown));
+          if (shown >= total) { finish(); return; }
+          btn.textContent = "加载更多";
+          render("idle", "已显示 " + shown + " / " + total + " 件");
+        }, 450);
+      });
+      if (shown >= total) finish();
+    });
+  }
+
   function init(root) {
     Array.prototype.forEach.call(root.querySelectorAll("[data-tabs]"), initTabs);
     Array.prototype.forEach.call(root.querySelectorAll("[data-seg]"), initSeg);
     Array.prototype.forEach.call(root.querySelectorAll("[data-combobox]"), initCombobox);
     Array.prototype.forEach.call(root.querySelectorAll("table[data-grid]"), initDataGrid);
+    initStateDemo(root);
+    initBuilderLifecycle(root);
+    initAiLifecycle(root);
+    initNotify(root);
+    initLoadMore(root);
     initStickyHeader(root);
     initSideRail(root);
     setTheme(getTheme());
@@ -417,6 +748,12 @@
   window.MeridianBehavior = {
     open: openOverlay, close: closeOverlay, init: init,
     theme: { get: getTheme, set: setTheme, cycle: cycleTheme },
+    loadMore: {
+      failNext: function (btn) { if (btn) loadFail.add(btn); }
+    },
+    notify: {
+      failNext: function (dlg) { if (dlg) notifyFail.add(dlg); }
+    },
     history: {
       push: historyPush, undo: historyUndo, redo: historyRedo,
       canUndo: function () { return historyDone.length > 0; },

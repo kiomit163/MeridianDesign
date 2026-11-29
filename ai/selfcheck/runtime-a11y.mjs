@@ -2,74 +2,171 @@
 /**
  * O4 runtime a11y harness（axe-core + Chrome CDP，零 Playwright 依赖）。
  * 用法：npm run a11y  （需要本机 Chrome/Chromium；CI 用 setup-chrome）
- * 覆盖：design-system + 5 个关键原型；WCAG 2.0/2.1/2.2 A/AA；320px 无横向滚动；dir=rtl 镜像。
+ * 覆盖：design-system.html × 320/375/768/1440 × default/dark；
+ *       WCAG 2.0/2.1/2.2 A/AA；搜索名称、separator 嵌套、滚动区域可聚焦、深色链接辨识；
+ *       375px 焦点可见；320px 无横向滚动；dir=rtl 镜像。
  * 键盘路径与焦点管理见 runtime-behavior.mjs；本地化膨胀见 runtime-l10n.mjs。
  */
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { launch, root, sleep } from "./lib/cdp.mjs";
 
 const axeSource = readFileSync(resolve(root, "node_modules/axe-core/axe.min.js"), "utf8");
 
-const PAGES = [
+const PROFILE = (() => {
+  const i = process.argv.indexOf("--profile");
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : "default";
+})();
+const PAGES_ARG = (() => {
+  const i = process.argv.indexOf("--pages");
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1].split(",").filter(Boolean) : null;
+})();
+const SHOWCASE = "showcase/dtc-storefront/still-house/";
+const walkPages = (rel) => {
+  const out = [];
+  (function walk(dir) {
+    for (const name of readdirSync(join(root, dir))) {
+      const p = `${dir}/${name}`;
+      if (statSync(join(root, p)).isDirectory()) {
+        if (!/\/(reports|\.design-qa)$/.test(p)) walk(p);
+      } else if (p.endsWith(".html")) out.push(p);
+    }
+  })(rel.replace(/\/$/, ""));
+  return out.sort();
+};
+const PAGES = PAGES_ARG ?? (PROFILE === "showcase-all" ? walkPages(SHOWCASE) : PROFILE === "showcase" ? [
+  SHOWCASE + "index.html",
+  SHOWCASE + "shop/index.html",
+  SHOWCASE + "shop/tableware/index.html",
+  SHOWCASE + "products/arden-carafe/index.html",
+  SHOWCASE + "products/sable-mug/index.html",
+  SHOWCASE + "search/index.html",
+  SHOWCASE + "cart/index.html",
+  SHOWCASE + "checkout/index.html",
+  SHOWCASE + "checkout/confirmation/index.html",
+  SHOWCASE + "account/orders/sh-0951/index.html",
+  SHOWCASE + "journal/imperfect-glaze/index.html",
+  SHOWCASE + "404.html",
+] : [
   "design-system.html",
-  "prototypes/08-home.html",
-  "prototypes/09-plp.html",
-  "prototypes/10-pdp.html",
-  "prototypes/11-checkout.html",
-  "prototypes/02-dashboard.html",
-];
+]);
+const VIEWPORTS = PROFILE === "showcase-all" ? [320, 375, 1440] : PROFILE === "showcase" ? [320, 375, 768, 1024, 1440] : [320, 375, 768, 1440];
+const THEMES = PROFILE === "showcase" || PROFILE === "showcase-all" ? ["light"] : ["light", "dark"];
+// 主题/视口切换后 CSS 过渡（background/border 150ms）未结束会让 axe 读到中间色值，
+// 深色↔浅色切换时曾误报 4.47:1。等过渡结束再采样。
+const SETTLE_MS = 320;
+
+const FOCUSABLE = 'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+const SCROLL_REGIONS = '.m-table-wrap,.demo,.ds-t,.m-tabs,.m-seg,.ad-views,.m-drawer__body,.ad-builder__scroll,.ad-builder__stage,.ad-nav';
+
+/* 在页面内执行的自定义断言：axe 覆盖不到的命名/语义组合，以及滚动区域的键盘可达性。 */
+const CUSTOM_CHECKS = `(() => {
+  const label = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+    (el.className ? '.' + String(el.className).trim().split(/\\s+/).slice(0, 3).join('.') : '');
+  const FOCUSABLE = ${JSON.stringify(FOCUSABLE)};
+  const problems = [];
+
+  for (const btn of document.querySelectorAll('.ad-topbar__search')) {
+    const name = (btn.getAttribute('aria-label') || '').trim() || btn.innerText.trim();
+    if (!name || !/搜索/.test(name)) problems.push('search-name: ' + label(btn) + ' name=' + JSON.stringify(name));
+  }
+
+  for (const sep of document.querySelectorAll('[role="separator"]')) {
+    if (sep.querySelector(FOCUSABLE)) problems.push('nested-interactive: ' + label(sep));
+  }
+
+  for (const el of document.querySelectorAll(${JSON.stringify(SCROLL_REGIONS)})) {
+    const cs = getComputedStyle(el);
+    const scrollX = /auto|scroll/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
+    const scrollY = /auto|scroll/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1;
+    if (!scrollX && !scrollY) continue;
+    if (el.matches(FOCUSABLE) || el.querySelector(FOCUSABLE)) continue;
+    problems.push('scrollable-not-focusable: ' + label(el));
+  }
+
+  return problems;
+})()`;
 
 let failed = false;
 const summary = [];
+let combos = 0;
+
 const cdp = await launch({ port: 9336 });
+
+async function setTheme(dark) {
+  await cdp.evaluate(`document.documentElement.classList.toggle('theme-dark', ${dark}); document.body.classList.toggle('theme-dark', ${dark})`);
+}
+
+async function axeViolations() {
+  await cdp.evaluate(axeSource);
+  return cdp.evaluate(`axe.run(document, {
+    runOnly: { type: "tag", values: ["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"] },
+    resultTypes: ["violations"]
+  }).then(r => r.violations.map(v => ({
+    id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help,
+    targets: v.nodes.slice(0, 12).map(n => n.target.join(" ")),
+    detail: v.nodes.slice(0, 3).map(n => n.failureSummary)
+  })))`, true);
+}
+
 try {
   for (const rel of PAGES) {
     await cdp.navigate(rel);
-    await cdp.evaluate(axeSource);
-    const results = await cdp.evaluate(`axe.run(document, {
-      runOnly: { type: "tag", values: ["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"] },
-      resultTypes: ["violations"]
-    }).then(r => r.violations.map(v => ({
-      id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help,
-      targets: v.nodes.slice(0, 12).map(n => n.target.join(" ")),
-      detail: v.nodes.slice(0, 3).map(n => n.failureSummary)
-    })))`, true);
-    const blocking = results.filter((v) => v.impact === "serious" || v.impact === "critical");
-    if (blocking.length) failed = true;
-    summary.push({ page: rel, violations: results.map(({ id, impact, nodes, help }) => ({ id, impact, nodes, help })), blocking: blocking.length });
-    console.log(`\n${rel}: ${blocking.length ? "FAIL" : "PASS"}`);
-    for (const v of results) {
-      console.log(`  [${v.impact}] ${v.id} ×${v.nodes} — ${v.help}`);
-      if (v.impact === "serious" || v.impact === "critical") {
-        for (const t of v.targets) console.log(`      ${t}`);
+    const pageProblems = [];
+
+    for (const theme of THEMES) {
+      await setTheme(theme === "dark");
+      for (const width of VIEWPORTS) {
+        await cdp.viewport(width, 900);
+        await sleep(SETTLE_MS);
+        combos++;
+
+        const results = await axeViolations();
+        const blocking = results.filter((v) => v.impact === "serious" || v.impact === "critical");
+        const custom = await cdp.evaluate(CUSTOM_CHECKS);
+        const tag = `${width}${theme === "dark" ? " dark" : ""}`;
+        if (blocking.length || custom.length) {
+          failed = true;
+          pageProblems.push({ viewport: width, theme, blocking: blocking.map(({ id, impact, nodes, help, targets }) => ({ id, impact, nodes, help, targets })), custom });
+          console.log(`\n${rel} [${tag}]: FAIL`);
+          for (const v of blocking) {
+            console.log(`  [${v.impact}] ${v.id} ×${v.nodes} — ${v.help}`);
+            for (const t of v.targets) console.log(`      ${t}`);
+            if (v.detail?.length) console.log(`      ${v.detail[0].replace(/\n/g, " ")}`);
+          }
+          for (const p of custom) console.log(`  [custom] ${p}`);
+        }
       }
     }
 
-    /* 购买箱同排基线（O25）：步进器外框必须与 52px CTA 等高，且 −/输入/+
-       三段必须填满外框内容区。只拉伸外框会让内部控件停在 44px，形成 4px 空带。 */
-    if (rel === "prototypes/10-pdp.html") {
-      const buyrow = await cdp.evaluate(`(() => {
-        const row = document.querySelector('.sf-buyrow');
-        if (!row) return null;
-        const stepper = row.querySelector('.m-stepper');
-        const cta = row.querySelector('.m-btn--cta');
-        if (!stepper || !cta) return { incomplete: true };
-        const h = (el) => Math.round(el.getBoundingClientRect().height * 100) / 100;
-        const cs = getComputedStyle(stepper);
-        const inner = Math.round((h(stepper) - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth)) * 100) / 100;
-        return { frame: h(stepper), cta: h(cta), inner, kids: [...stepper.querySelectorAll('button, input')].map(h) };
-      })()`);
-      const bad = !buyrow || buyrow.incomplete
-        || Math.abs(buyrow.frame - buyrow.cta) > 0.5
-        || buyrow.kids.some((k) => Math.abs(k - buyrow.inner) > 0.5);
-      if (bad) {
-        failed = true;
-        console.log(`  [buyrow] FAIL ${JSON.stringify(buyrow)}`);
-      } else {
-        console.log(`  [buyrow] PASS frame=${buyrow.frame} cta=${buyrow.cta} segments=${buyrow.kids.join("/")}`);
-      }
+    /* 375px 焦点可见：键盘模态后逐个聚焦横滚区域，必须拿到非 none 的外环/阴影。 */
+    await setTheme(false);
+    await cdp.viewport(375, 900);
+    await sleep(SETTLE_MS);
+    await cdp.press("Tab");
+    await cdp.evaluate("document.activeElement.blur()");
+    const focus = await cdp.evaluate(`(() => {
+      const FOCUSABLE = ${JSON.stringify(FOCUSABLE)};
+      return [...document.querySelectorAll('[tabindex="0"]')]
+        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+        .filter((el) => !el.querySelector(FOCUSABLE))
+        .map((el) => {
+          el.focus();
+          const cs = getComputedStyle(el);
+          const ring = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0;
+          const shadow = cs.boxShadow !== 'none';
+          return { tag: el.tagName, cls: String(el.className).slice(0, 32), active: document.activeElement === el, ring: ring || shadow };
+        });
+    })()`);
+    const focusBad = focus.filter((f) => !f.active || !f.ring);
+    if (focusBad.length) {
+      failed = true;
+      pageProblems.push({ check: "focus-visible", detail: focusBad });
+      console.log(`\n${rel} [focus-visible 375]: FAIL ${JSON.stringify(focusBad)}`);
     }
+
+    if (pageProblems.length) summary.push({ page: rel, problems: pageProblems });
+    else console.log(`${rel}: PASS (${VIEWPORTS.length * THEMES.length} combos)`);
 
     /* 移动端输入地板（V-10）：≤767px 下输入族实高必须 ≥44px、字号必须 ≥16px。
        这两条都在 tokens.css 的 MOBILE FORM FLOOR 里定义，页面若用内联 style 顶掉
@@ -78,7 +175,7 @@ try {
     await sleep(150);
     const floor = await cdp.evaluate(`(() => {
       const els = [...document.querySelectorAll('.m-input, .m-textarea, .m-select-wrap select')]
-        .filter(el => el.getClientRects().length);
+        .filter(el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length);
       return {
         n: els.length,
         tokenH: getComputedStyle(document.documentElement).getPropertyValue('--m-input-h').trim(),
@@ -99,7 +196,7 @@ try {
     /* 触控地板（O16）：`.m-size-pill` 承诺 44×44（docs/04 行内可点项）。09 与 design-system
        曾用内联 height:36px 顶掉——axe 的 2.5.8 只保 24px 底线，比自我承诺低 20px。 */
     const pills = await cdp.evaluate(`(() => {
-      const els = [...document.querySelectorAll('.m-size-pill')].filter(el => el.getClientRects().length);
+      const els = [...document.querySelectorAll('.m-size-pill')].filter(el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length);
       return {
         n: els.length,
         bad: els.map(el => {
@@ -161,8 +258,8 @@ try {
     await cdp.evaluate(`document.documentElement.removeAttribute('dir')`);
     await cdp.viewport(null);
   }
-  console.log(`\na11y: ${failed ? "FAIL" : "PASS"} (${PAGES.length} pages)`);
-  console.log(JSON.stringify(summary, null, 2));
+  console.log(`\na11y: ${failed ? "FAIL" : "PASS"} (${PAGES.length} pages × ${VIEWPORTS.length} viewports × ${THEMES.length} themes = ${combos} combos)`);
+  if (summary.length) console.log(JSON.stringify(summary, null, 2));
 } finally {
   await cdp.close();
 }

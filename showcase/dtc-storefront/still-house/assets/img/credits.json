@@ -1,0 +1,984 @@
+[
+ {
+  "id": "sh-home-hero-01",
+  "file": "sh-home-hero-01-{width}.avif|webp|jpg",
+  "sourceId": "green-texture",
+  "sourceUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "hands-cups",
+  "alt": "Speckled stoneware cups and planters in morning light on a plaster shelf",
+  "ratio": "3:2",
+  "focalPoint": [
+   0.5,
+   0.5
+  ],
+  "crop": [
+   0,
+   0,
+   2400,
+   1600
+  ],
+  "widths": [
+   800,
+   1200,
+   1600,
+   2400
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-col-tableware-01",
+  "file": "sh-col-tableware-01-{width}.avif|webp|jpg",
+  "sourceId": "green-texture",
+  "sourceUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "green-texture",
+  "alt": "Stoneware vessels and cups stacked on a pale plaster shelf",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.5
+  ],
+  "crop": [
+   560,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-col-textiles-01",
+  "file": "sh-col-textiles-01-{width}.avif|webp|jpg",
+  "sourceId": "linen-rust",
+  "sourceUrl": "https://images.unsplash.com/photo-1616627561950-9f746e330187",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "linen-rust",
+  "alt": "Rumpled linen bedding in oat and rust in morning light",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.55
+  ],
+  "crop": [
+   0,
+   480,
+   2400,
+   3000
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-col-lighting-01",
+  "file": "sh-col-lighting-01-{width}.avif|webp|jpg",
+  "sourceId": "tripod-lamp",
+  "sourceUrl": "https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "tripod-lamp",
+  "alt": "Oak tripod table lamp with a linen shade lit against a deep green wall",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.52,
+   0.5
+  ],
+  "crop": [
+   608,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-col-objects-01",
+  "file": "sh-col-objects-01-{width}.avif|webp|jpg",
+  "sourceId": "stoneware-plate",
+  "sourceUrl": "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "stoneware-plate",
+  "alt": "Two chalk-white stoneware vases holding a flowering branch on an oak tray",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.55
+  ],
+  "crop": [
+   560,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-band-potter-01",
+  "file": "sh-band-potter-01-{width}.avif|webp|jpg",
+  "sourceId": "amber-bottle",
+  "sourceUrl": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "amber-bottle",
+  "alt": "A potter's hands shaping wet clay on a turning wheel",
+  "ratio": "16:7",
+  "focalPoint": [
+   0.55,
+   0.5
+  ],
+  "crop": [
+   0,
+   275,
+   2400,
+   1050
+  ],
+  "widths": [
+   400,
+   800,
+   1200,
+   1600,
+   2400
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-pdp-arden-01",
+  "file": "sh-pdp-arden-01-{width}.avif|webp|jpg",
+  "sourceId": "water-glass",
+  "sourceUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "water-glass",
+  "alt": "Water pouring into a mouth-blown glass, against a soft grey backdrop",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.5
+  ],
+  "crop": [
+   0,
+   296,
+   2400,
+   3000
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-pdp-arden-02",
+  "file": "sh-pdp-arden-02-{width}.avif|webp|jpg",
+  "sourceId": "water-glass",
+  "sourceUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "water-glass",
+  "alt": "Macro of the water surface and the hand-finished rim of the glass",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.28
+  ],
+  "crop": [
+   494,
+   124,
+   1411,
+   1764
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-pdp-arden-03",
+  "file": "sh-pdp-arden-03-{width}.avif|webp|jpg",
+  "sourceId": "amber-vessel",
+  "sourceUrl": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "amber-bottle",
+  "alt": "Smoke-tinted glass vessel on an oak plinth with a hard leaf shadow across the wall",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.55
+  ],
+  "crop": [
+   560,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-pdp-arden-04",
+  "file": "sh-pdp-arden-04-{width}.avif|webp|jpg",
+  "sourceId": "ceramic-stack",
+  "sourceUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "ceramic-stack",
+  "alt": "Two cups and a saucer set on an oak table beside a window",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.55,
+   0.5
+  ],
+  "crop": [
+   0,
+   300,
+   2400,
+   3000
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-pdp-arden-05",
+  "file": "sh-pdp-arden-05-{width}.avif|webp|jpg",
+  "sourceId": "water-glass",
+  "sourceUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "water-glass",
+  "alt": "Detail of the base and the wall of the glass where the light passes through",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.62
+  ],
+  "crop": [
+   400,
+   1227,
+   1600,
+   2000
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-plate-01",
+  "file": "sh-prod-plate-01-{width}.avif|webp|jpg",
+  "sourceId": "plates-wood",
+  "sourceUrl": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "plates-wood",
+  "alt": "A stack of stoneware dinner plates and bowls on oak boarding",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.55,
+   0.5
+  ],
+  "crop": [
+   680,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-plate-02",
+  "file": "sh-prod-plate-02-{width}.avif|webp|jpg",
+  "sourceId": "plates-wood",
+  "sourceUrl": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "plates-wood",
+  "alt": "Close view of a glazed plate rim resting against a second plate",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.3,
+   0.55
+  ],
+  "crop": [
+   263,
+   309,
+   914,
+   1142
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-throw-01",
+  "file": "sh-prod-throw-01-{width}.avif|webp|jpg",
+  "sourceId": "linen-rust",
+  "sourceUrl": "https://images.unsplash.com/photo-1616627561950-9f746e330187",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "linen-rust",
+  "alt": "Folded linen throw in oat with a rust cushion behind it",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.55,
+   0.45
+  ],
+  "crop": [
+   277,
+   316,
+   2086,
+   2608
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-throw-02",
+  "file": "sh-prod-throw-02-{width}.avif|webp|jpg",
+  "sourceId": "linen-rust",
+  "sourceUrl": "https://images.unsplash.com/photo-1616627561950-9f746e330187",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "linen-rust",
+  "alt": "The woven edge and fringe of the linen throw",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.35,
+   0.7
+  ],
+  "crop": [
+   40,
+   1520,
+   1600,
+   2000
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-lamp-01",
+  "file": "sh-prod-lamp-01-{width}.avif|webp|jpg",
+  "sourceId": "tripod-lamp",
+  "sourceUrl": "https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "tripod-lamp",
+  "alt": "Oak tripod table lamp with a linen shade, lit, on a pale sideboard",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.5
+  ],
+  "crop": [
+   560,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-lamp-02",
+  "file": "sh-prod-lamp-02-{width}.avif|webp|jpg",
+  "sourceId": "lamp-angle",
+  "sourceUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "green-wall-lamp",
+  "alt": "Black steel task lamp with a weighted base on a pale wall",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.5
+  ],
+  "crop": [
+   680,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-board-01",
+  "file": "sh-prod-board-01-{width}.avif|webp|jpg",
+  "sourceId": "plates-wood",
+  "sourceUrl": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "plates-wood",
+  "alt": "The oak grain of a serving board under a stoneware plate",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.62,
+   0.85
+  ],
+  "crop": [
+   1152,
+   758,
+   673,
+   842
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-mug-01",
+  "file": "sh-prod-mug-01-{width}.avif|webp|jpg",
+  "sourceId": "cup-shadow",
+  "sourceUrl": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "cup-shadow",
+  "alt": "A chalk stoneware mug on a pale surface with a soft single shadow",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.55
+  ],
+  "crop": [
+   560,
+   0,
+   1280,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-mug-02",
+  "file": "sh-prod-mug-02-{width}.avif|webp|jpg",
+  "sourceId": "green-texture",
+  "sourceUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "green-texture",
+  "alt": "Macro of an unglazed base meeting a chalk glaze",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.72,
+   0.62
+  ],
+  "crop": [
+   1372,
+   548,
+   711,
+   888
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-vase-01",
+  "file": "sh-prod-vase-01-{width}.avif|webp|jpg",
+  "sourceId": "stoneware-plate",
+  "sourceUrl": "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "stoneware-plate",
+  "alt": "A tall chalk stoneware vase with a flowering branch",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.42,
+   0.5
+  ],
+  "crop": [
+   516,
+   185,
+   984,
+   1230
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-vase-02",
+  "file": "sh-prod-vase-02-{width}.avif|webp|jpg",
+  "sourceId": "stoneware-plate",
+  "sourceUrl": "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "stoneware-plate",
+  "alt": "Detail of the matte glaze on the shoulder of the vase",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.7,
+   0.55
+  ],
+  "crop": [
+   1304,
+   410,
+   752,
+   941
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-candle-01",
+  "file": "sh-prod-candle-01-{width}.avif|webp|jpg",
+  "sourceId": "green-texture",
+  "sourceUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "green-texture",
+  "alt": "A cylindrical stoneware vessel with a speckled clay body",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.28,
+   0.5
+  ],
+  "crop": [
+   272,
+   300,
+   800,
+   1000
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-candle-02",
+  "file": "sh-prod-candle-02-{width}.avif|webp|jpg",
+  "sourceId": "potter-wheel",
+  "sourceUrl": "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "potter-wheel",
+  "alt": "Grey stoneware vessels grouped on a dark surface",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.6
+  ],
+  "crop": [
+   618,
+   146,
+   1163,
+   1454
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-tumbler-01",
+  "file": "sh-prod-tumbler-01-{width}.avif|webp|jpg",
+  "sourceId": "water-glass",
+  "sourceUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "water-glass",
+  "alt": "The lower half of a mouth-blown tumbler filled with water",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.72
+  ],
+  "crop": [
+   600,
+   1836,
+   1200,
+   1500
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-tumbler-02",
+  "file": "sh-prod-tumbler-02-{width}.avif|webp|jpg",
+  "sourceId": "water-glass",
+  "sourceUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "water-glass",
+  "alt": "Light bending through the rim of a clear glass tumbler",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.5,
+   0.4
+  ],
+  "crop": [
+   655,
+   755,
+   1090,
+   1363
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-runner-01",
+  "file": "sh-prod-runner-01-{width}.avif|webp|jpg",
+  "sourceId": "linen-rust",
+  "sourceUrl": "https://images.unsplash.com/photo-1616627561950-9f746e330187",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "linen-rust",
+  "alt": "The flat woven surface of a linen table runner in oat",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.22,
+   0.86
+  ],
+  "crop": [
+   568,
+   0,
+   1263,
+   1578
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-prod-runner-02",
+  "file": "sh-prod-runner-02-{width}.avif|webp|jpg",
+  "sourceId": "linen-rust",
+  "sourceUrl": "https://images.unsplash.com/photo-1616627561950-9f746e330187",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "linen-rust",
+  "alt": "A folded corner of the linen runner showing the selvedge",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.2,
+   0.55
+  ],
+  "crop": [
+   0,
+   1098,
+   1411,
+   1764
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-journal-glaze-01",
+  "file": "sh-journal-glaze-01-{width}.avif|webp|jpg",
+  "sourceId": "green-abstract",
+  "sourceUrl": "https://images.unsplash.com/photo-1512413914633-b5043f4041ea",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "green-abstract",
+  "alt": "Close view of a reactive glaze running from moss green to chalk white",
+  "ratio": "3:2",
+  "focalPoint": [
+   0.5,
+   0.5
+  ],
+  "crop": [
+   0,
+   400,
+   2400,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200,
+   1600,
+   2400
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-journal-kitchen-01",
+  "file": "sh-journal-kitchen-01-{width}.avif|webp|jpg",
+  "sourceId": "ceramic-stack",
+  "sourceUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "ceramic-stack",
+  "alt": "Two cups on an oak counter beside a window in Copenhagen",
+  "ratio": "3:2",
+  "focalPoint": [
+   0.5,
+   0.5
+  ],
+  "crop": [
+   0,
+   1000,
+   2400,
+   1600
+  ],
+  "widths": [
+   400,
+   800,
+   1200,
+   1600,
+   2400
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-about-workshop-01",
+  "file": "sh-about-workshop-01-{width}.avif|webp|jpg",
+  "sourceId": "amber-bottle",
+  "sourceUrl": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "amber-bottle",
+  "alt": "Throwing tools, a sponge and a hand at the wheel in the Alcobaca workshop",
+  "ratio": "16:9",
+  "focalPoint": [
+   0.55,
+   0.5
+  ],
+  "crop": [
+   0,
+   125,
+   2400,
+   1350
+  ],
+  "widths": [
+   400,
+   800,
+   1200,
+   1600,
+   2400
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-about-room-01",
+  "file": "sh-about-room-01-{width}.avif|webp|jpg",
+  "sourceId": "atelier",
+  "sourceUrl": "https://images.unsplash.com/photo-1616046229478-9901c5536a45",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "white-room",
+  "alt": "The studio room with a long table, linen curtains and stoneware on a shelf",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.55,
+   0.5
+  ],
+  "crop": [
+   907,
+   214,
+   1066,
+   1333
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-404-chair-01",
+  "file": "sh-404-chair-01-{width}.avif|webp|jpg",
+  "sourceId": "ghost-chair",
+  "sourceUrl": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "ghost-chair",
+  "alt": "The studio lounge at four in the afternoon, with a linen sofa and oak tables",
+  "ratio": "3:2",
+  "focalPoint": [
+   0.5,
+   0.55
+  ],
+  "crop": [
+   250,
+   0,
+   1899,
+   1266
+  ],
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-checkout-aside-01",
+  "file": "sh-checkout-aside-01-{width}.avif|webp|jpg",
+  "sourceId": "atelier",
+  "sourceUrl": "https://images.unsplash.com/photo-1616046229478-9901c5536a45",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "atelier",
+  "alt": "The studio interior with linen curtains and stoneware on a low shelf",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.45,
+   0.5
+  ],
+  "crop": [
+   208,
+   110,
+   1745,
+   2181
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-craft-hands-02",
+  "file": "sh-craft-hands-02-{width}.avif|webp|jpg",
+  "sourceId": "amber-bottle",
+  "sourceUrl": "https://images.unsplash.com/photo-1595351298020-038700609878",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "amber-bottle",
+  "alt": "Throwing tools and a sponge beside the spinning wheel head",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.52,
+   0.52
+  ],
+  "crop": [
+   691,
+   136,
+   1113,
+   1391
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ },
+ {
+  "id": "sh-col-tableware-02",
+  "file": "sh-col-tableware-02-{width}.avif|webp|jpg",
+  "sourceId": "green-texture",
+  "sourceUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa",
+  "photographer": "Unsplash contributor",
+  "license": "Unsplash License (free for commercial use, no attribution required)",
+  "subject": "green-texture",
+  "alt": "Two glazed stoneware cups standing against a plaster wall",
+  "ratio": "4:5",
+  "focalPoint": [
+   0.72,
+   0.55
+  ],
+  "crop": [
+   1352,
+   409,
+   752,
+   941
+  ],
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "provenance": "photograph"
+ }
+]

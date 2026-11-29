@@ -1,0 +1,288 @@
+{
+  "_readme": "R-14 旅程 × 状态覆盖模型。状态：verified（有可执行证据）/ partial（仅部分原型或规范）/ unresolved（缺页面、缺业务规则或缺所有者）/ not-applicable（书面判定不适用）。owner=UNASSIGNED 表示尚未获得业务/法务签字。",
+  "source": {
+    "report": "Meridian-Design-深度评审报告-2026-11-26 §九",
+    "reportAvailable": false,
+    "note": "上游报告不在本机；本矩阵按计划 M-03/M-18/M-19 与现有文档/DTC 样张重建，§九 的逐行原文无法核对，属于证据缺口。"
+  },
+  "owner": "UNASSIGNED",
+  "states": [
+    "happy",
+    "empty",
+    "loading",
+    "error",
+    "partial",
+    "timeout",
+    "permission",
+    "recovery",
+    "audit"
+  ],
+  "journeys": [
+    {
+      "id": "account",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE"
+      ],
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "evidence": [],
+      "states": {
+        "happy": "unresolved",
+        "empty": "unresolved",
+        "loading": "unresolved",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "unresolved",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "仓库无账户原型（12-account 缺失）；登录/资料/删除账户与权限模型未提供。"
+    },
+    {
+      "id": "order-tracking",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE"
+      ],
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "evidence": [
+        "showcase/dtc-storefront/still-house/account/orders/sh-1042/index.html"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "unresolved",
+        "loading": "partial",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "unresolved",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "仅有 admin 订单详情静态稿；顾客侧订单列表/物流异常/退款状态缺失。"
+    },
+    {
+      "id": "returns-refunds",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE",
+        "en-GB"
+      ],
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "evidence": [
+        "showcase/dtc-storefront/still-house/shipping-returns/index.html"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "unresolved",
+        "loading": "unresolved",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "unresolved",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "PDP 有退货文案与撤回入口样本；退货申请、退款失败、部分退款与审计未实现。"
+    },
+    {
+      "id": "search-recovery",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE"
+      ],
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "evidence": [
+        "showcase/dtc-storefront/still-house/search/index.html",
+        "showcase/dtc-storefront/still-house/shop/index.html"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "unresolved",
+        "loading": "unresolved",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "not-applicable",
+        "recovery": "unresolved",
+        "audit": "not-applicable"
+      },
+      "reason": "有搜索框与筛选 UI；无建议、无结果纠错、URL 恢复与超时路径。"
+    },
+    {
+      "id": "checkout",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE"
+      ],
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "evidence": [
+        "showcase/dtc-storefront/still-house/checkout/index.html"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "partial",
+        "loading": "unresolved",
+        "error": "partial",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "unresolved",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "地址/邮箱/错误示范与钱包 UI 存在；运费、税费、3DS、支付失败保留与重试未实现。"
+    },
+    {
+      "id": "price-inventory-tax",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE",
+        "en-US",
+        "en-CA",
+        "fr-CA",
+        "ar-AE"
+      ],
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "evidence": [
+        "ai/lib/price.mjs",
+        "ai/lib/price.test.mjs"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "unresolved",
+        "loading": "not-applicable",
+        "error": "partial",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "not-applicable",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "价格格式契约与缺失参数失败已有测试；真实税费、库存、促销计算与法务规则未提供。"
+    },
+    {
+      "id": "permissions-audit",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE"
+      ],
+      "devices": [
+        "desktop"
+      ],
+      "evidence": [],
+      "states": {
+        "happy": "unresolved",
+        "empty": "unresolved",
+        "loading": "unresolved",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "unresolved",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "仅有权限态文案契约；角色矩阵、403 页面与审计日志未实现。"
+    },
+    {
+      "id": "builder-publish",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE"
+      ],
+      "devices": [
+        "desktop"
+      ],
+      "evidence": [
+        "components/18-component-contracts.md"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "unresolved",
+        "loading": "unresolved",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "unresolved",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "构建器静态稿存在；发布/审核/定时/冲突/回滚/审计状态未实现（R-15）。"
+    },
+    {
+      "id": "ai-output",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "de-DE"
+      ],
+      "devices": [
+        "desktop"
+      ],
+      "evidence": [
+        "components/18-component-contracts.md"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "unresolved",
+        "loading": "unresolved",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "unresolved",
+        "permission": "unresolved",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "有 AI 输入与徽章样本；流式/停止/来源/采纳/回滚/失败分类未实现（R-16）。"
+    },
+    {
+      "id": "localization",
+      "owner": "UNASSIGNED",
+      "markets": [
+        "en-US",
+        "de-DE",
+        "ar-AE",
+        "en-CA",
+        "fr-CA"
+      ],
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "evidence": [
+        "i18n/de.json",
+        "i18n/ar.json",
+        "ai/selfcheck/runtime-l10n.mjs"
+      ],
+      "states": {
+        "happy": "partial",
+        "empty": "unresolved",
+        "loading": "not-applicable",
+        "error": "unresolved",
+        "partial": "unresolved",
+        "timeout": "not-applicable",
+        "permission": "not-applicable",
+        "recovery": "unresolved",
+        "audit": "unresolved"
+      },
+      "reason": "en/de/ar 关键文案与 RTL 有自动检查；en-CA/fr-CA 真实译文与人工审校未提供（R-19）。"
+    }
+  ]
+}

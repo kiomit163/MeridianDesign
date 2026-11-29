@@ -11,23 +11,13 @@ const admin = readFileSync("ai/admin.css", "utf8");
 const site = readFileSync("ai/site.css", "utf8");
 const tokens = readFileSync("ai/tokens.css", "utf8");
 const brand = readFileSync("ai/brand-tokens.css", "utf8");
-const plpDoc = readFileSync("storefront/10-storefront-plp.md", "utf8");
 const contracts = readFileSync("components/18-component-contracts.md", "utf8");
-const adminDoc = readFileSync("admin/14-admin-foundations.md", "utf8");
-const tableDoc = readFileSync("admin/15-admin-data-tables.md", "utf8");
 const prompts = readFileSync("ai/prompts.md", "utf8");
-const plp = readFileSync("prototypes/09-plp.html", "utf8");
-const home = readFileSync("prototypes/08-home.html", "utf8");
-const pdp = readFileSync("prototypes/10-pdp.html", "utf8");
-const checkout = readFileSync("prototypes/11-checkout.html", "utf8");
 const demo = readFileSync("design-system.html", "utf8");
-const dashboard = readFileSync("prototypes/02-dashboard.html", "utf8");
 const behavior = readFileSync("ai/meridian-behavior.js", "utf8");
 const a11yDoc = readFileSync("docs/06-accessibility-compliance.md", "utf8");
 const colorDoc = readFileSync("docs/02-color-system.md", "utf8");
 const tokensJson = readFileSync("ai/tokens.json", "utf8");
-const pdpSpec = readFileSync("storefront/11-storefront-pdp.md", "utf8");
-const foundationsDoc = readFileSync("storefront/09-storefront-foundations.md", "utf8");
 
 const has = (text, re, msg) => assert.match(text, re, msg);
 const not = (text, re, msg) => assert.doesNotMatch(text, re, msg);
@@ -36,9 +26,7 @@ test("P1 尺寸：stepper 44 / select 36 / admin nav 32-44", () => {
   has(ui, /\.m-stepper button\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/, "stepper 默认必须 44");
   has(ui, /\.m-stepper input\s*\{[^}]*height:\s*44px/, "stepper 输入必须 44");
   has(ui, /\.m-stepper--sm button, \.m-stepper--sm input\s*\{[^}]*height:\s*32px/, "sm 变体保持 32");
-  has(plpDoc, /Select 走 `--m-input-h`：桌面 36px，≤767px 自动升到 44px/, "PLP 排序 Select 必须写双口径（桌面 36 / 移动 44），单一 36 是移动端触控缺陷");
   has(contracts, /h-36/, "组件契约必须写 36");
-  has(adminDoc, /桌面 32px \/ 移动抽屉 44px/, "后台导航文档必须区分桌面/移动");
   has(admin, /\.ad-sidenav \.m-sidenav a\s*\{[^}]*min-height:\s*32px/, "后台桌面导航 32");
   has(admin, /@media \(max-width: 767px\)[\s\S]*?\.ad-sidenav \.m-sidenav a\s*\{[^}]*min-height:\s*44px/, "后台移动导航 44");
   has(admin, /\.ad-sidenav \.m-sidenav a svg\s*\{[^}]*width:\s*20px/, "后台导航图标 20");
@@ -52,14 +40,9 @@ test("P1 图标：16 / 20 / 24 三档封闭", () => {
   not(ui, /\.m-empty svg\s*\{[^}]*48px/, "空状态不得再用 48");
   has(ui, /\.m-crumbs svg\s*\{[^}]*width:\s*16px/, "面包屑 16");
   has(ui, /\.m-rating \.stars svg\s*\{[^}]*width:\s*16px/, "星级 16");
-  not(plp, /width:48px;height:48px/, "原型不得再内联 48px 图标");
-  not(pdp, /width:48px;height:48px/, "原型不得再内联 48px 图标");
 });
 
 test("P1 密度：comfortable 48 是唯一默认", () => {
-  not(adminDoc, /默认密度 productive/, "后台不得再声明 productive 为默认");
-  has(adminDoc, /默认密度 comfortable/, "后台文档必须写 comfortable 默认");
-  has(tableDoc, /Comfortable \| 48px/, "表格文档必须 48 默认");
   has(prompts, /48px comfortable/, "AI 提示词必须 48 默认");
 });
 
@@ -69,22 +52,13 @@ test("P1 Swatch：48 热区 + 24/32 视觉 + 3:1 边界 + 真实品牌色", () =
   has(ui, /\.m-swatch::before\s*\{[^}]*border:\s*1px solid var\(--m-border-strong\)/, "边界必须 border-strong");
   has(ui, /\.m-swatch--lg::before\s*\{[^}]*inset:\s*var\(--m-space-2\)/, "PDP 视觉 32");
   has(brand, /--m-swatch-oat:/, "品牌色卡必须定义燕麦色");
-  has(plpDoc, /热区 ≥44px/, "PLP 文档热区");
   has(contracts, /热区 ≥44×44/, "组件契约热区");
-  has(plp, /brand-tokens\.css/, "PLP 必须加载品牌插槽");
-  has(pdp, /brand-tokens\.css/, "PDP 必须加载品牌插槽");
-  has(checkout, /brand-tokens\.css/, "Checkout 必须加载品牌插槽");
-  has(plp, /--m-swatch-color:var\(--m-swatch-oat\)/, "PLP 必须用真实品牌色");
-  has(pdp, /--m-swatch-color:var\(--m-swatch-oat\)/, "PDP 必须用真实品牌色");
-  not(plp, /色块为占位圆/, "不得再保留占位色块文案");
 });
 
 test("P1 Wallet：四个品牌变体存在且对比达标", () => {
-  has(checkout, /brand-tokens\.css/, "结账必须加载品牌插槽");
   for (const w of ["shop-pay", "apple-pay", "google-pay", "paypal"]) {
     has(ui, new RegExp(`\\.m-wallet--${w}\\s*\\{`), `缺少 .m-wallet--${w}`);
     has(brand, new RegExp(`--m-wallet-${w}-bg:`), `品牌插槽缺少 ${w} 背景`);
-    has(checkout, new RegExp(`m-wallet--${w}`), `结账原型未使用 ${w}`);
   }
   const lum = (h) => {
     const [r, g, b] = [1, 3, 5].map((i) => {
@@ -120,7 +94,6 @@ test("P1 动效：禁止 transition all / 布局属性；抽屉退场 150ms", ()
 test("P1 整卡链接：stretched link，不用嵌套交互", () => {
   has(ui, /\.m-product-card\s*\{[^}]*position:\s*relative/, "卡容器必须定位");
   has(ui, /\.m-product-card \.name::after\s*\{[^}]*position:\s*absolute;[^}]*inset:\s*0/, "名称链接必须伸展覆盖整卡");
-  has(plpDoc, /stretched link/, "PLP 文档必须写 stretched link");
   has(contracts, /stretched link/, "组件契约必须写 stretched link");
 });
 
@@ -197,46 +170,16 @@ test("P3 行为层：契约文件、挂载点与浮层语义", () => {
   not(demo, /function openDrawer\(/, "不得保留绕过行为层的 openDrawer");
 });
 
-test("P3 跳过导航：5 个入口页都有 skip link 与 #main", () => {
+test("P3 跳过导航：入口页有 skip link 与 #main", () => {
   has(ui, /\.m-skip-link\s*\{[^}]*inset-inline-start/, "skip link 必须用逻辑定位");
   has(ui, /\.m-skip-link:focus-visible\s*\{[^}]*translate:\s*0 0/, "skip link 必须焦点时进入视口");
-  for (const [name, src] of [["design-system", demo], ["08", home], ["09", plp], ["10", pdp], ["11", checkout], ["02", dashboard]]) {
+  for (const [name, src] of [["design-system", demo]]) {
     has(src, /class="m-skip-link" href="#main"/, `${name} 缺 skip link`);
     has(src, /<main[^>]*id="main"[^>]*tabindex="-1"/, `${name} 缺 #main 焦点落点`);
   }
 });
 
-test("P3 移动导航：storefront 页面有可用的菜单入口", () => {
-  for (const [name, src] of [["08", home], ["09", plp], ["10", pdp]]) {
-    has(src, /class="m-tool m-tool--square sf-burger"[^>]*data-overlay-open="sfm-/, `${name} 缺汉堡按钮`);
-    has(src, /class="sf-mobilenav"[^>]*role="dialog"[^>]*aria-modal="true"/, `${name} 缺移动菜单对话框`);
-    has(src, /class="sf-mobilenav"[^>]*inert/, `${name} 关闭态菜单必须 inert`);
-    has(src, /meridian-behavior\.js/, `${name} 缺行为层脚本`);
-  }
-  has(site, /\.sf-mobilenav\s*\{[^}]*visibility:\s*hidden/, "关闭态菜单必须退出可访问树");
-  has(pdp, /<nav aria-label="店面主导航" class="sf-nav">/, "PDP 主导航必须复用 sf-nav（<1023 收起）");
-});
-
-test("P3 店面壳接线：08-11 的公告条与头部必须走组合层类，不得内联手搓", () => {
-  // 反向门的最小前身（Batch 2 G-231 的全量版）：site.css 的壳类家族有定义，也必须有消费者。
-  const shells = [["08", home], ["09", plp], ["10", pdp], ["11", checkout]];
-  for (const [name, src] of shells) {
-    has(src, /<div class="sf-announce">/, `${name} 公告条未挂 .sf-announce`);
-    has(src, /<div class="sf-announce__inner">/, `${name} 公告条未挂 .sf-announce__inner`);
-    has(src, /<header class="sf-header">/, `${name} 头部未挂 .sf-header`);
-    has(src, /<div class="sf-header__inner">/, `${name} 头部未挂 .sf-header__inner`);
-    has(src, /class="sf-brand sf-wordmark"/, `${name} 字标未挂 .sf-brand`);
-    not(src, /<header class="m-chrome"/, `${name} 头部不得退回 m-chrome + 内联壳`);
-    not(src, /background:var\(--m-primary\);color:var\(--m-primary-fg\);text-align:center/, `${name} 公告条不得借用前台 primary（A-06）`);
-  }
-  for (const [name, src] of [["08", home], ["09", plp], ["10", pdp]]) {
-    has(src, /<div class="sf-actions">/, `${name} 操作区未挂 .sf-actions`);
-    has(src, /<span class="sf-cart-trigger">/, `${name} 购物袋锚点未挂 .sf-cart-trigger`);
-    has(src, /<span class="sf-cart-count">/, `${name} 计数未挂 .sf-cart-count`);
-    not(src, /<nav aria-label="店面主导航" style=/, `${name} 主导航不得内联样式`);
-  }
-  // 新增类必须同批带消费者（不变量 7）：.sf-cart-trigger 的定义与 4 个实例锁死
-  has(site, /\.sf-cart-trigger\s*\{[^}]*position:\s*relative/, ".sf-cart-trigger 必须是绝对定位锚");
+test("P3 店面壳接线：site.css 的壳类必须有消费者", () => {
   // .sf-header.is-stuck 是行为类：CSS 有定义就必须有写入点，否则等于装饰性 CSS
   has(site, /\.sf-header\.is-stuck\s*\{[^}]*var\(--m-border\)/, "is-stuck 分割线契约");
   has(behavior, /initStickyHeader[\s\S]{0,400}classList\.toggle\("is-stuck"/, "行为层必须写入 .is-stuck（无写入点=死样式）");
@@ -255,7 +198,6 @@ test("P3 本地化：长文案与 RTL 的布局约束", () => {
   has(ui, /\.m-crumbs\s*\{[^}]*flex-wrap:\s*wrap/, "面包屑必须可换行");
   has(ui, /@media \(max-width: 767px\)[\s\S]*?\.m-tabs, \.m-seg\s*\{[^}]*overflow-x:\s*auto/, "窄屏标签栏/分段控件必须内部横滚");
   has(ui, /@media \(max-width: 767px\)[\s\S]*?\.m-tabs \.m-tab:focus-visible, \.m-seg button:focus-visible\s*\{[^}]*outline-offset:\s*calc\(-1 \* var\(--m-focus-ring-width\)\)/, "横滚容器内的焦点环必须内嵌");
-  has(pdp, /<footer class="sf-footer">/, "页脚必须复用组合层页脚（不再手写 band 与横线）");
   has(site, /\.sf-footer__grid\s*\{[^}]*grid-template-columns:\s*repeat\(3/, "页脚三列必须由组合层栅格提供");
   has(site, /\.sf-footer__bottom\s*\{[^}]*flex-wrap:\s*wrap/, "页脚底栏必须可换行");
   has(site, /@media \(max-width: 767px\)[\s\S]*?\.sf-footer__grid\s*\{[^}]*grid-template-columns:\s*1fr/, "页脚栅格窄屏必须单列");
@@ -267,17 +209,13 @@ test("P0 页购物车缩略图走组合层几何（V-03）", () => {
   has(site, /\.sf-cartline img, \.sf-cartline__thumb\s*\{[^}]*aspect-ratio:\s*4 \/ 5[^}]*border-radius:\s*var\(--m-radius-md\)/,
     "页购物车缩略图必须继承 96px / 4:5 / radius-md 契约");
   has(site, /@media \(max-width: 767px\)[\s\S]*?\.sf-cartline img, \.sf-cartline__thumb\s*\{[^}]*width:\s*72px/, "窄屏缩略图同步降到 72px");
-  not(checkout, /width:72px;height:90px/, "行项缩略图不得内联几何");
-  assert.equal((checkout.match(/class="sf-cartline__thumb"/g) || []).length, 2, "两件行项各一个 .sf-cartline__thumb");
-  assert.equal((checkout.match(/<div class="sf-cartline">/g) || []).length, 2, "页购物车行必须挂 .sf-cartline");
-  has(checkout, /<span class="m-price line-price">/, "行合计必须是 .line-price 栅格第三列");
 });
 
 test("P0 移动端输入地板（V-10）：高度归 token，页面不得顶掉", () => {
   has(tokens, /@media \(max-width: 767px\)[\s\S]{0,200}?--m-input-h:\s*2\.75rem/, "≤767 输入族必须升到 44px");
   has(tokens, /@media \(max-width: 767px\)[\s\S]{0,200}?--m-input-font:\s*1rem/, "≤767 输入字号必须 16px（iOS 聚焦缩放防线）");
   has(ui, /\.m-input, \.m-textarea, \.m-select-wrap select\s*\{[^}]*height:\s*var\(--m-input-h\)/, "输入族高度必须只由 --m-input-h 驱动");
-  for (const [name, src] of [["08", home], ["09", plp], ["10", pdp], ["11", checkout], ["demo", demo]])
+  for (const [name, src] of [["demo", demo]])
     not(src, /class="m-input"[^>]*style="[^"]*height:/, `${name} 输入件不得内联顶掉高度`);
 });
 
@@ -294,15 +232,6 @@ test("P0 安全区契约（V-04）：吸底容器让位 + viewport-fit=cover 成
   has(ui, /\.m-drawer__footer\s*\{[^}]*var\(--m-safe-bottom\)/, "购物车抽屉底栏必须让开小白条");
   has(ui, /\.m-toast-stack\s*\{[^}]*var\(--m-safe-bottom\)/, "Toast 栈必须让开小白条");
   not(site + ui, /padding[^:]*:\s*calc\([^)]*env\(safe-area-inset/, "容器只准消费 --m-safe-* token，不得裸写 env()");
-  has(foundationsDoc, /viewport-fit=cover/, "09 章必须写 cover 契约");
-  has(foundationsDoc, /--m-safe-bottom/, "09 章必须给出安全区 token 名");
-  const BOTTOM_CONTAINERS = ["sf-mobilenav", "sf-sticky-atc", "m-drawer__footer", "m-toast-stack"];
-  const pages = [...readdirSync("prototypes").filter((f) => f.endsWith(".html")).map((f) => `prototypes/${f}`), "design-system.html"];
-  for (const rel of pages) {
-    const src = readFileSync(rel, "utf8");
-    assert.equal(src.includes("viewport-fit=cover"), BOTTOM_CONTAINERS.some((c) => src.includes(c)),
-      `${rel}：viewport-fit=cover 必须与吸底容器同现同灭（只扩视口不让位 = 正文推进小白条）`);
-  }
 });
 
 // V-02：吸底转化条原来挂 --m-z-nav(100)，而 CartDrawer 挂 --m-z-drawer(300)——
@@ -317,8 +246,6 @@ test("P0 z 阶梯（V-02）：吸底转化档落在 cover 与 drawer 之间", ()
   assert.deepEqual(Z_LADDER, rungs.map(([k]) => k), "scale.mjs 的 Z_LADDER 必须与 tokens.css 档位同源：无人消费的菜单一旦被新规则消费，就是出厂即假的名单");
   has(site, /\.sf-sticky-atc\s*\{[^}]*z-index:\s*var\(--m-z-sticky-cta\)/, "吸底加购条必须消费新档");
   not(site, /\.sf-sticky-atc\s*\{[^}]*z-index:\s*var\(--m-z-nav\)/, "吸底转化件不得挂导航层");
-  has(pdpSpec, /底部固定（`--m-z-sticky-cta`/, "PDP 文档必须写吸底转化档");
-  not(pdpSpec, /底部固定（`--m-z-nav`）/, "PDP 文档不得再把吸底条钉在导航层");
 });
 
 // V-01：字重三方分叉。docs/03 §2.1 自己论证了"不交付 @font-face 时 450/550/650 在
@@ -333,9 +260,6 @@ test("P0 字重收敛（V-01）：规格文档与生成提示只准写 token 名
   const outside = typography.slice(0, from) + typography.slice(to);
   not(outside, /\b(?:450|550|650)\b/, "§2.1 之外不得出现裸字重数字，必须写 --m-weight-*");
   for (const [rel, src] of [
-    ["storefront/10-storefront-plp.md", plpDoc],
-    ["storefront/11-storefront-pdp.md", pdpSpec],
-    ["admin/17-admin-feedback-dashboard.md", readFileSync("admin/17-admin-feedback-dashboard.md", "utf8")],
     ["docs/10-art-direction.md", readFileSync("docs/10-art-direction.md", "utf8")],
   ]) not(src, /\b(?:450|550|650)\b/, `${rel} 不得出现裸字重数字`);
   // 生成提示是把规范交给 AI 的那只手：它指错档，每一个产出页都错。
@@ -346,17 +270,14 @@ test("P0 字重收敛（V-01）：规格文档与生成提示只准写 token 名
 });
 
 test("P3 文档标题结构：单 h1 与不跳级", () => {
-  has(checkout, /<h1 class="m-sr-only">结账流程/, "结账页需要页面级 h1");
-  has(checkout, /<h2 id="pg-cart"/, "页面区块标题应为 h2");
-  has(dashboard, /<h1 class="m-sr-only">02 仪表盘/, "双稿页需要页面级 h1");
-  has(dashboard, /<h3>暂无正在浏览的商品<\/h3>/, "空态标题应降到 h3（不跳级）");
+  has(demo, /<h1/, "design-system 需要页面级 h1");
 });
 
 test("P3 AX 树快照：读屏输入层被冻结", () => {
   const dir = "ai/selfcheck/ax";
   assert.ok(existsSync(dir), "缺少 AX 基线目录");
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
-  assert.ok(files.length >= 9, `AX 基线不足（${files.length}）`);
+  assert.ok(files.length >= 5, `AX 基线不足（${files.length}）`);
   const drawer = JSON.parse(readFileSync(`${dir}/design-system--drawer.json`, "utf8"));
   assert.ok(drawer.nodes.some((n) => n.role === "dialog" && /cart/i.test(n.name)), "抽屉必须有可朗读名称");
   assert.ok(!drawer.nodes.some((n) => n.role === "navigation"), "抽屉打开时背景导航不得进入 AX 树");
@@ -384,20 +305,14 @@ test("P3 语言包：真实 key 结构 + TMS 规则 + 伪本地化", () => {
 
 // v1.6 · 任务中心契约 ↔ 实现（admin/14 §七 ↔ meridian-ui.css）
 // 取消能力此前只在文档里缺：有进度、有重试，没有 Cancel，也没有"取消后部分产出怎么交代"。
-test("任务中心：不确定进度 / 已取消态 / 部分产出必须在文档与 CSS 双向存在", () => {
-  has(adminDoc, /m-progress--indeterminate/, "admin/14 必须声明不确定进度");
-  has(adminDoc, /cancelling/, "admin/14 必须给出 cancelling 中间态（防连点）");
-  has(adminDoc, /Download partial/, "admin/14 必须规定取消后保留部分产出");
+test("任务中心：不确定进度 / 已取消态 / 部分产出必须在 CSS 中存在", () => {
   has(ui, /\.m-progress--indeterminate\b/, "CSS 必须实现 .m-progress--indeterminate");
   has(ui, /\.m-progress--cancelled\b/, "CSS 必须实现 .m-progress--cancelled");
 });
 
 // v1.6 · 撤销栈契约 ↔ 实现（admin/16 §5.1 ↔ meridian-behavior.js）
-test("撤销栈：文档声明的来源 / 重做键 / 编辑态例外必须在实现中存在", () => {
-  const formsDoc = readFileSync("admin/16-admin-forms-settings.md", "utf8");
+test("撤销栈：重做键与编辑态例外必须在实现中存在", () => {
   const behavior = readFileSync("ai/meridian-behavior.js", "utf8");
-  has(formsDoc, /MeridianBehavior\.history/, "admin/16 必须指明撤销栈的唯一来源");
-  has(formsDoc, /⇧⌘Z|Ctrl\+Shift\+Z/, "admin/16 必须给出重做快捷键");
   has(behavior, /history:\s*\{/, "行为层必须导出 history");
   has(behavior, /isContentEditable/, "必须处理 contenteditable 编辑态");
   has(behavior, /深度上限|HISTORY_MAX/, "必须实现深度上限");
@@ -469,11 +384,9 @@ test("字重阶梯：静态 400/500/600/700，且 CJK 行高/字距覆盖存在"
 });
 
 // v1.7 · 影像来源：结构契约必须与门禁、产物同时存在（Batch 4）
-test("影像来源：四值枚举、C2PA/IPTC 与披露挂点三方一致", () => {
+test("影像来源：四值枚举、C2PA/IPTC 与披露挂点", () => {
   const art = readFileSync("docs/10-art-direction.md", "utf8");
   const copy = readFileSync("docs/08-copywriting.md", "utf8");
-  const forms = readFileSync("admin/16-admin-forms-settings.md", "utf8");
-  const builder = readFileSync("prototypes/06-builder.html", "utf8");
   has(art, /`provenance` 四值封闭：`photograph` \/ `ai-generated` \/ `ai-retouched` \/ `illustration`/, "docs/10 必须给出封闭枚举");
   has(art, /C2PA/, "docs/10 必须给出来源元数据");
   has(art, /DigitalSourceType/, "docs/10 必须给出 IPTC 字段");
@@ -481,10 +394,6 @@ test("影像来源：四值枚举、C2PA/IPTC 与披露挂点三方一致", () =
   has(art, /至少 1 张 `photograph`/, "docs/10 必须写真实摄影底线");
   has(contracts, /data-provenance-disclosure/, "components/18 必须给出影像披露挂点");
   has(contracts, /可见披露才是契约本体/, "components/18 必须说明可见等价物");
-  has(pdpSpec, /真实摄影底线/, "storefront/11 必须写真实摄影底线");
-  has(pdpSpec, /data-provenance-disclosure="badge\|caption"/, "storefront/11 必须写披露挂点");
-  has(forms, /媒体来源（不可关闭项，v1\.7）/, "admin/16 必须给出不可关闭项");
-  has(forms, /不得出现"隐藏 AI 披露/, "admin/16 必须禁止关闭开关");
   has(a11yDoc, /SB 243[\s\S]{0,160}明确排除客服/, "docs/06 必须写明 SB 243 排除客服 bot");
   has(a11yDoc, /AB 1609/, "docs/06 必须锚定 AB 1609");
   has(a11yDoc, /2026-08-02/, "docs/06 必须写 EU AI Act Art. 50 与 SB 942 的生效日");
@@ -493,25 +402,6 @@ test("影像来源：四值枚举、C2PA/IPTC 与披露挂点三方一致", () =
   has(copy, /pdp\.aiRetouched/, "docs/08 必须给出修饰披露 key");
   has(copy, /pdp\.aiImageDetails/, "docs/08 必须给出详情入口 key");
   has(copy, /SB 243[\s\S]{0,80}不得作为客服场景/, "docs/08 必须纠正 SB 243 归属");
-  has(builder, /媒体来源/, "builder 必须有媒体来源分组");
-  has(builder, /不可隐藏披露/, "builder 必须声明披露不可关闭");
-});
-
-test("影像来源：店面每张 img 都有合法 provenance，AI 值带披露挂点", () => {
-  const files = ["prototypes/08-home.html", "prototypes/09-plp.html", "prototypes/10-pdp.html", "prototypes/11-checkout.html"];
-  const valid = new Set(["photograph", "ai-generated", "ai-retouched", "illustration"]);
-  for (const file of files) {
-    const html = readFileSync(file, "utf8");
-    const imgs = html.match(/<img\b[^>]*>/g) ?? [];
-    assert.ok(imgs.length, `${file} 应包含商品影像`);
-    for (const tag of imgs) {
-      const m = tag.match(/data-provenance="([^"]+)"/);
-      assert.ok(m, `${file} 影像缺 data-provenance：${tag.slice(0, 60)}`);
-      assert.ok(valid.has(m[1]), `${file} 非法 provenance：${m[1]}`);
-      if (m[1] === "ai-generated" || m[1] === "ai-retouched")
-        assert.match(tag, /data-provenance-disclosure="(?:badge|caption)"/, `${file} AI 影像缺披露挂点`);
-    }
-  }
 });
 
 // v1.7 · 购买箱同排基线（O25）：步进器 × CTA 必须等高，且内部三段填满外框
@@ -519,9 +409,6 @@ test("购买箱同排基线：组合类、内部三段与文档三方一致", ()
   has(site, /\.sf-buyrow \.m-stepper\s*\{[^}]*height:\s*var\(--m-btn-h-cta\)/, "site.css 必须把步进器外框对齐 CTA 高度");
   has(site, /\.sf-buyrow \.m-stepper button, \.sf-buyrow \.m-stepper input\s*\{[^}]*height:\s*100%/, "内部三段必须填满外框");
   has(site, /@media \(max-width: 767px\)[\s\S]*?\.sf-buyrow \.m-btn\s*\{[^}]*flex-basis:\s*100%/, "窄屏 CTA 必须独占整行");
-  has(pdp, /class="sf-buyrow"/, "PDP 必须使用组合类，不得用 m-row 手搓");
-  not(pdp, /class="m-row"[^>]*>\s*<div class="m-stepper"/, "PDP 数量行不得回退到 m-row");
-  has(pdpSpec, /同排基线/, "storefront/11 必须写同排基线");
   has(contracts, /购买箱基线（数量 × CTA/, "components/18 必须写购买箱基线");
   has(contracts, /不得只拉伸外框/, "组件契约必须说明内部三段一起长");
 });

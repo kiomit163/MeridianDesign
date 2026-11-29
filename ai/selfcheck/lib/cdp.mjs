@@ -26,6 +26,7 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const KEYS = {
   Tab: [9, "Tab"],
   Enter: [13, "Enter"],
+  Space: [32, "Space"],
   Escape: [27, "Escape"],
   ArrowDown: [40, "ArrowDown"],
   ArrowUp: [38, "ArrowUp"],
@@ -44,8 +45,10 @@ export async function launch({ port = 9336, width = 1280, height = 900 } = {}) {
     process.exit(2);
   }
   const profile = mkdtempSync(join(tmpdir(), "meridian-cdp-"));
+  const containerArgs = process.env.CHROME_NO_SANDBOX === "1" ? ["--no-sandbox", "--disable-dev-shm-usage"] : [];
   const chrome = spawn(chromePath, [
     "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+    ...containerArgs,
     `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
     `--window-size=${width},${height}`, "about:blank",
   ], { stdio: "ignore" });
@@ -107,8 +110,15 @@ export async function launch({ port = 9336, width = 1280, height = 900 } = {}) {
     if (!vk) throw new Error(`unsupported key: ${key}`);
     // CDP modifiers 位掩码：Alt=1 · Ctrl=2 · Meta=4 · Shift=8
     const modifiers = (shift ? 8 : 0) | (ctrl ? 2 : 0) | (meta ? 4 : 0);
-    const common = { key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers };
-    await send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...common });
+    // 空格在 CDP 里的 key 是 " "（不是 "Space"）；code 才是 "Space"。
+    const keyName = key === "Space" ? " " : key;
+    const common = { key: keyName, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers };
+    // Space 的按钮激活由 keyDown + text 触发；rawKeyDown 不会产生默认动作。
+    if (key === "Space") {
+      await send("Input.dispatchKeyEvent", { type: "keyDown", ...common, text: " ", unmodifiedText: " " });
+    } else {
+      await send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...common });
+    }
     await send("Input.dispatchKeyEvent", { type: "keyUp", ...common });
     await sleep(30);
   }

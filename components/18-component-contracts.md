@@ -1,6 +1,8 @@
 # 18 · 组件契约（Component Contracts）
 
 > 面向实现者与 AI 的机器友好契约：**变体 × 状态矩阵 + 挂点 + 禁忌**。实现层框架无关（React/Vue/Web Component 均可），但必须保留 `data-slot` 与 `data-state` 属性（AI 与样式系统的寻址契约，shadcn 2026 约定）。
+>
+> **质量合同**：每个 specimen 的状态/键盘/内容/变体/主题-locale-断点证据登记在 `components/component-quality.json`，由 `ai/selfcheck/quality-contract.test.mjs` 门禁；展示页存在 ≠ 质量完成，`complete` 必须有非 specimen 证据。
 
 **通用状态优先级**（所有交互组件）：`disabled → loading → active → focus-visible → hover → default`。
 
@@ -99,7 +101,7 @@ stage 决定默认分离方式：后台 `bg-surface` 白卡 on ink-2 画布（�
 | 组件 | 契约要点 |
 |---|---|
 | `ProductCard` | **stretched link**：卡容器 `div` + 名称链接 `::after` 覆盖整卡；swatch/quick add 为兄弟节点并 `z-index:1`；媒体 4:5；徽章 ≤1；见 storefront/10-storefront-plp.md |
-| `Price` | props: `amount` `compareAt` `market` `perUnit` `size`；自动 locale 格式化 + 税注 + tabular-nums；**compareAt 只接受后端 30 天最低价**（Omnibus） |
+| `Price` | props: `amount` `compareAt` `market` `locale` **（market 与 locale 均必填，缺一即拒绝）** `perUnit` `size`；`market` 决定货币/税注，`locale` 决定数字与符号格式（CA 双语市场两者可不同）；自动 locale 格式化 + 税注 + tabular-nums；**compareAt 只接受后端 30 天最低价**（Omnibus）；实现入口 `ai/lib/price.mjs` |
 | `Swatch` | 视觉 24px（卡）/32px（PDP），**热区 ≥44×44（实现 48）**（`::before` 承载视觉圆）；边界 `border-strong` ≥3:1；无货=置灰+斜杠；选中双环 + tooltip 色名；颜色走 `--m-swatch-color`（brand-tokens.css） |
 | `QuantityStepper` | −/值/+ 各 44px；与 52px CTA 同排时由 `.sf-buyrow` 整体提升到 52px（三段一起长）；min 1 max=库存/限购；长按步进（400ms 起 80ms 步频） |
 | `Rating` | 星 16px；半星显示；`4.8 (312)` 结构；0 评不渲染 |

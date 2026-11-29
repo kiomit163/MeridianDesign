@@ -1,0 +1,84 @@
+{
+  "_readme": "R-17 合规证据矩阵。每行把“结构存在 / 数据真实性 / 法律适用 / 证据所有者”分开。status 只允许 pending|blocked|accepted-risk；未经法务签字不得出现 compliant/已合规。",
+  "schemaVersion": 1,
+  "markets": ["en-US", "en-CA", "en-GB", "de-DE", "fr-FR", "en-AU"],
+  "claims": [
+    {
+      "id": "ai-disclosure",
+      "markets": ["de-DE", "fr-FR", "en-US"],
+      "categories": ["all"],
+      "roles": ["customer", "admin"],
+      "activity": "AI 生成内容的可见披露与来源标注",
+      "structure": { "exists": true, "evidence": ["components/18-component-contracts.md", "design-system.html#c88"] },
+      "dataTruth": "未验证：无真实模型输出与来源审计数据",
+      "legal": { "status": "pending", "owner": "UNASSIGNED", "note": "EU AI Act / FTC 适用性与文案需法务确认" },
+      "status": "pending"
+    },
+    {
+      "id": "consent-cmp",
+      "markets": ["de-DE", "fr-FR", "en-GB"],
+      "categories": ["all"],
+      "roles": ["customer"],
+      "activity": "Cookie/追踪合意，Reject=Accept 同权，预合意零脚本",
+      "structure": { "exists": true, "evidence": ["design-system.html#c78"] },
+      "dataTruth": "未验证：未接入真实 CMP 与标签管理器",
+      "legal": { "status": "pending", "owner": "UNASSIGNED", "note": "GDPR/ePrivacy 供应商与同意日志需法务与 DPO" },
+      "status": "pending"
+    },
+    {
+      "id": "inventory-urgency",
+      "markets": ["de-DE", "en-US", "en-GB"],
+      "categories": ["apparel", "home"],
+      "roles": ["customer"],
+      "activity": "“Only X left”等紧迫感文案绑定真实库存",
+      "structure": { "exists": true, "evidence": ["components/18-component-contracts.md"] },
+      "dataTruth": "未验证：静态原型无真实库存/阈值数据源",
+      "legal": { "status": "pending", "owner": "UNASSIGNED", "note": "FTC/DFA 虚假紧迫感规则；需库存数据链证据" },
+      "status": "pending"
+    },
+    {
+      "id": "image-provenance",
+      "markets": ["de-DE", "fr-FR", "en-US"],
+      "categories": ["apparel", "home"],
+      "roles": ["customer", "admin"],
+      "activity": "影像 provenance（photograph / ai-generated / ai-retouched / illustration）与披露",
+      "structure": { "exists": true, "evidence": ["components/18-component-contracts.md", "docs/10-art-direction.md"] },
+      "dataTruth": "未验证：当前资产全部为 illustration 占位，无真实摄影与 AI 披露样例",
+      "legal": { "status": "pending", "owner": "UNASSIGNED", "note": "AI 生成影像披露与版权/肖像需法务确认" },
+      "status": "pending"
+    },
+    {
+      "id": "eu-withdrawal",
+      "markets": ["de-DE", "fr-FR"],
+      "categories": ["all"],
+      "roles": ["customer"],
+      "activity": "EU 14 天撤回权与一键撤回入口",
+      "structure": { "exists": true, "evidence": ["design-system.html#c77"] },
+      "dataTruth": "未验证：无订单/退款后端与法定期限计算",
+      "legal": { "status": "pending", "owner": "UNASSIGNED", "note": "EU 2026-06-19 生效；条款范围与例外需法务" },
+      "status": "pending"
+    },
+    {
+      "id": "tax-vat",
+      "markets": ["de-DE", "fr-FR", "en-GB"],
+      "categories": ["all"],
+      "roles": ["customer"],
+      "activity": "含税/不含税展示与税率计算",
+      "structure": { "exists": true, "evidence": ["ai/lib/price.mjs", "docs/07-localization.md"] },
+      "dataTruth": "未验证：无税引擎、商品税类与市场税率数据",
+      "legal": { "status": "pending", "owner": "UNASSIGNED", "note": "VAT/OSS 与显示规则需财税确认" },
+      "status": "pending"
+    },
+    {
+      "id": "wcag-conformance",
+      "markets": ["en-US", "en-CA", "en-GB", "de-DE", "fr-FR", "en-AU"],
+      "categories": ["all"],
+      "roles": ["customer", "admin"],
+      "activity": "WCAG 2.2 AA 符合性与 EAA 准入",
+      "structure": { "exists": true, "evidence": ["ai/selfcheck/runtime-a11y.mjs", "docs/06-accessibility-compliance.md"] },
+      "dataTruth": "未验证：无 NVDA/JAWS/VoiceOver/TalkBack 人工签收与真实设备",
+      "legal": { "status": "pending", "owner": "UNASSIGNED", "note": "axe 通过不等于符合性认证" },
+      "status": "pending"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 
 // AUDIT-1.4.0 修复的永久回归（每条 A-xx 一个断言）。
 // 原则：断言"结果可观测"，不复制实现；删掉修复代码 → 此文件先红。
@@ -20,12 +19,7 @@ const doc03 = readFileSync("docs/03-typography.md", "utf8");
 const doc04 = readFileSync("docs/04-spacing-layout-elevation.md", "utf8");
 const doc05 = readFileSync("docs/05-motion-iconography.md", "utf8");
 const doc06 = readFileSync("docs/06-accessibility-compliance.md", "utf8");
-const doc09 = readFileSync("storefront/09-storefront-foundations.md", "utf8");
-const doc14 = readFileSync("admin/14-admin-foundations.md", "utf8");
-const doc16 = readFileSync("admin/16-admin-forms-settings.md", "utf8");
-const doc17 = readFileSync("admin/17-admin-feedback-dashboard.md", "utf8");
 const contracts = readFileSync("components/18-component-contracts.md", "utf8");
-const home = readFileSync("prototypes/08-home.html", "utf8");
 
 const defs = new Map();
 for (const m of css.matchAll(/--m-([\w-]+)\s*:\s*([^;]+);/g)) if (!defs.has(m[1])) defs.set(m[1], m[2].trim());
@@ -65,15 +59,11 @@ test("A-02 移动端表单地板：16px / 44px", () => {
   const block = css.slice(css.indexOf("@media (max-width: 767px)"));
   assert.match(block, /--m-input-font:\s*1rem/, "移动端输入字号必须 16px");
   assert.match(block, /--m-input-h:\s*2\.75rem/, "移动端输入高度必须 44px");
-  assert.match(doc09, /移动端表单控件统一 44px 高 \/ 16px 字号/, "09 章必须写明移动端地板");
 });
 
 test("A-03 带动作 Toast 驻留 10s，常规仍 5s", () => {
   assert.equal(resolve("toast-duration"), "5000ms");
   assert.equal(resolve("toast-duration-action"), "10000ms");
-  assert.match(doc16, /--m-toast-duration-action/, "16 章 Undo 必须引用 token");
-  assert.match(doc17, /--m-toast-duration-action/, "17 章必须写带动作 Toast 的口径");
-  assert.match(doc17, /带动作 10s/, "17 章决策树必须写 10s");
   assert.match(readFileSync("docs/08-copywriting.md", "utf8"), /--m-toast-duration-action/, "08 章 Toast 规格必须写 10s");
 });
 
@@ -91,29 +81,23 @@ test("A-05 时间性内容与进度语义进入 WCAG 映射", () => {
     assert.ok(doc06.includes(clause), `06 章缺 ${clause}`);
   assert.match(doc06, /role="progressbar"/, "进度条语义");
   assert.match(doc06, /role="timer"/, "倒计时语义");
-  assert.match(readFileSync("storefront/13-storefront-trust-conversion.md", "utf8"), /role="timer"/, "13 章倒计时必须带 timer 语义");
-  assert.match(readFileSync("storefront/13-storefront-trust-conversion.md", "utf8"), /role="progressbar"/, "13 章进度条必须带 progressbar 语义");
 });
 
 test("A-06 文档不再指导 primitive / 越级 z", () => {
-  for (const [name, text] of [["09", doc09], ["17", doc17], ["18", contracts]]) {
+  for (const [name, text] of [["18", contracts]]) {
     assert.doesNotMatch(text, /bg-brand-\d/, `${name} 仍在使用 primitive 背景`);
     assert.doesNotMatch(text, /z-nav\+/, `${name} 仍引用不存在的阶梯档位`);
   }
   assert.ok(css.includes("--m-chart-grid"), "缺 --m-chart-grid");
   assert.match(admin, /--m-chart-grid/, "图表网格线必须消费 token");
-  assert.match(home, /--m-announce-bg/, "原型宣告条必须使用品牌插槽");
-  assert.match(home, /brand-tokens\.css/, "原型必须加载品牌插槽（否则 announce token 未定义）");
   assert.match(site, /\.sf-announce\s*\{[^}]*var\(--m-announce-bg\)/, ".sf-announce 必须消费品牌插槽");
   assert.doesNotMatch(site, /\.sf-announce\s*\{[^}]*var\(--m-primary\)/, ".sf-announce 不得使用前台 primary");
-  assert.doesNotMatch(home, /background:var\(--m-primary\);color:var\(--m-primary-fg\);text-align:center/, "宣告条不得再借用前台 primary");
 });
 
 test("A-07 密度旋钮覆盖四类值", () => {
   const block = css.slice(css.indexOf('.stage-admin[data-density="productive"]'));
   for (const token of ["--m-card-padding", "--m-field-gap", "--m-body-leading", "--m-table-row-h-comfortable"])
     assert.ok(block.slice(0, 400).includes(token), `密度块缺 ${token}`);
-  assert.match(doc14, /密度旋钮的作用域/, "14 章必须写明作用域");
 });
 
 test("A-08 深色主操作 hover 必须压暗（远离端点）", () => {
@@ -138,7 +122,7 @@ test("A-09 触达规则与 toolbar 4px 对齐", () => {
 });
 
 test("A-10 行高只允许 token（R16）+ 组合层已清干净", () => {
-  const files = ["ai/site.css", "ai/admin.css", "design-system.html", ...readdirSync("prototypes").filter((f) => f.endsWith(".html")).map((f) => join("prototypes", f))];
+  const files = ["ai/site.css", "ai/admin.css", "design-system.html"];
   for (const f of files) {
     const text = readFileSync(f, "utf8");
     assert.doesNotMatch(text, /line-height:\s*[0-9]/, `${f} 仍有裸行高`);
@@ -202,11 +186,9 @@ test("A-21 App Shell 使用 dvh", () => {
 });
 
 test("A-22 后台侧栏折叠口径：≤1024 统一 56px 图标轨", () => {
-  assert.match(doc14, /≤1024px\*\*：56px 图标轨/, "14 章必须写 ≤1024 收 56px");
   assert.match(doc04, /≤1024 折叠为 56px 图标栏/, "04 章必须同口径");
   assert.match(admin, /@media \(max-width: 1023px\)\s*\{[^}]*\.ad-sidenav\s*\{\s*width:\s*56px/, "实现必须在 ≤1023 收 56px");
   assert.match(readFileSync("ai/meridian-ui.css", "utf8"), /\.m-shell__sidenav\s*\{\s*width:\s*56px/, ".m-shell 必须同口径");
-  assert.doesNotMatch(doc14, /768–1023[^\n]*240px/, "不得再写 768–1023 保留 240px");
 });
 
 test("A-25…A-28 文档卫生", () => {

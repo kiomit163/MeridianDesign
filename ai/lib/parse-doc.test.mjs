@@ -12,6 +12,12 @@ test("chapter reference", () => {
 test("version reference", () => {
   assert.deepEqual(parseDoc("见 v1.0.1 修复记录").map((r) => [r.kind, r.target]), [["version", "1.0.1"]]);
 });
+test("runtime/工具链版本不算设计版本引用", () => {
+  assert.deepEqual(parseDoc("当前 shell Node v22.11.0 与 CI Node 24 不一致").map((r) => r.kind), []);
+  assert.deepEqual(parseDoc("当前 shell `node` 为 v22.11.0").map((r) => r.kind), []);
+  // 同一行同时出现运行时版本与设计版本：只保留设计版本
+  assert.deepEqual(parseDoc("Node v22.11.0 上验证 v1.6.0").map((r) => r.target), ["1.6.0"]);
+});
 test("headingsOf reads chinese numerals", () => {
   const h = headingsOf("# t\n## 一、甲\n## 六、契约\n## Components\n");
   assert.deepEqual(h.map((x) => x.numeral), [1, 6, null]);

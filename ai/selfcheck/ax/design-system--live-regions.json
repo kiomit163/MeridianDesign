@@ -1,7 +1,7 @@
 {
   "page": "design-system.html",
   "scenario": "live-regions",
-  "count": 6,
+  "count": 9,
   "nodes": [
     {
       "role": "status",
@@ -46,6 +46,30 @@
     {
       "role": "status",
       "name": "加载中",
+      "live": "polite",
+      "atomic": true,
+      "relevant": "additions text"
+    },
+    {
+      "role": "status",
+      "name": "",
+      "text": "idle · 未提交",
+      "live": "polite",
+      "atomic": true,
+      "relevant": "additions text"
+    },
+    {
+      "role": "status",
+      "name": "",
+      "text": "no-access · 无权限访问",
+      "live": "polite",
+      "atomic": true,
+      "relevant": "additions text"
+    },
+    {
+      "role": "status",
+      "name": "",
+      "text": "generating · 正在生成（可停止）",
       "live": "polite",
       "atomic": true,
       "relevant": "additions text"

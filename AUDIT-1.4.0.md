@@ -237,7 +237,7 @@ Gate 5  验收闭环     审计状态回填 + CHANGELOG + 回归清单核对
 | Combobox 选中与 hover 同色 | hover→surface-hover；selected 加内嵌 2px primary + RTL 镜像 |
 | 正文链接 hover 被特异性覆盖 | 新增 `:where(p,.m-prose,.sf-prose) a:not(.m-btn):hover`（(0,2,1)） |
 | Toast 5s/10s 口径分裂（17 决策树、08） | 三处统一并加断言 |
-| 倒计时 timer 只写 06 | storefront/13-storefront-trust-conversion.md §四 补 `role="timer"` + `aria-live="off"` |
+| 倒计时 timer 只写 06 | 信任转化规范（已随本次规范裁剪移除）补 `role="timer"` + `aria-live="off"` |
 | 侧栏 56px 文档/实现分裂 | 实现补 `≤1023px .ad-sidenav{width:56px}`，文档回到原口径，O10 关闭 |
 | 品牌故事带纵向 padding 丢失 | 补 `sf-section`，实测 89.6/48 |
 | AUDIT §六 为空 | 本节即回填 |

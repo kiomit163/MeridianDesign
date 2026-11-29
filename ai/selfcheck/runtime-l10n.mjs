@@ -13,10 +13,6 @@ import { launch, root } from "./lib/cdp.mjs";
 
 const PAGES = [
   "design-system.html",
-  "prototypes/09-plp.html",
-  "prototypes/10-pdp.html",
-  "prototypes/11-checkout.html",
-  "prototypes/02-dashboard.html",
 ];
 const WIDTHS = [320, 375];
 
@@ -48,6 +44,7 @@ const stringsOf = (catalogue) => Object.entries(catalogue)
   .map(([, v]) => fillIcu(v));
 
 const LOCALES = [
+  { lang: "en", dir: "ltr", label: "英语源（i18n/en.json）", strings: stringsOf(readCatalogue("en.json")) },
   { lang: "ar", dir: "rtl", label: "阿拉伯语 RTL（i18n/ar.json）", strings: stringsOf(readCatalogue("ar.json")) },
   { lang: "de", dir: "ltr", label: "德语 LTR（i18n/de.json）", strings: stringsOf(readCatalogue("de.json")) },
   { lang: "en-XA", dir: "ltr", label: "伪本地化 en-XA（+35% 膨胀）", strings: stringsOf(buildPseudo(readCatalogue("en.json"))) },

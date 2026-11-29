@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout — Still House</title>
+<meta name="description" content="Secure checkout. Guest checkout, three steps, no account required.">
+<link rel="canonical" href="https://stillhouse.example/checkout/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Still House">
+<meta property="og:title" content="Checkout — Still House">
+<meta property="og:description" content="Secure checkout. Guest checkout, three steps, no account required.">
+<meta property="og:image" content="../assets/img/sh-home-hero-01-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F6B57">
+<link rel="preload" href="../assets/fonts/inter-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/vendor/meridian/tokens.css">
+<link rel="stylesheet" href="../assets/vendor/meridian/brand-tokens.css">
+<link rel="stylesheet" href="../assets/css/brand-still-house.css">
+<link rel="stylesheet" href="../assets/vendor/meridian/meridian-ui.css">
+<link rel="stylesheet" href="../assets/vendor/meridian/site.css">
+<link rel="stylesheet" href="../assets/css/storefront.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F6B57'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"*/products/*"},"eagerness":"moderate"}]}
+</script>
+</head>
+<body class="stage-storefront" data-page="/checkout/">
+<a class="sf-skip" href="#main">Skip to content</a>
+
+<header class="sf-cohead">
+  <div class="sf-cohead__inner">
+    <a class="sf-brand sf-brand--still" href="../index.html">STILL HOUSE</a>
+    <span class="sf-grow"></span>
+    <span class="sf-cohead__secure"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Secure checkout</span>
+    <a class="sf-link-arrow" href="../cart/index.html"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="M20 12H5"/><path d="m11 18-6-6 6-6"/></svg> Back to cart</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="sf-container">
+  <h1 class="sf-sr">Checkout</h1>
+  <div class="sf-copage">
+    <form class="sf-copage__main" id="sf-coform" novalidate>
+      <div class="sf-stack sf-gap-3">
+        <p class="sf-eyebrow sf-m0">Express checkout</p>
+        <div class="sf-express">
+          <button class="m-btn m-wallet m-wallet--shop-pay m-btn--lg" type="button" data-express>Shop Pay</button>
+          <button class="m-btn m-wallet m-wallet--apple-pay m-btn--lg" type="button" data-express>Apple Pay</button>
+          <button class="m-btn m-wallet m-wallet--google-pay m-btn--lg" type="button" data-express>Google Pay</button>
+          <button class="m-btn m-wallet m-wallet--paypal m-btn--lg" type="button" data-express>PayPal</button>
+        </div>
+        <div class="sf-or">or pay with card</div>
+      </div>
+
+      <section class="sf-costep" data-step="contact">
+        <header class="sf-costep__head">
+          <span class="sf-costep__num">1</span>
+          <span class="sf-costep__heading">
+            <span class="sf-costep__title">Contact</span>
+            <span class="sf-costep__state">Email for the receipt</span>
+          </span>
+        </header>
+        <div class="sf-costep__body">
+          <label class="m-field">
+            <span class="m-field__label">Email</span>
+            <input class="m-input" type="email" name="email" autocomplete="email" required placeholder="jane@example.com" data-email>
+          </label>
+          <label class="m-check">
+            <input type="checkbox" name="save-info">
+            <span class="box" aria-hidden="true"></span>
+            <span>Save my info for faster checkout next time</span>
+          </label>
+          <p class="sf-meta sf-m0">You can check out without an account. We only email about this order. <a href="../account/login/index.html">Already have an account?</a></p>
+        </div>
+      </section>
+
+      <section class="sf-costep" data-step="shipping">
+        <header class="sf-costep__head">
+          <span class="sf-costep__num">2</span>
+          <span class="sf-costep__heading">
+            <span class="sf-costep__title">Shipping</span>
+            <span class="sf-costep__state">Address and delivery method</span>
+          </span>
+        </header>
+        <div class="sf-costep__body">
+          <div class="sf-cogrid2">
+            <label class="m-field"><span class="m-field__label">First name</span>
+              <input class="m-input" name="first" autocomplete="given-name" required data-req="first">
+            </label>
+            <label class="m-field"><span class="m-field__label">Last name</span>
+              <input class="m-input" name="last" autocomplete="family-name" required data-req="last">
+            </label>
+          </div>
+          <label class="m-field"><span class="m-field__label">Address</span>
+            <input class="m-input" name="address1" autocomplete="address-line1" required data-req="address1">
+          </label>
+          <label class="m-field"><span class="m-field__label">Apartment, suite <span class="opt">(optional)</span></span>
+            <input class="m-input" name="address2" autocomplete="address-line2">
+          </label>
+          <div class="sf-cogrid2">
+            <label class="m-field"><span class="m-field__label">City</span>
+              <input class="m-input" name="city" autocomplete="address-level2" required data-req="city">
+            </label>
+            <label class="m-field"><span class="m-field__label" data-state-label>State</span>
+              <span class="m-select-wrap">
+                <select class="m-input" name="state" data-state-select autocomplete="address-level1">
+                  <option value="">Select a state</option>
+                  <option>California</option><option>Illinois</option><option>New York</option>
+                  <option>Texas</option><option>Washington</option>
+                </select>
+                <svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </label>
+          </div>
+          <div class="sf-cogrid2">
+            <label class="m-field"><span class="m-field__label" data-zip-label>ZIP code</span>
+              <input class="m-input" name="zip" autocomplete="postal-code" required inputmode="numeric" data-req="zip">
+            </label>
+            <label class="m-field"><span class="m-field__label">Country</span>
+              <span class="m-select-wrap">
+                <select class="m-input" name="country" autocomplete="country" data-country>
+                  <option value="US">United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="EU">Germany</option>
+                  <option value="AU">Australia</option>
+                </select>
+                <svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </label>
+          </div>
+          <fieldset class="sf-fieldset-reset">
+            <legend class="m-field__label sf-mb-2">Delivery method</legend>
+            <label class="m-check sf-shipopt">
+              <input type="radio" name="ship" value="standard" checked>
+              <span class="box" aria-hidden="true"></span>
+              <span><b class="sf-block">Standard · 3–5 business days</b><span class="sf-meta">Free over $120, otherwise $8.00</span></span>
+            </label>
+            <label class="m-check sf-shipopt">
+              <input type="radio" name="ship" value="express">
+              <span class="box" aria-hidden="true"></span>
+              <span><b class="sf-block">Express · 1–2 business days</b><span class="sf-meta">$18.00</span></span>
+            </label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="sf-costep" data-step="payment">
+        <header class="sf-costep__head">
+          <span class="sf-costep__num">3</span>
+          <span class="sf-costep__heading">
+            <span class="sf-costep__title">Payment</span>
+            <span class="sf-costep__state">Card, encrypted end to end</span>
+          </span>
+        </header>
+        <div class="sf-costep__body">
+          <div class="sf-row sf-between">
+            <span class="sf-small">All transactions are secure and encrypted.</span>
+            <span class="sf-cardicons" data-cardicon><span class="sf-paymark">Card</span></span>
+          </div>
+          <label class="m-field"><span class="m-field__label">Card number</span>
+            <input class="m-input" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" required data-card-number>
+          </label>
+          <div class="sf-cogrid2">
+            <label class="m-field"><span class="m-field__label">Expiration date</span>
+              <input class="m-input" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required data-card-exp>
+            </label>
+            <label class="m-field"><span class="m-field__label">Security code</span>
+              <input class="m-input" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4" required data-card-cvc>
+            </label>
+          </div>
+          <label class="m-field"><span class="m-field__label">Name on card</span>
+            <input class="m-input" name="cardname" autocomplete="cc-name" required data-req="cardname">
+          </label>
+          <label class="m-check">
+            <input type="checkbox" name="billing-same" checked>
+            <span class="box" aria-hidden="true"></span>
+            <span>Billing address is the same as shipping</span>
+          </label>
+          <button class="m-btn m-btn--primary m-btn--cta sf-w-full" type="submit" data-pay>Pay now</button>
+          <p class="sf-meta sf-m0">By paying you agree to the <a href="../legal/terms/index.html">terms</a>. EU and UK orders include a 14-day right of withdrawal.</p>
+        </div>
+      </section>
+    </form>
+
+    <aside class="sf-coaside" aria-label="Order summary">
+      <div data-co-lines></div>
+      <div class="sf-summary-row"><span>Subtotal</span><span class="v" data-co-subtotal>$0.00</span></div>
+      <div class="sf-summary-row"><span>Shipping</span><span class="v" data-co-shipping>Free</span></div>
+      <div class="sf-summary-row"><span>Tax</span><span class="v" data-co-tax>$0.00</span></div>
+      <div class="sf-summary-row sf-summary-total"><span>Total</span><span class="v" data-co-total>$0.00</span></div>
+      <details class="sf-notes">
+        <summary>Have a code? <svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="sf-discount sf-mt-4 sf-flex sf-gap-2">
+          <label class="m-field sf-flex-1"><span class="sf-sr">Discount code</span>
+            <input class="m-input" name="code" placeholder="Discount code" data-discount>
+          </label>
+          <button class="m-btn m-btn--secondary" type="button" data-apply-code>Apply</button>
+        </div>
+        <p class="sf-meta" data-code-msg></p>
+      </details>
+      <p class="sf-trustline2"><span><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Secure checkout</span><span><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg> 30-day returns</span></p>
+      <div class="sf-copaybar">
+        <span class="sf-copaybar__total"><span>Total</span><b data-co-total>$0.00</b></span>
+        <button class="m-btn m-btn--primary m-btn--cta" type="submit" form="sf-coform">Pay now</button>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<dialog class="m-modal" data-3ds aria-labelledby="tds-title">
+  <div class="m-modal__header"><span id="tds-title">Verify with your bank</span>
+    <button class="m-tool m-tool--square" type="button" aria-label="Cancel verification" data-close-3ds><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="m-modal__body">
+    <div class="sf-3ds">
+      <p class="sf-small sf-m0">Enter the 6-digit code your bank sent to the phone ending 4417. This is a demo — any six digits pass.</p>
+      <div class="sf-3ds__otp">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" data-otp><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" data-otp><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" data-otp><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" data-otp><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" data-otp><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" data-otp>
+      </div>
+      <p class="m-field__error" data-3ds-error role="alert" hidden>Enter all six digits, or resend the code.</p>
+      <p class="sf-meta">Didn't get the code? <button class="sf-clearall" type="button" data-resend>Resend code</button></p>
+    </div>
+  </div>
+  <div class="m-modal__footer">
+    <button class="m-btn m-btn--secondary" type="button" data-close-3ds>Cancel</button>
+    <button class="m-btn m-btn--primary" type="button" data-confirm-3ds>Verify</button>
+  </div>
+</dialog>
+
+<div class="sf-cookie" data-cookie hidden>
+  <div class="sf-cookie__inner">
+    <p>We use cookies to keep the cart working and to see which pages are read. Nothing loads before you choose. <a href="#" data-cookie-policy>Cookie policy</a></p>
+    <div class="sf-cookie__actions">
+      <button class="m-btn m-btn--primary m-btn--lg" type="button" data-cookie-reject>Reject all</button>
+      <button class="m-btn m-btn--secondary m-btn--lg" type="button" data-cookie-manage>Manage preferences</button>
+      <button class="m-btn m-btn--primary m-btn--lg" type="button" data-cookie-accept>Accept all</button>
+    </div>
+  </div>
+</div>
+<div class="sf-toast" data-toast role="status" aria-live="polite"></div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

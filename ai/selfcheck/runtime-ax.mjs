@@ -40,10 +40,6 @@ const SCENARIOS = [
     setup: `(() => { showToast('已保存'); })()`,
     wait: 250,
   },
-  { page: "prototypes/09-plp.html", name: "default" },
-  { page: "prototypes/10-pdp.html", name: "default" },
-  { page: "prototypes/11-checkout.html", name: "default" },
-  { page: "prototypes/02-dashboard.html", name: "default" },
 ];
 
 const ROLES = new Set([

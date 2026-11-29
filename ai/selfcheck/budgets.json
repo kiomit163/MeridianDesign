@@ -1,0 +1,11 @@
+{
+  "_readme": "R-18 设计侧性能预算（storefront/09 §五）。字节均为 brotli；移动/桌面分别评估。字段 p75 不在此执行器内，仍为未验证。",
+  "lcp": { "mobileBytes": 102400, "desktopBytes": 153600, "rasterFormats": ["avif", "webp"] },
+  "firstScreenImagesBytes": 256000,
+  "ownJsInitialBytes": 122880,
+  "ownJsPerRouteBytes": 174080,
+  "asyncThirdPartyBytes": 102400,
+  "syncThirdPartyBytes": 20480,
+  "fonts": { "maxFiles": 2, "totalBytes": 184320 },
+  "transferBytes": 1258291
+}

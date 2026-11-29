@@ -1,0 +1,114 @@
+# Still House · Design QA protocol (approved 2026-11-29)
+# Consumed by ai/selfcheck/showcase-static.mjs, showcase-visual.mjs,
+# runtime-a11y.mjs --profile showcase, and verify:showcase.
+
+version: 1
+root: showcase/dtc-storefront/still-house
+approved:
+  date: 2026-11-29
+  scope: win32 v3 + linux v2 (current); v1/v2/linux-v1 historical (10 pages x 3 viewports = 30 shots each)
+  manifests:
+    win32_v3: reports/refine-2026-11-29/baseline-sha256-v3.txt
+    linux_v2: reports/refine-2026-11-29/baseline-sha256-linux-v2.txt
+    win32_v2_historical: reports/refine-2026-11-29/baseline-sha256-v2.txt
+    linux_v1_historical: reports/refine-2026-11-29/baseline-sha256-linux-v1.txt
+    win32_v1_historical: reports/refine-2026-11-29/baseline-sha256-v1.txt
+  archived_v1: reports/refine-2026-11-29/screenshots/approved-v1
+  archived_linux_v1: reports/refine-2026-11-29/screenshots/approved-linux-v1
+  linux_note: generated in Docker Debian + Chromium 156; compare on first CI Ubuntu run
+
+static:
+  command: node ai/selfcheck/showcase-static.mjs --root showcase/dtc-storefront/still-house --json
+  include:
+    - "**/*.html"
+    - "assets/css/storefront.css"
+    - "assets/js/site.js"
+  exclude:
+    - "assets/vendor/**"
+    - "assets/css/brand-still-house.css"   # brand slot: raw colours allowed
+    - ".design-qa/**"
+    - "reports/**"
+  allow:
+    meta_theme_color: true                 # brand value; meta cannot use var()
+    brand_slot_raw_colours: true
+  dead_class_baseline: showcase/dtc-storefront/still-house/dead-classes-baseline.json
+  thresholds:
+    duplicate_ids: 0
+    broken_local_refs: 0
+    raw_colours: 0
+    undefined_tokens_without_fallback: 0
+    undefined_sf_classes: 0
+    illegal_inline_styles: 0
+    important: 0
+    untrusted_innerhtml: 0
+
+data:
+  command: node --test ai/selfcheck/showcase-data.test.mjs
+  sources:
+    - assets/js/site.js#CATALOG
+    - assets/js/site.js#deliveryPromise
+  invariants:
+    - html_price_equals_catalog
+    - market_switch_leaves_no_dollar_sign
+    - delivery_dates_not_in_past
+    - rating_equals_jsonld
+
+visual:
+  command_update: node ai/selfcheck/showcase-visual.mjs --update
+  command_check: node ai/selfcheck/showcase-visual.mjs --check
+  output: .design-qa
+  # Baselines are rasterised per OS (font hinting); first CI run records expected/linux.
+  viewports: [375, 768, 1440]
+  routes:
+    - index.html
+    - shop/index.html
+    - shop/tableware/index.html
+    - products/arden-carafe/index.html
+    - products/sable-mug/index.html
+    - search/index.html
+    - cart/index.html
+    - checkout/index.html
+    - journal/imperfect-glaze/index.html
+    - 404.html
+  masks:
+    - "[data-mask]"
+    - ".sf-delivery"
+    - "[data-delivery]"
+  cart_fixture: true                       # cart/checkout seeded with a fixed cart
+  threshold_ratio: 0.001                   # 0.1% changed pixels
+  tolerance_channel: 12
+
+runtime:
+  command: node ai/selfcheck/runtime-a11y.mjs --profile showcase
+  viewports: [320, 375, 768, 1024, 1440]
+  themes: [light]
+  routes:
+    - index.html
+    - shop/index.html
+    - shop/tableware/index.html
+    - products/arden-carafe/index.html
+    - products/sable-mug/index.html
+    - search/index.html
+    - cart/index.html
+    - checkout/index.html
+    - checkout/confirmation/index.html
+    - account/orders/sh-0951/index.html
+    - journal/imperfect-glaze/index.html
+    - 404.html
+  thresholds:
+    axe_serious_critical: 0
+    horizontal_overflow_px: 1
+    input_height_min: 44
+    input_font_size_min: 16
+
+behavior:
+  command: node ai/selfcheck/showcase-behavior.mjs
+  flows:
+    - search_combobox_keyboard
+    - pdp_variant_keyboard
+    - add_to_cart_receipt
+    - facet_count_and_empty_state
+    - cart_quantity_and_freeship
+    - checkout_errors_and_focus
+    - gallery_lightbox_keys
+    - mobile_nav_and_filter_drawer

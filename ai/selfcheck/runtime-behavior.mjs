@@ -304,139 +304,47 @@ try {
   })()`);
   check("toast 以 role=status + aria-atomic 播报", toast && toast.role === "status" && toast.atomic === "true", JSON.stringify(toast));
 
-  /* ---------- 原型：跳过导航 / 标题层级 / 键盘顺序 ---------- */
-  for (const page of ["prototypes/08-home.html", "prototypes/09-plp.html", "prototypes/10-pdp.html", "prototypes/11-checkout.html", "prototypes/02-dashboard.html", "prototypes/06-builder.html"]) {
-    await cdp.navigate(page);
-    await cdp.press("Tab");
-    const f = await active();
-    check(`${page} 跳过导航是首个焦点`, f.cls.includes("m-skip-link"), JSON.stringify(f));
-    await cdp.press("Enter");
-    const jump = await cdp.evaluate(`({ hash: location.hash, mainFocused: document.activeElement.id === "main" })`);
-    check(`${page} 跳转落到 #main`, jump.hash === "#main" && jump.mainFocused, JSON.stringify(jump));
-
-    const doc = await cdp.evaluate(`(() => {
-      const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
-        .filter(h => h.getClientRects().length && !h.closest('[aria-hidden=true]'));
-      return {
-        h1: heads.filter(h => h.tagName === 'H1').length,
-        mains: document.querySelectorAll('main').length,
-        levels: heads.map(h => +h.tagName[1]),
-        landmarks: ['header', 'main', 'footer'].filter(t => document.querySelector(t))
-      };
-    })()`);
-    check(`${page} 恰好一个 h1`, doc.h1 === 1, `h1=${doc.h1}`);
-    check(`${page} 标题层级不跳级`, doc.levels.length > 0 && doc.levels[0] === 1 && doc.levels.every((lv, i) => i === 0 || lv <= doc.levels[i - 1] + 1), JSON.stringify(doc.levels));
-    check(`${page} 地标齐全（header + main）`, doc.landmarks.includes("header") && doc.landmarks.includes("main"), JSON.stringify(doc.landmarks));
-
-    /* 顺序比对必须在固定滚动态下做：上一行的 Enter 会跳到 #main 并滚动页面，
-       而 .sf-header 是 sticky——滚动后它在文档坐标系里的位置持续漂移，
-       会与下方内容凑成"同排"，报出与阅读顺序无关的假违规（WCAG 2.4.3 不管粘性重排）。 */
-    await cdp.evaluate(`window.scrollTo(0, 0)`);
-    await cdp.evaluate(`new Promise(r => setTimeout(r, 120))`, true);
-    const order = await cdp.evaluate(`(() => {
-      const els = [...document.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
-        .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[inert]'))
-        .slice(0, 16);
-      return els.map(el => { const r = el.getBoundingClientRect(); return { t: Math.round(r.top + scrollY), l: Math.round(r.left), r: Math.round(r.right), n: el.tagName + '.' + String(el.className).slice(0, 16) }; });
-    })()`);
-    const rtled = await cdp.evaluate(`getComputedStyle(document.body).direction === 'rtl'`);
-    const bad = [];
-    for (let i = 1; i < order.length; i++) {
-      const a = order[i - 1], b = order[i];
-      const overlap = Math.min(a.r, b.r) - Math.max(a.l, b.l);
-      const narrower = Math.max(1, Math.min(a.r - a.l, b.r - b.l));
-      const sameColumn = overlap > narrower * 0.5;
-      const sameRow = Math.abs(b.t - a.t) <= 12;
-      if (sameColumn && b.t < a.t - 12) bad.push(`${a.n}(${a.t}) → ${b.n}(${b.t})`);
-      else if (!sameColumn && sameRow && (rtled ? b.l > a.l : b.l < a.l)) bad.push(`${a.n}.x${a.l} → ${b.n}.x${b.l}`);
-    }
-    check(`${page} 同列键盘顺序与视觉顺序一致`, bad.length === 0, bad.join(" | "));
-
-    /* 移动菜单：<1023 才有入口，用 320px 打开--验证与桌面抽屉同一套模态契约 */
-    const hasBurger = await cdp.evaluate(`!!document.querySelector('.sf-burger')`);
-    if (hasBurger) {
-      await cdp.viewport(320, 800);
-      await cdp.evaluate(`(() => { const b = document.querySelector('.sf-burger'); b.focus(); b.click(); })()`);
-      await cdp.evaluate(`new Promise(r => setTimeout(r, 80))`, true);
-      const nav = await cdp.evaluate(`(() => {
-        const n = document.querySelector('.sf-mobilenav');
-        return { open: n.classList.contains('is-open'), modal: n.getAttribute('aria-modal'), inside: n.contains(document.activeElement), visible: getComputedStyle(n).visibility };
-      })()`);
-      check(`${page} 移动菜单打开：焦点入内 + aria-modal + 可见`, nav.open && nav.modal === "true" && nav.inside && nav.visible === "visible", JSON.stringify(nav));
-      await cdp.press("Escape");
-      await cdp.evaluate(`new Promise(r => setTimeout(r, 380))`, true);
-      const navClosed = await cdp.evaluate(`(() => {
-        const n = document.querySelector('.sf-mobilenav');
-        return { open: n.classList.contains('is-open'), inert: n.inert === true, hidden: getComputedStyle(n).visibility === 'hidden', returned: document.activeElement === document.querySelector('.sf-burger') };
-      })()`);
-      check(`${page} 移动菜单 Esc 关闭：退出可访问树并归还焦点`, !navClosed.open && navClosed.inert && navClosed.hidden && navClosed.returned, JSON.stringify(navClosed));
-      await cdp.viewport(null);
-    }
+  /* 状态契约 A：mutation 六态可执行（pending 自动确认，live region 同步） */
+  const stateDemo = async (state) => cdp.evaluate(`(() => {
+    document.querySelector('[data-state-demo] [data-set-state="${state}"]').click();
+    const box = document.querySelector('[data-state-demo]');
+    return { state: box.getAttribute('data-state'), text: box.querySelector('[role=status]').textContent, disabled: [...box.querySelectorAll('[data-set-state]')].map(b => b.disabled) };
+  })()`);
+  const optimistic = await stateDemo("optimistic");
+  check("mutation demo：optimistic 写入 data-state 并播报", optimistic.state === "optimistic" && /本地已先行/.test(optimistic.text), JSON.stringify(optimistic));
+  const pending = await stateDemo("pending");
+  check("mutation demo：pending 禁用重复提交", pending.state === "pending" && pending.disabled.every(Boolean), JSON.stringify(pending.disabled));
+  await cdp.evaluate(`new Promise(r => setTimeout(r, 800))`, true);
+  const confirmed = await cdp.evaluate(`(() => {
+    const box = document.querySelector('[data-state-demo]');
+    return { state: box.getAttribute('data-state'), text: box.querySelector('[role=status]').textContent, disabled: [...box.querySelectorAll('[data-set-state]')].some(b => b.disabled) };
+  })()`);
+  check("mutation demo：pending → confirmed 且恢复提交", confirmed.state === "confirmed" && /服务端已确认/.test(confirmed.text) && !confirmed.disabled, JSON.stringify(confirmed));
+  for (const s of ["idle", "failed", "rolledback"]) {
+    const r = await stateDemo(s);
+    check(`mutation demo：${s} 可到达`, r.state === s && r.text.indexOf(s) === 0, JSON.stringify(r));
   }
 
-  /* ---------- Sidebar v2 图标轨：接线不是字符串，而是真实计算样式 ---------- */
-  await cdp.navigate("prototypes/02-dashboard.html");
-  const railIdle = await cdp.evaluate(`(() => {
-    const nav = document.querySelector('.ad-sidenav');
-    const btn = document.querySelector('[data-side-rail]');
-    return { w: parseFloat(getComputedStyle(nav).width), pressed: btn.getAttribute('aria-pressed'), stored: localStorage.getItem('meridian.side-rail') };
+  /* permission / AI 状态消费者 */
+  const groupState = (kind, state) => cdp.evaluate(`(() => {
+    const box = document.querySelector('[data-state-demo][data-state-kind="${kind}"]');
+    box.querySelector('[data-set-state="${state}"]').click();
+    return { state: box.getAttribute('data-state'), text: box.querySelector('[role=status]').textContent };
   })()`);
-  check("侧栏 ≥1024 默认展开 240px（静态标记即展开态）", railIdle.w === 240 && railIdle.pressed === "false" && railIdle.stored === null, JSON.stringify(railIdle));
+  const noAccess = await groupState("permission", "no-access");
+  check("permission demo：no-access 不是空态文案", noAccess.state === "no-access" && /无权限访问/.test(noAccess.text), JSON.stringify(noAccess));
+  const aiFail = await groupState("ai", "failed");
+  check("AI demo：失败态区分配额/超时/限流（不是笼统成功）", aiFail.state === "failed" && /区分配额/.test(aiFail.text), JSON.stringify(aiFail));
 
-  await cdp.evaluate(`document.querySelector('[data-side-rail]').click()`);
-  const railOn = await cdp.evaluate(`(() => {
-    const rails = [...document.querySelectorAll('.ad-sidenav')];
-    const label = document.querySelector('.ad-sidenav .ad-navlink__label');
-    const cs = getComputedStyle(label);
-    return {
-      w: parseFloat(getComputedStyle(rails[0]).width), pressed: document.querySelector('[data-side-rail]').getAttribute('aria-pressed'),
-      stored: localStorage.getItem('meridian.side-rail'), railed: rails.filter(n => n.classList.contains('is-rail')).length, total: rails.length,
-      labelW: parseFloat(cs.width), labelDisplay: cs.display, labelOverflow: cs.overflow
-    };
-  })()`);
-  check("点击图标轨：64px + aria-pressed=true + 全部侧栏同步", railOn.w === 64 && railOn.pressed === "true" && railOn.railed === railOn.total, JSON.stringify(railOn));
-  check("图标轨里的标签是 sr-clip（可读不可见），不是 display:none", railOn.labelDisplay !== "none" && railOn.labelW === 1 && railOn.labelOverflow === "hidden", JSON.stringify({ display: railOn.labelDisplay, width: railOn.labelW, overflow: railOn.labelOverflow }));
-  check("图标轨状态写入 localStorage", railOn.stored === "1", String(railOn.stored));
+  /* 主题切换不改变槽位与状态语义 */
+  const slotCount = () => cdp.evaluate(`({ slots: document.querySelectorAll('[data-slot]').length, state: document.querySelector('[data-state-demo]').getAttribute('data-state') })`);
+  const lightSlots = await slotCount();
+  await cdp.evaluate(`MeridianBehavior.theme.set('dark')`);
+  await cdp.evaluate(`new Promise(r => setTimeout(r, 100))`, true);
+  const darkSlots = await slotCount();
+  await cdp.evaluate(`MeridianBehavior.theme.set('light')`);
+  check("主题切换不改变 data-slot 数量与状态语义", lightSlots.slots === darkSlots.slots && lightSlots.state === darkSlots.state, JSON.stringify({ lightSlots, darkSlots }));
 
-  await cdp.navigate("prototypes/02-dashboard.html");
-  const railReload = await cdp.evaluate(`(() => { const nav = document.querySelector('.ad-sidenav'); return { w: parseFloat(getComputedStyle(nav).width), railed: nav.classList.contains('is-rail') }; })()`);
-  check("刷新后恢复收成 64px（持久化真实生效）", railReload.w === 64 && railReload.railed, JSON.stringify(railReload));
-
-  await cdp.evaluate(`document.querySelector('[data-side-rail]').click()`);
-  const railOff = await cdp.evaluate(`(() => {
-    const nav = document.querySelector('.ad-sidenav');
-    return { w: parseFloat(getComputedStyle(nav).width), pressed: document.querySelector('[data-side-rail]').getAttribute('aria-pressed'), stored: localStorage.getItem('meridian.side-rail') };
-  })()`);
-  check("再点一次回到 240px 并写回 0", railOff.w === 240 && railOff.pressed === "false" && railOff.stored === "0", JSON.stringify(railOff));
-
-  await cdp.viewport(900, 900);
-  const railNarrow = await cdp.evaluate(`(() => {
-    const rails = [...document.querySelectorAll('.ad-sidenav')];
-    const label = document.querySelector('.ad-sidenav .ad-navlink__label');
-    return { widths: rails.map(n => parseFloat(getComputedStyle(n).width)), labelW: parseFloat(getComputedStyle(label).width) };
-  })()`);
-  check("≤1023 视口强制 56px 图标栏（与手动 64px 轨区分）", railNarrow.widths.every(w => w === 56), JSON.stringify(railNarrow.widths));
-  check("56px 栏里的标签同样仅视觉隐藏", railNarrow.labelW === 1, String(railNarrow.labelW));
-  await cdp.viewport(null);
-  await cdp.evaluate(`localStorage.removeItem("meridian.side-rail")`);
-
-  /* ---------- 06 构建器窄屏：图标轨不得漏出子导航；动作组换行而非逐字压缩 ---------- */
-  await cdp.navigate("prototypes/06-builder.html");
-  await cdp.viewport(375, 800);
-  const builderNarrow = await cdp.evaluate(`(() => {
-    const bar = document.querySelector('.ad-builder__bar');
-    const sub = document.querySelector('.ad-sidenav .ad-subnav.is-open');
-    return {
-      barH: Math.round(bar.getBoundingClientRect().height),
-      btnH: [...bar.querySelectorAll('.m-btn')].map(b => Math.round(b.getBoundingClientRect().height)),
-      subnav: sub ? getComputedStyle(sub).display : "absent",
-      overflow: document.documentElement.scrollWidth - innerWidth
-    };
-  })()`);
-  check("06 · 375px 动作组整体换行，中文标签不竖排", builderNarrow.barH > 44 && builderNarrow.btnH.every(h => h <= 36), JSON.stringify({ barH: builderNarrow.barH, btnH: builderNarrow.btnH }));
-  check("06 · 375px 图标轨隐藏展开态子导航（.is-open 不得凭特异性漏出）", builderNarrow.subnav === "none", builderNarrow.subnav);
-  check("06 · 375px 工具条换行后页面无横向溢出", builderNarrow.overflow <= 0, String(builderNarrow.overflow));
-  await cdp.viewport(null);
 } finally {
   await cdp.close();
 }

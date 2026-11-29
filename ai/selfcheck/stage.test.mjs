@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 const css = readFileSync("ai/tokens.css", "utf8");
 const block = (sel) => {
@@ -44,13 +44,4 @@ test("入口文档都提到舞台类", () => {
   assert.match(readFileSync("ai/AGENTS.md", "utf8"), /`\.stage-admin` 必写/);
   const prompts = readFileSync("ai/prompts.md", "utf8");
   assert.equal((prompts.match(/\.stage-admin/g) ?? []).length >= 3, true);
-});
-test("原型必须加载对应的组合层（site.css / admin.css）", () => {
-  for (const f of readdirSync("prototypes").filter((n) => n.endsWith(".html"))) {
-    const src = readFileSync(`prototypes/${f}`, "utf8");
-    assert.match(src, /tokens\.css/, `${f} 缺 tokens.css`);
-    assert.match(src, /meridian-ui\.css/, `${f} 缺 meridian-ui.css`);
-    if (/<body class="stage-storefront/.test(src)) assert.match(src, /site\.css/, `${f} 缺 site.css`);
-    else assert.match(src, /admin\.css/, `${f} 缺 admin.css`);
-  }
 });
