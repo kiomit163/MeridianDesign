@@ -73,7 +73,9 @@ function normalize(nodes, all = nodes) {
     if (n.ignored) continue;
     const role = n.role && n.role.value;
     if (!ROLES.has(role)) continue;
-    const name = String((n.name && n.name.value) || "").replace(/\s+/g, " ").trim();
+    let name = String((n.name && n.name.value) || "").replace(/\s+/g, " ").trim();
+    // 浏览器内置控件的可读名随 UI 语言变化（如日期选择器）；它不是应用文案，按语义归一化。
+    if (role === "button" && /(?:date picker|日期选择器)/i.test(name)) name = "date picker button";
     const landmark = ["banner", "main", "contentinfo", "navigation", "region", "form", "search", "dialog"].includes(role);
     const live = role === "status" || role === "alert";
     const node = { role, name };

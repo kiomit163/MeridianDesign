@@ -272,5 +272,7 @@ const report = {
   results,
 };
 writeFileSync(join(dirs.reports, `visual-${PLATFORM}-${new Date().toISOString().slice(0, 10)}.json`), JSON.stringify(report, null, 2));
-console.log(`visual ${MODE}: ${results.length} shots, ${report.failed} failing`);
-process.exit(failed ? 1 : 0);
+const reportOnly = process.env.SHOWCASE_VISUAL_REPORT_ONLY === "1";
+console.log(`visual ${MODE}: ${results.length} shots, ${report.failed} failing${reportOnly ? " (report-only)" : ""}`);
+if (reportOnly) console.log("CI report-only: diffs uploaded as artifacts; the signed local baseline remains the gate.");
+process.exit(failed && !reportOnly ? 1 : 0);

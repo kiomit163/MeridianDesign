@@ -1894,7 +1894,7 @@
     },
     {
       "role": "button",
-      "name": "显示日期选择器 显示日期选择器"
+      "name": "date picker button"
     },
     {
       "role": "textbox",
