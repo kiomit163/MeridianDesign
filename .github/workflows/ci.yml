@@ -18,6 +18,7 @@ jobs:
         run: npm run verify
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          CHROME_NO_SANDBOX: "1"
   showcase:
     runs-on: ubuntu-latest
     steps:
@@ -33,6 +34,7 @@ jobs:
         run: npm run verify:showcase
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          CHROME_NO_SANDBOX: "1"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
