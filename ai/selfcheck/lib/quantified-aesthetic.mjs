@@ -41,7 +41,9 @@ function pageRules({ route, vp }) {
   // 准则 1：首屏字阶对比比
   const h1 = document.querySelector('main h1, .sf-hero__title, [data-role="primary-headline"]');
   const bodySample = document.querySelector("main p, .sf-body, body");
-  if (isVisible(h1) && isVisible(bodySample) && route.archetype !== "checkout") {
+  if (route.archetype === "admin") {
+    notes.push("[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2");
+  } else if (isVisible(h1) && isVisible(bodySample) && route.archetype !== "checkout") {
     const h1Size = parseFloat(window.getComputedStyle(h1).fontSize);
     const bodySize = parseFloat(window.getComputedStyle(bodySample).fontSize) || 16;
     const scaleRatio = h1Size / bodySize;
@@ -59,7 +61,9 @@ function pageRules({ route, vp }) {
   if (isVisible(h1)) {
     const h1Style = window.getComputedStyle(h1);
     const lineHeightRatio = parseFloat(h1Style.lineHeight) / parseFloat(h1Style.fontSize);
-    if (lineHeightRatio > 1.28) {
+    if (route.archetype === "admin") {
+      notes.push("[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2");
+    } else if (lineHeightRatio > 1.28) {
       violations.push(`[Rule-2 DisplayLeading] 主标题行高过松散 (${lineHeightRatio.toFixed(2)} > 1.28)，破坏编辑化紧凑张力`);
     }
     if (h1Style.textWrap && h1Style.textWrap !== "balance" && h1Style.textWrapStyle !== "balance") {
@@ -104,33 +108,41 @@ function pageRules({ route, vp }) {
   }
 
   // 准则 3：主 CTA 近黑高对比
-  const primaryCtas = Array.from(
-    document.querySelectorAll('.sf-btn--primary, [data-cta="primary"], button[type="submit"].sf-btn, .sf-buybox__submit, .m-btn--cta, .m-btn--primary')
-  ).filter(isVisible);
-  for (const cta of primaryCtas) {
-    const bg = parseRgba(window.getComputedStyle(cta).backgroundColor);
-    const lum = getLuminance(bg);
-    const isHighContrastDark = bg.a >= 0.9 && lum <= 0.12;
-    const isHighContrastLightOnDark = bg.a >= 0.9 && lum >= 0.85;
-    if (!isHighContrastDark && !isHighContrastLightOnDark) {
-      violations.push(`[Rule-3 PrimaryCTA] 主转化 CTA (${cta.textContent?.trim().slice(0, 20)}) 违反近黑高对比纪律: background=${window.getComputedStyle(cta).backgroundColor}, luminance=${lum.toFixed(3)}`);
+  if (route.archetype === "admin") {
+    notes.push("[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2");
+  } else {
+    const primaryCtas = Array.from(
+      document.querySelectorAll('.sf-btn--primary, [data-cta="primary"], button[type="submit"].sf-btn, .sf-buybox__submit, .m-btn--cta, .m-btn--primary')
+    ).filter(isVisible);
+    for (const cta of primaryCtas) {
+      const bg = parseRgba(window.getComputedStyle(cta).backgroundColor);
+      const lum = getLuminance(bg);
+      const isHighContrastDark = bg.a >= 0.9 && lum <= 0.12;
+      const isHighContrastLightOnDark = bg.a >= 0.9 && lum >= 0.85;
+      if (!isHighContrastDark && !isHighContrastLightOnDark) {
+        violations.push(`[Rule-3 PrimaryCTA] 主转化 CTA (${cta.textContent?.trim().slice(0, 20)}) 违反近黑高对比纪律: background=${window.getComputedStyle(cta).backgroundColor}, luminance=${lum.toFixed(3)}`);
+      }
     }
   }
 
   // 准则 4：第二真实区块宏观留白；<2 区块显式 n/a
-  const sections = Array.from(document.querySelectorAll(".sf-section, [data-section]")).filter(isVisible);
-  if (sections.length < 2) {
-    notes.push(`[Rule-4 MacroSpace] n/a — 真实区块 ${sections.length} < 2`);
+  if (route.archetype === "admin") {
+    notes.push("[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2");
   } else {
-    const sStyle = window.getComputedStyle(sections[1]);
-    const macroSpace = Math.max(
-      parseFloat(sStyle.paddingTop) || 0,
-      parseFloat(sStyle.marginTop) || 0,
-      parseFloat(sStyle.paddingBottom) || 0
-    );
-    const minMacro = isDesktop ? 72 : 44;
-    if (macroSpace < minMacro) {
-      violations.push(`[Rule-4 MacroSpace] Section 级宏观垂直留白不足: ${macroSpace}px < ${minMacro}px (${isDesktop ? "Desktop" : "Mobile"})`);
+    const sections = Array.from(document.querySelectorAll(".sf-section, [data-section]")).filter(isVisible);
+    if (sections.length < 2) {
+      notes.push(`[Rule-4 MacroSpace] n/a — 真实区块 ${sections.length} < 2`);
+    } else {
+      const sStyle = window.getComputedStyle(sections[1]);
+      const macroSpace = Math.max(
+        parseFloat(sStyle.paddingTop) || 0,
+        parseFloat(sStyle.marginTop) || 0,
+        parseFloat(sStyle.paddingBottom) || 0
+      );
+      const minMacro = isDesktop ? 72 : 44;
+      if (macroSpace < minMacro) {
+        violations.push(`[Rule-4 MacroSpace] Section 级宏观垂直留白不足: ${macroSpace}px < ${minMacro}px (${isDesktop ? "Desktop" : "Mobile"})`);
+      }
     }
   }
 
@@ -224,7 +236,7 @@ function displayRules({ route }) {
     const rect = el.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0;
   };
-  const allow = (el) => el.tagName === "H1" || el.closest("h1") !== null || el.matches("a.sf-brand") || el.closest("blockquote") !== null;
+  const allow = (el) => el.tagName === "H1" || el.closest("h1") !== null || el.matches("a.sf-brand") || el.closest("blockquote") !== null || el.matches(".ad-storebtn__mark, .ad-login__brand");
   let h2Used = 0;
   for (const el of document.querySelectorAll("h1,h2,h3,p,span,a,button,th")) {
     if (!isVisible(el)) continue;

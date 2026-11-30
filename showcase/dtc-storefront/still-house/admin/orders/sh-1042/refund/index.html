@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="stage-admin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still House Admin — Refund #SH-1042</title>
+<link rel="stylesheet" href="../../../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/tokens.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/brand-tokens.css">
+<link rel="stylesheet" href="../../../../assets/css/brand-still-house.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/meridian-ui.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/admin.css">
+<script src="../../../../assets/js/admin.js" defer></script>
+</head>
+<body class="m-shell">
+<a class="m-skip" href="#main">Skip to content</a>
+<aside class="ad-sidenav m-shell__sidenav" aria-label="Admin navigation">
+<div class="ad-side__store">
+<div class="ad-storebtn">
+<span class="ad-storebtn__mark" aria-hidden="true">S</span>
+<span class="ad-storebtn__meta"><b>Still House</b><span>web · single store</span></span>
+</div>
+</div>
+<nav class="ad-nav m-sidenav" aria-label="Main">
+<a class="ad-navlink" href="../../../../admin/index.html" title="Home"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ad-navlink__label">Home</span></a>
+<a class="ad-navlink is-active" aria-current="page" href="../../../../admin/orders/index.html" title="Orders"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Orders</span></a>
+<a class="ad-navlink" href="../../../../admin/products/index.html" title="Products"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Products</span></a>
+<a class="ad-navlink" href="../../../../admin/inventory/index.html" title="Inventory"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Inventory</span></a>
+<a class="ad-navlink" href="../../../../admin/collections/index.html" title="Collections"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Collections</span></a>
+<a class="ad-navlink" href="../../../../admin/customers/index.html" title="Customers"><span class="ad-navlink__label">Customers</span></a>
+<a class="ad-navlink" href="../../../../admin/content/pages/index.html" title="Content"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Content</span></a>
+<a class="ad-navlink" href="../../../../admin/files/index.html" title="Files"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Files</span></a>
+<a class="ad-navlink" href="../../../../admin/reports/index.html" title="Reports"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Reports</span></a>
+<a class="ad-navlink" href="../../../../admin/analytics/index.html" title="Analytics"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Analytics</span></a>
+<a class="ad-navlink" href="../../../../admin/compliance/index.html" title="Compliance"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg><span class="ad-navlink__label">Compliance</span></a>
+<a class="ad-navlink" href="../../../../admin/automation/index.html" title="Automation"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="ad-navlink__label">Automation</span></a>
+<a class="ad-navlink" href="../../../../admin/settings/index.html" title="Settings"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Settings</span></a>
+</nav>
+</aside>
+<div class="m-shell__body">
+<header class="m-topbar ad-topbar">
+<div class="m-topbar__brand">Still House<span class="m-topbar__page">/ Refund #SH-1042</span></div>
+<button type="button" class="ad-topbar__search" data-modal-open="palette" aria-label="Search commands ⌘K">
+<svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.4-4.4"/></svg>
+<span class="lbl">Search commands</span>
+<span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+</button>
+<div class="m-topbar__actions">
+<button type="button" class="m-btn m-btn--ghost m-btn--sm">Sign out</button>
+</div>
+</header>
+<main id="main" class="m-shell__main m-container">
+<div class="ad-stack">
+  <header class="m-pagehead ad-pagehead">
+    <div>
+      <div><a class="m-btn m-btn--tertiary m-btn--sm" href="../index.html"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Order #SH-1042</a></div>
+      <h1>Refund</h1>
+      <div class="ad-pagehead__meta"><span class="sub">Paid $111.92 · Visa •••• 4242 · captured September 16, 2026</span></div>
+    </div>
+  </header>
+
+  <div class="ad-detail">
+    <div class="ad-detail__main">
+      <section class="m-card">
+        <div class="m-card__header">Items to refund</div>
+        <div class="m-card__body">
+          <form id="refund-form">
+            <div class="ad-lineitem">
+              <img src="../../../../assets/img/sh-prod-mug-01-400.jpg" width="48" height="60" alt="Sable Stoneware Mug" data-provenance="photograph">
+              <div class="n"><span class="cell-main">Sable Stoneware Mug</span><span class="cell-sub">Chalk · Qty 1 · $28.00</span></div>
+              <label class="m-field"><span class="m-field__label">Refund amount</span>
+                <input class="m-input" name="amount-mug" inputmode="decimal" value="$28.00" required>
+              </label>
+            </div>
+            <div class="ad-lineitem">
+              <img src="../../../../assets/img/sh-pdp-arden-01-400.jpg" width="48" height="60" alt="Arden Carafe" data-provenance="photograph">
+              <div class="n"><span class="cell-main">Arden Carafe</span><span class="cell-sub">Clear · Qty 1 · $68.00 · keep</span></div>
+              <label class="m-field"><span class="m-field__label">Refund amount</span>
+                <input class="m-input" name="amount-carafe" inputmode="decimal" value="$0.00">
+              </label>
+            </div>
+            <label class="m-field"><span class="m-field__label">Reason</span>
+              <span class="m-select-wrap">
+                <select class="m-input" aria-label="Refund reason">
+                  <option>Customer request</option>
+                  <option>Damaged in transit</option>
+                  <option>Wrong item sent</option>
+                </select>
+                <svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </label>
+            <fieldset class="m-field">
+              <legend class="m-field__label">Refund to</legend>
+              <label class="m-check"><input type="radio" name="method" value="original" checked><span class="box" aria-hidden="true"></span><span>Original payment (Visa •••• 4242)</span></label>
+              <label class="m-check"><input type="radio" name="method" value="credit"><span class="box" aria-hidden="true"></span><span>Store credit</span></label>
+            </fieldset>
+            <div class="m-savebar">
+              <span class="msg">Refund $28.00 to Visa •••• 4242</span>
+              <div class="m-row">
+                <button class="m-btn m-btn--secondary" type="button">Cancel</button>
+                <button class="m-btn m-btn--secondary" type="submit">Review refund</button>
+                <button class="m-btn m-btn--destructive" type="button" data-modal-open="refund-confirm">Refund $28.00</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+    <div class="ad-detail__aside">
+      <section class="m-card">
+        <div class="m-card__header">Original payment</div>
+        <div class="m-card__body">
+          <div class="ad-summary-line"><span>Subtotal</span><span class="v">$96.00</span></div>
+          <div class="ad-summary-line"><span>Shipping</span><span class="v">$8.00</span></div>
+          <div class="ad-summary-line"><span>Tax</span><span class="v">$7.92</span></div>
+          <div class="ad-summary-line ad-summary-total"><span>Paid</span><span class="v">$111.92</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<dialog class="m-modal" id="refund-confirm" aria-labelledby="refund-confirm-title">
+  <div class="m-modal__header"><span id="refund-confirm-title">Refund $28.00 to Visa •••• 4242?</span>
+    <button class="m-tool m-tool--square" type="button" data-modal-close aria-label="Close"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="m-modal__body">
+    <p class="ad-meta">The card is credited within 5–10 business days. This cannot be undone.</p>
+    <div class="m-row">
+      <button class="m-btn m-btn--secondary" type="button" data-modal-close>Keep the payment</button>
+      <button class="m-btn m-btn--destructive" type="button" data-modal-close>Refund $28.00</button>
+    </div>
+  </div>
+</dialog>
+</main>
+</div>
+<dialog id="palette" class="m-modal" aria-label="Search commands">
+<div class="m-modal__header">Search commands<button type="button" class="m-tool m-tool--square" data-modal-close aria-label="Close"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="m-modal__body">
+<label class="m-field"><span class="m-field__label">Search commands</span><input class="m-input" id="palette-input" type="text" autocomplete="off"></label>
+<ul>
+<li><a class="ad-navlink" href="../../../../admin/orders/index.html" title="Open orders"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Open orders</span></a></li>
+<li><a class="ad-navlink" href="../../../../admin/products/index.html" title="Open products"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Open products</span></a></li>
+<li><a class="ad-navlink" href="../../../../admin/inventory/index.html" title="Open inventory"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Open inventory</span></a></li>
+</ul>
+</div>
+</dialog>
+</body>
+</html>

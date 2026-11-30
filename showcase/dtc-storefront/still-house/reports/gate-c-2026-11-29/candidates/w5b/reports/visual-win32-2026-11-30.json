@@ -1,0 +1,425 @@
+{
+  "mode": "update",
+  "root": "D:\\AiCode\\Meridian Design\\showcase\\dtc-storefront\\still-house",
+  "threshold": 0.001,
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "pages": 8,
+  "shots": 24,
+  "failed": 0,
+  "quantified_failures": 0,
+  "quantified_notes": 24,
+  "results": [
+    {
+      "page": "admin/automation/index.html",
+      "width": 375,
+      "name": "admin-automation--375.png",
+      "width_px": 375,
+      "height_px": 1107,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/automation/index.html",
+      "width": 768,
+      "name": "admin-automation--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/automation/index.html",
+      "width": 1440,
+      "name": "admin-automation--1440.png",
+      "width_px": 1440,
+      "height_px": 907,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/i18n/index.html",
+      "width": 375,
+      "name": "admin-i18n--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/i18n/index.html",
+      "width": 768,
+      "name": "admin-i18n--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/i18n/index.html",
+      "width": 1440,
+      "name": "admin-i18n--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/checkout/index.html",
+      "width": 375,
+      "name": "admin-settings-checkout--375.png",
+      "width_px": 375,
+      "height_px": 1010,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/checkout/index.html",
+      "width": 768,
+      "name": "admin-settings-checkout--768.png",
+      "width_px": 768,
+      "height_px": 950,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/checkout/index.html",
+      "width": 1440,
+      "name": "admin-settings-checkout--1440.png",
+      "width_px": 1440,
+      "height_px": 974,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/access/index.html",
+      "width": 375,
+      "name": "admin-settings-access--375.png",
+      "width_px": 375,
+      "height_px": 1092,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/access/index.html",
+      "width": 768,
+      "name": "admin-settings-access--768.png",
+      "width_px": 768,
+      "height_px": 930,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/access/index.html",
+      "width": 1440,
+      "name": "admin-settings-access--1440.png",
+      "width_px": 1440,
+      "height_px": 954,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/import-export/index.html",
+      "width": 375,
+      "name": "admin-settings-import-export--375.png",
+      "width_px": 375,
+      "height_px": 1149,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/import-export/index.html",
+      "width": 768,
+      "name": "admin-settings-import-export--768.png",
+      "width_px": 768,
+      "height_px": 983,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/settings/import-export/index.html",
+      "width": 1440,
+      "name": "admin-settings-import-export--1440.png",
+      "width_px": 1440,
+      "height_px": 1007,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/jobs/index.html",
+      "width": 375,
+      "name": "admin-jobs--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/jobs/index.html",
+      "width": 768,
+      "name": "admin-jobs--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/jobs/index.html",
+      "width": 1440,
+      "name": "admin-jobs--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/onboarding/index.html",
+      "width": 375,
+      "name": "admin-onboarding--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/onboarding/index.html",
+      "width": 768,
+      "name": "admin-onboarding--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/onboarding/index.html",
+      "width": 1440,
+      "name": "admin-onboarding--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/commands/index.html",
+      "width": 375,
+      "name": "admin-commands--375.png",
+      "width_px": 375,
+      "height_px": 1072,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/commands/index.html",
+      "width": 768,
+      "name": "admin-commands--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/commands/index.html",
+      "width": 1440,
+      "name": "admin-commands--1440.png",
+      "width_px": 1440,
+      "height_px": 902,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" class="stage-admin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still House Admin — Orders</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/vendor/meridian/tokens.css">
+<link rel="stylesheet" href="../../assets/vendor/meridian/brand-tokens.css">
+<link rel="stylesheet" href="../../assets/css/brand-still-house.css">
+<link rel="stylesheet" href="../../assets/vendor/meridian/meridian-ui.css">
+<link rel="stylesheet" href="../../assets/vendor/meridian/admin.css">
+<script src="../../assets/js/admin.js" defer></script>
+</head>
+<body class="m-shell">
+<a class="m-skip" href="#main">Skip to content</a>
+<aside class="ad-sidenav m-shell__sidenav" aria-label="Admin navigation">
+<div class="ad-side__store">
+<div class="ad-storebtn">
+<span class="ad-storebtn__mark" aria-hidden="true">S</span>
+<span class="ad-storebtn__meta"><b>Still House</b><span>web · single store</span></span>
+</div>
+</div>
+<nav class="ad-nav m-sidenav" aria-label="Main">
+<a class="ad-navlink" href="../../admin/index.html" title="Home"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ad-navlink__label">Home</span></a>
+<a class="ad-navlink is-active" aria-current="page" href="../../admin/orders/index.html" title="Orders"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Orders</span></a>
+<a class="ad-navlink" href="../../admin/products/index.html" title="Products"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Products</span></a>
+<a class="ad-navlink" href="../../admin/inventory/index.html" title="Inventory"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Inventory</span></a>
+<a class="ad-navlink" href="../../admin/collections/index.html" title="Collections"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Collections</span></a>
+<a class="ad-navlink" href="../../admin/customers/index.html" title="Customers"><span class="ad-navlink__label">Customers</span></a>
+<a class="ad-navlink" href="../../admin/content/pages/index.html" title="Content"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Content</span></a>
+<a class="ad-navlink" href="../../admin/files/index.html" title="Files"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Files</span></a>
+<a class="ad-navlink" href="../../admin/reports/index.html" title="Reports"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Reports</span></a>
+<a class="ad-navlink" href="../../admin/analytics/index.html" title="Analytics"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Analytics</span></a>
+<a class="ad-navlink" href="../../admin/compliance/index.html" title="Compliance"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg><span class="ad-navlink__label">Compliance</span></a>
+<a class="ad-navlink" href="../../admin/automation/index.html" title="Automation"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="ad-navlink__label">Automation</span></a>
+<a class="ad-navlink" href="../../admin/settings/index.html" title="Settings"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Settings</span></a>
+</nav>
+</aside>
+<div class="m-shell__body">
+<header class="m-topbar ad-topbar">
+<div class="m-topbar__brand">Still House<span class="m-topbar__page">/ Orders</span></div>
+<button type="button" class="ad-topbar__search" data-modal-open="palette" aria-label="Search commands ⌘K">
+<svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.4-4.4"/></svg>
+<span class="lbl">Search commands</span>
+<span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+</button>
+<div class="m-topbar__actions">
+<button type="button" class="m-btn m-btn--ghost m-btn--sm">Sign out</button>
+</div>
+</header>
+<main id="main" class="m-shell__main m-container">
+<div class="ad-stack">
+  <header class="m-pagehead ad-pagehead">
+    <div>
+      <nav class="m-crumbs" aria-label="Breadcrumb"><a href="../../admin/index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Orders</span></nav>
+      <h1>Orders</h1>
+      <div class="ad-pagehead__meta"><span class="sub">128 orders · 7 unfulfilled</span></div>
+    </div>
+    <div class="m-row">
+      <button class="m-btn m-btn--secondary" type="button">Export CSV</button>
+    </div>
+  </header>
+
+  <div data-state="default">
+    <div class="ad-stack">
+      <div class="m-row" role="tablist" aria-label="Order views">
+        <button type="button" class="m-tool m-tool--chip" role="tab" aria-selected="true">All <span class="ad-meta">·&nbsp;128</span></button>
+        <button type="button" class="m-tool m-tool--chip" role="tab" aria-selected="false">Unfulfilled <span class="ad-meta">·&nbsp;7</span></button>
+        <button type="button" class="m-tool m-tool--chip" role="tab" aria-selected="false">Unpaid <span class="ad-meta">·&nbsp;2</span></button>
+        <button type="button" class="m-tool m-tool--chip" role="tab" aria-selected="false">Open returns <span class="ad-meta">·&nbsp;1</span></button>
+        <button type="button" class="m-tool m-tool--chip" role="tab" aria-selected="false">Archived <span class="ad-meta">·&nbsp;0</span></button>
+      </div>
+
+      <div class="ad-toolrow">
+        <label class="m-search">
+          <svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input class="m-input" type="search" placeholder="Search orders" aria-label="Search orders">
+        </label>
+        <div class="ad-filters" role="group" aria-label="Filters">
+          <button type="button" class="m-tool m-tool--chip" aria-pressed="false">Payment: Paid</button>
+          <button type="button" class="m-tool m-tool--chip" aria-pressed="false">Fulfillment: Unfulfilled</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="m-select-wrap">
+          <select class="m-input" aria-label="Sort orders">
+            <option>Newest first</option>
+            <option>Oldest first</option>
+            <option>Total, high to low</option>
+          </select>
+          <svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+
+      <div class="m-bulkbar ad-bulkbar" hidden>
+        <span><span data-bulk-count>0</span> selected</span>
+        <button class="m-btn m-btn--secondary m-btn--sm" type="button">Fulfill</button>
+        <button class="m-btn m-btn--secondary m-btn--sm" type="button">Print</button>
+        <button class="m-btn m-btn--secondary m-btn--sm" type="button">Archive</button>
+      </div>
+
+      <section class="m-card ad-tablecard">
+        <div class="m-table-wrap" tabindex="0" role="region" aria-label="Orders">
+          <table class="m-table">
+            <thead>
+              <tr>
+                <th scope="col"><label class="m-check"><input type="checkbox" aria-label="Select all orders"><span class="box" aria-hidden="true"></span></label></th>
+                <th scope="col" aria-sort="none"><button class="m-btn m-btn--tertiary" type="button">Order</button></th>
+                <th scope="col" aria-sort="none"><button class="m-btn m-btn--tertiary" type="button">Date</button></th>
+                <th scope="col">Customer</th>
+                <th scope="col" aria-sort="none" class="num"><button class="m-btn m-btn--tertiary" type="button">Total</button></th>
+                <th scope="col">Payment</th>
+                <th scope="col">Fulfillment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><label class="m-check"><input type="checkbox" aria-label="Select order SH-1042"><span class="box" aria-hidden="true"></span></label></td>
+                <td class="cell-main"><a href="sh-1042/index.html">#SH-1042</a></td>
+                <td>September 16, 2026</td>
+                <td>Jane Fransson</td>
+                <td class="num">$111.92</td>
+                <td>Paid</td>
+                <td><span class="m-badge m-badge--tint m-badge--warning">Packed</span></td>
+              </tr>
+              <tr>
+                <td><label class="m-check"><input type="checkbox" aria-label="Select order SH-0987"><span class="box" aria-hidden="true"></span></label></td>
+                <td class="cell-main">#SH-0987</td>
+                <td>July 2, 2026</td>
+                <td>Jane Fransson</td>
+                <td class="num">$129.90</td>
+                <td>Paid</td>
+                <td><span class="m-badge m-badge--tint m-badge--neutral">Delivered</span></td>
+              </tr>
+              <tr>
+                <td><label class="m-check"><input type="checkbox" aria-label="Select order SH-0951"><span class="box" aria-hidden="true"></span></label></td>
+                <td class="cell-main">#SH-0951</td>
+                <td>May 20, 2026</td>
+                <td>Jane Fransson</td>
+                <td class="num">$101.10</td>
+                <td>Paid</td>
+                <td><span class="m-badge m-badge--tint m-badge--neutral">Delivered</span></td>
+              </tr>
+              <tr>
+                <td><label class="m-check"><input type="checkbox" aria-label="Select order SH-1039"><span class="box" aria-hidden="true"></span></label></td>
+                <td class="cell-main">#SH-1039</td>
+                <td>September 5, 2026</td>
+                <td>Jonas Meyer</td>
+                <td class="num">$74.00</td>
+                <td>Refunded</td>
+                <td><span class="m-badge m-badge--tint m-badge--neutral">Returned</span></td>
+              </tr>
+              <tr>
+                <td><label class="m-check"><input type="checkbox" aria-label="Select order SH-1036"><span class="box" aria-hidden="true"></span></label></td>
+                <td class="cell-main">#SH-1036</td>
+                <td>September 18, 2026</td>
+                <td>Ada Okafor</td>
+                <td class="num">$48.00</td>
+                <td>Paid</td>
+                <td><span class="m-badge m-badge--tint m-badge--critical">Unfulfilled</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ad-pagination">
+          <span>1–5 of 128</span>
+          <div class="m-row">
+            <button class="m-btn m-btn--secondary" type="button">Previous</button>
+            <button class="m-btn m-btn--secondary" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div data-state="empty" hidden>
+    <div class="m-empty">
+      <h4>No orders yet</h4>
+      <p>Orders appear here once customers check out.</p>
+      <a class="m-btn m-btn--secondary" href="../../admin/index.html">Back to Today</a>
+    </div>
+  </div>
+
+  <div data-state="no-match" hidden>
+    <div class="m-empty">
+      <h4>No orders match</h4>
+      <p>Try a different search or clear the filters.</p>
+      <button class="m-btn m-btn--secondary" type="button">Clear filters</button>
+    </div>
+  </div>
+
+  <div data-state="loading" hidden>
+    <div class="ad-stack">
+      <div class="m-skeleton" aria-hidden="true">&nbsp;</div>
+      <div class="m-skeleton" aria-hidden="true">&nbsp;</div>
+      <div class="m-skeleton" aria-hidden="true">&nbsp;</div>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+<dialog id="palette" class="m-modal" aria-label="Search commands">
+<div class="m-modal__header">Search commands<button type="button" class="m-tool m-tool--square" data-modal-close aria-label="Close"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="m-modal__body">
+<label class="m-field"><span class="m-field__label">Search commands</span><input class="m-input" id="palette-input" type="text" autocomplete="off"></label>
+<ul>
+<li><a class="ad-navlink" href="../../admin/orders/index.html" title="Open orders"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Open orders</span></a></li>
+<li><a class="ad-navlink" href="../../admin/products/index.html" title="Open products"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Open products</span></a></li>
+<li><a class="ad-navlink" href="../../admin/inventory/index.html" title="Open inventory"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Open inventory</span></a></li>
+</ul>
+</div>
+</dialog>
+</body>
+</html>

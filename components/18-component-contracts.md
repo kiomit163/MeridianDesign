@@ -229,6 +229,26 @@ PDP 的「数量步进器 + 加购 CTA」是第二类复合容器，同样受"�
 - 状态：default / hover（仅 rm 链接）/ focus-visible（外环 `--m-border-focus`）/ disabled（步进器到边界）/ empty（空态插画 240×160 + "Load demo cart" 按钮）/ error（数量无效时就地说明）。
 - 接入：`cart/index.html` 与全站购物车抽屉；`design-system.html` 样张保留。
 
+### Gate C 页面层类名
+
+> 只登记 §10 卡片"新类名预算"内的实际新增类；规则体只在 `storefront.css` 的 `/* Gate C · <ID> */` 分段内，且每页 ≤ 8 条（HC-22）。后台树新增 CSS = 0。
+
+| 类名 | 页面 | 用途 |
+|---|---|---|
+| `sf-profile` | account/profile | 资料卡之间的间距 |
+| `sf-prefgroup` | account/notifications | 通知偏好分组间距 |
+| `sf-dangerzone` | account/privacy | 删除账户危险区 |
+| `sf-balance` | account/credit | 余额大号等宽数字展示 |
+| `sf-giftform` | gift-cards | 礼品卡表单与旁栏布局 |
+| `sf-return` | account/returns | 退货向导容器 |
+| `sf-return__steps` | account/returns | 四步进度列表 |
+| `sf-return__items` | account/returns | 可退商品选择列表 |
+| `sf-return__item` | account/returns | 单个商品行 |
+| `sf-return__reason` | account/returns | 退货原因选择行 |
+| `sf-return__summary` | account/returns | 提交前摘要 |
+| `sf-withdraw-form` | legal/withdrawal | 撤回权表单布局 |
+| `sf-subcard` | account/subscriptions | 订阅卡（图 + 状态 + 操作） |
+
 ## HC-06 状态矩阵
 
 | 组件 | default | hover | focus-visible | active | disabled | loading | empty | error | success |

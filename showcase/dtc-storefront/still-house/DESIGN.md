@@ -1,6 +1,6 @@
 # Still House × Meridian v1.7 · 本地设计契约
 
-> 状态：**approved**（2026-11-29）：win32 v4 + linux v2 为当前批准基线（v1/v2/v3 历史已签；win32 v4 = Gate B 停点 3 签字，2026-11-29）；linux v3 待 Linux/CI 环境。
+> 状态：**approved**（2026-11-30）：win32 v5 + linux v2 为当前批准基线（v1/v2/v3/v4 历史已签；win32 v4 = Gate B 停点 3 签字 2026-11-29；win32 v5 = Gate C 停点 F 签字 2026-11-30，新增 90 路由 × 3 视口 = 270 张，既有 10 路由沿用 v4）；linux v3 待 Linux/CI 环境。
 > 见 `reports/refine-2026-11-29/APPROVAL.md`；v1 归档于 `screenshots/approved-v1/`、`approved-linux-v1/`；v3 归档于 `reports/gate-b-2026-11-29/screenshots/approved-v3/`。
 > 上级规范：`ai/AGENTS.md` → `ai/tokens.css` → `docs/01–08/10` → `components/18`。
 > 本文件只登记“样张为什么这样落地”，不覆盖上级规范。
@@ -121,3 +121,15 @@ FACET_INDEX = derive(CATALOG)                 // PLP 从卡片 dataset 派生，
 | 动效性格 | 默认 | `--m-duration-*` |
 | 密度 | 默认 | `--m-space-*` |
 | 品牌色 | 松绿 / 陶土 / 燕麦 / 墨 | `brand-still-house.css:20-26`（唯一裸色槽） |
+
+## 12. 后台树（Gate C）
+
+- 树位置：`admin/**`，`<html class="stage-admin">`；壳层范本 `reports/gate-c-<date>/shell-canonical/admin-shell.html`（逐字翻译 Locust BaseLayout，附录 C-2）。
+- 导航顺序（13 项，扁平）：Home · Orders · Products · Inventory · Collections · Customers · Content · Files · Reports · Analytics · Compliance · Automation · Settings；未建成页先 `href="#"` + `aria-disabled="true"`，建成后由脚本回填真实路径。
+- 加载顺序：fonts.css → vendor tokens.css → brand-tokens.css → brand-still-house.css → vendor meridian-ui.css → vendor admin.css；脚本仅 `assets/js/admin.js`（浮层 / 表格排序 / 批量栏 / ⌘K 四个行为）。
+
+## 13. 壳层一致性
+
+- 前台四段范本：`shell-canonical/storefront-{header,footer,searchpanel,cartdrawer}.html`（取自 `account/orders/index.html`，保留 `../../` 前缀）。
+- 后台三段范本：`admin-shell.html` 的 aside / topbar / palette 段。
+- parity 守卫：`ai/selfcheck/showcase-shell.test.mjs`——归一化 `../` 前缀与 `is-active`/`aria-current` 后逐字相等；两棵树内不带 `aria-disabled="true"` 的 `href="#"` 计数 = 0。

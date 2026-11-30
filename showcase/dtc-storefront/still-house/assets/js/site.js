@@ -1085,7 +1085,8 @@
   /* ------------------------------------------------------------------ PLP --- */
   const grid = $("[data-grid]");
   if (grid) {
-    const state = { cat: [], material: [], color: [], price: [], avail: [], sort: "featured", shown: 8, q: "" };
+    const preselectedSort = $("[data-sort] option[selected]");
+    const state = { cat: [], material: [], color: [], price: [], avail: [], sort: preselectedSort ? preselectedSort.value : "featured", shown: 8, q: "" };
     const cards = $$(".sf-pcard2", grid);
     const params = new URLSearchParams(location.search);
     ["cat", "material", "color", "price", "avail"].forEach((k) => {
@@ -1814,5 +1815,419 @@
     };
     addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
     update();
+  }
+
+  /* ------------------------------------------------------------ Gate C --- */
+  const withdrawForm = $("[data-withdraw-form]");
+  if (withdrawForm) {
+    on(withdrawForm, "submit", (e) => {
+      e.preventDefault();
+      let ok = true;
+      $$("[data-req]", withdrawForm).forEach((input) => {
+        const key = input.dataset.req;
+        if (!input.value.trim()) {
+          setError(input, key, "Add your " + key + " to the withdrawal form.");
+          ok = false;
+        } else setError(input, key, "");
+      });
+      const sent = document.querySelector('[data-state="sent"]');
+      const error = document.querySelector('[data-state="error"]');
+      if (!ok) {
+        if (error) error.hidden = false;
+        if (sent) sent.hidden = true;
+        const bad = $('[aria-invalid="true"]', withdrawForm);
+        if (bad) bad.focus();
+        return;
+      }
+      if (error) error.hidden = true;
+      const shown = withdrawForm.closest('[data-state="default"]');
+      if (shown) shown.hidden = true;
+      if (sent) sent.hidden = false;
+    });
+  }
+
+  const privacyForm = $("[data-privacy-form]");
+  if (privacyForm) {
+    on(privacyForm, "submit", (e) => {
+      e.preventDefault();
+      const email = $('[name="email"]', privacyForm);
+      const error = document.querySelector('[data-state="error"]');
+      const sent = document.querySelector('[data-state="sent"]');
+      if (!email.value.trim() || !validEmail(email.value)) {
+        setError(email, "email", "Enter an email address like name@example.com.");
+        if (error) error.hidden = false;
+        email.focus();
+        return;
+      }
+      setError(email, "email", "");
+      if (error) error.hidden = true;
+      const def = privacyForm.closest('[data-state="default"]');
+      if (def) def.hidden = true;
+      if (sent) sent.hidden = false;
+    });
+  }
+
+  const forgotForm = $("[data-forgot-form]");
+  if (forgotForm) {
+    on(forgotForm, "submit", (e) => {
+      e.preventDefault();
+      const email = $('[name="email"]', forgotForm);
+      const error = document.querySelector('[data-state="error"]');
+      const sent = document.querySelector('[data-state="sent"]');
+      if (!email.value.trim() || !validEmail(email.value)) {
+        setError(email, "email", "Enter an email address like name@example.com.");
+        if (error) error.hidden = false;
+        email.focus();
+        return;
+      }
+      setError(email, "email", "");
+      if (error) error.hidden = true;
+      const def = document.querySelector('[data-state="default"]');
+      if (def) def.hidden = true;
+      if (sent) sent.hidden = false;
+    });
+  }
+
+  $$("[data-pw-toggle]").forEach((btn) => {
+    on(btn, "click", () => {
+      const input = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      btn.setAttribute("aria-pressed", show ? "true" : "false");
+    });
+  });
+
+  const resetForm = $("[data-reset-form]");
+  if (resetForm) {
+    on(resetForm, "submit", (e) => {
+      e.preventDefault();
+      const pw = $('[name="password"]', resetForm);
+      const pw2 = $('[name="password2"]', resetForm);
+      const weak = document.querySelector('[data-state="weak"]');
+      const mismatch = document.querySelector('[data-state="mismatch"]');
+      const success = document.querySelector('[data-state="success"]');
+      const def = document.querySelector('[data-state="default"]');
+      if (weak) weak.hidden = true;
+      if (mismatch) mismatch.hidden = true;
+      let ok = true;
+      if (!pw.value.trim()) {
+        setError(pw, "password", "Enter a new password.");
+        ok = false;
+      } else setError(pw, "password", "");
+      if (!pw2.value.trim()) {
+        setError(pw2, "password2", "Type the same password again.");
+        ok = false;
+      } else setError(pw2, "password2", "");
+      if (!ok) { pw.focus(); return; }
+      if (pw.value.length < 12 || !/\d/.test(pw.value)) {
+        if (weak) weak.hidden = false;
+        setError(pw, "password", "Use at least 12 characters and one number.");
+        pw.focus();
+        return;
+      }
+      if (pw.value !== pw2.value) {
+        if (mismatch) mismatch.hidden = false;
+        setError(pw2, "password2", "Type the same password in both fields.");
+        pw2.focus();
+        return;
+      }
+      if (def) def.hidden = true;
+      if (success) success.hidden = false;
+    });
+  }
+
+  const otpWrap = $("[data-otp]");
+  if (otpWrap) {
+    const digits = $$("input", otpWrap);
+    digits.forEach((input, i) => {
+      on(input, "input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(-1);
+        if (input.value && digits[i + 1]) digits[i + 1].focus();
+      });
+      on(input, "keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && digits[i - 1]) digits[i - 1].focus();
+      });
+      on(input, "paste", (e) => {
+        const text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+        if (!text) return;
+        e.preventDefault();
+        digits.forEach((d, j) => { d.value = text[j] || ""; });
+        digits[Math.min(text.length, digits.length) - 1].focus();
+      });
+    });
+    const otpForm = $("[data-otp-form]");
+    on(otpForm, "submit", (e) => {
+      e.preventDefault();
+      const wrong = document.querySelector('[data-state="wrong"]');
+      const expired = document.querySelector('[data-state="expired"]');
+      if (wrong) wrong.hidden = true;
+      if (expired) expired.hidden = true;
+      const code = digits.map((d) => d.value).join("");
+      if (code.length < 6) {
+        const first = digits.find((d) => !d.value) || digits[0];
+        setError(first, "otp", "Enter all six digits from the email.");
+        first.focus();
+        return;
+      }
+      digits.forEach((d) => setError(d, "otp", ""));
+      if (code === "000000") { if (expired) expired.hidden = false; return; }
+      if (code === "111111") { if (wrong) wrong.hidden = false; return; }
+      toast("Code verified");
+    });
+    const resend = $("[data-otp-resend]");
+    if (resend) {
+      on(resend, "click", () => {
+        let left = 60;
+        const status = $("[data-otp-status]");
+        resend.disabled = true;
+        const timer = setInterval(() => {
+          if (left <= 0) {
+            if (status) status.textContent = "You can send a new code now.";
+            resend.disabled = false;
+            clearInterval(timer);
+            return;
+          }
+          if (status) status.textContent = `A new code is on its way. Resend available in ${left} seconds.`;
+          left -= 1;
+        }, 1000);
+        if (status) status.textContent = "A new code is on its way. Resend available in 60 seconds.";
+      });
+    }
+  }
+
+  const prefs = $("[data-prefs]");
+  if (prefs) {
+    on($("[data-prefs-save]"), "click", () => { toast("Preferences saved"); });
+    on($("[data-prefs-off]"), "click", () => {
+      $$("input:not([disabled])", prefs).forEach((input) => { input.checked = false; });
+      toast("Unsubscribed from all");
+    });
+  }
+
+  const exportBtn = $("[data-export]");
+  if (exportBtn) {
+    on(exportBtn, "click", () => {
+      const pending = document.querySelector('[data-state="export-pending"]');
+      if (pending) pending.hidden = false;
+      exportBtn.disabled = true;
+      toast("Export requested");
+    });
+  }
+
+  const returnsForm = $("[data-returns-form]");
+  if (returnsForm) {
+    $$("[data-return-step]", returnsForm).forEach((b) => on(b, "click", () => {
+      const stepper = b.closest("[data-return-stepper]");
+      const input = $("[data-qty]", stepper);
+      const max = Number(stepper.dataset.max || 1);
+      input.value = String(clamp((parseInt(input.value, 10) || 1) + Number(b.dataset.returnStep), 1, max));
+    }));
+    on(returnsForm, "submit", (e) => {
+      e.preventDefault();
+      const error = $("[data-return-error]");
+      if (!$$("[data-return-item]:checked", returnsForm).length) {
+        if (error) { error.hidden = false; error.focus(); }
+        return;
+      }
+      if (error) error.hidden = true;
+      const def = returnsForm.closest('[data-state="default"]');
+      if (def) def.hidden = true;
+      const submitted = document.querySelector('[data-state="submitted"]');
+      if (submitted) submitted.hidden = false;
+    });
+  }
+
+  const unsubForm = $("[data-unsub-form]");
+  if (unsubForm) {
+    on(unsubForm, "submit", (e) => { e.preventDefault(); toast("Preferences saved"); });
+    on($("[data-unsub-off]"), "click", () => {
+      const def = document.querySelector('[data-state="default"]');
+      if (def) def.hidden = true;
+      const off = document.querySelector('[data-state="all-off"]');
+      if (off) off.hidden = false;
+    });
+  }
+
+  const maintForm = $("[data-maint-form]");
+  if (maintForm) {
+    on(maintForm, "submit", (e) => {
+      e.preventDefault();
+      const email = $('[name="email"]', maintForm);
+      if (!email.value.trim() || !validEmail(email.value)) {
+        setError(email, "email", "Enter an email address like name@example.com.");
+        email.focus();
+        return;
+      }
+      setError(email, "email", "");
+      const done = $("[data-maint-done]");
+      if (done) done.hidden = false;
+    });
+  }
+
+  const subSkip = $("[data-sub-skip]");
+  if (subSkip) {
+    const showState = (name) => {
+      for (const n of document.querySelectorAll(".sf-account [data-state]")) n.hidden = n.getAttribute("data-state") !== name;
+    };
+    on(subSkip, "click", () => { showState("skipped"); toast("Delivery skipped"); });
+    on($("[data-sub-pause]"), "click", () => { showState("paused"); toast("Subscription paused"); });
+    const modal = document.getElementById("cancel-sub");
+    on($('[data-modal-open="cancel-sub"]'), "click", () => {
+      if (modal && typeof modal.showModal === "function") modal.showModal();
+    });
+    $$("[data-modal-close]").forEach((b) => on(b, "click", () => modal && modal.close()));
+    on($("[data-cancel-confirm]"), "click", () => {
+      if (modal) modal.close();
+      showState("cancelled");
+    });
+  }
+
+  const giftCheck = $("[data-giftcheck-form]");
+  if (giftCheck) {
+    on(giftCheck, "submit", (e) => {
+      e.preventDefault();
+      const code = $('[name="code"]', giftCheck);
+      const digits = code.value.replace(/\D/g, "");
+      const result = document.querySelector('[data-state="result"]');
+      const invalid = document.querySelector('[data-state="invalid"]');
+      if (invalid) invalid.hidden = true;
+      if (digits.length !== 16) {
+        setError(code, "code", "Enter all 16 digits, no spaces.");
+        code.focus();
+        return;
+      }
+      setError(code, "code", "");
+      if (digits.endsWith("4821")) {
+        const def = giftCheck.closest('[data-state="default"]');
+        if (def) def.hidden = true;
+        if (result) result.hidden = false;
+      } else if (invalid) invalid.hidden = false;
+    });
+  }
+
+  const guestReturn = $("[data-guest-return-form]");
+  if (guestReturn) {
+    const showState = (name) => {
+      for (const n of document.querySelectorAll("[data-state]")) n.hidden = n.getAttribute("data-state") !== name;
+    };
+    on(guestReturn, "submit", (e) => {
+      e.preventDefault();
+      const order = $('[name="order"]', guestReturn);
+      const email = $('[name="email"]', guestReturn);
+      let ok = true;
+      if (!order.value.trim()) {
+        setError(order, "order", "Enter the order number from your email.");
+        ok = false;
+      } else setError(order, "order", "");
+      if (!email.value.trim() || !validEmail(email.value)) {
+        setError(email, "email", "Enter the email used at checkout.");
+        ok = false;
+      } else setError(email, "email", "");
+      if (!ok) { order.focus(); return; }
+      const hit = order.value.trim().toUpperCase() === "SH-0987" && email.value.trim().toLowerCase() === "jane@example.com";
+      showState(hit ? "step-2" : "not-found");
+    });
+    on($("[data-guest-back]"), "click", () => showState("default"));
+    on($("[data-guest-submit]"), "click", () => {
+      const item = $("[data-guest-item]");
+      if (!item.checked) { item.focus(); return; }
+      showState("submitted");
+    });
+  }
+
+  const giftForm = $("[data-gift-form]");
+  if (giftForm) {
+    const price = $("[data-gift-price]");
+    const total = $("[data-gift-total]");
+    const sync = () => {
+      $$("[data-amount-opt]", giftForm).forEach((opt) => {
+        const radio = $('input[name="amount"]', opt);
+        opt.classList.toggle("is-selected", !!(radio && radio.checked));
+      });
+      const checked = $('input[name="amount"]:checked', giftForm);
+      const text = money(checked ? Number(checked.value) : 10000);
+      if (price) price.textContent = text;
+      if (total) total.textContent = text;
+    };
+    $$('input[name="amount"]', giftForm).forEach((r) => on(r, "change", sync));
+    sync();
+    on(giftForm, "submit", (e) => {
+      e.preventDefault();
+      const email = $('[name="recipient"]', giftForm);
+      const error = document.querySelector('[data-state="invalid-email"]');
+      if (!email.value.trim() || !validEmail(email.value)) {
+        setError(email, "recipient", "Enter a recipient address like name@example.com.");
+        if (error) error.hidden = false;
+        email.focus();
+        return;
+      }
+      setError(email, "recipient", "");
+      if (error) error.hidden = true;
+      toast("Gift card added");
+    });
+  }
+
+  const deleteConfirm = $("[data-delete-confirm]");
+  if (deleteConfirm) {
+    const openBtn = $("[data-delete-open]");
+    const modal = $("[data-delete-modal]");
+    const sync = () => { openBtn.disabled = deleteConfirm.value.trim().toLowerCase() !== "jane@example.com"; };
+    on(deleteConfirm, "input", sync);
+    sync();
+    on(openBtn, "click", () => {
+      if (!openBtn.disabled && modal && typeof modal.showModal === "function") modal.showModal();
+    });
+    $$("[data-delete-close]").forEach((b) => on(b, "click", () => modal && modal.close()));
+    const del = $("[data-delete-confirm-btn]");
+    if (del) on(del, "click", () => {
+      if (modal) modal.close();
+      deleteConfirm.value = "";
+      sync();
+      toast("Deletion requested");
+    });
+  }
+
+  const profile = $("[data-profile]");
+  if (profile) {
+    const save = $("[data-profile-save]");
+    const discard = $("[data-profile-discard]");
+    const error = document.querySelector('[data-state="error"]');
+    const fields = $$("input:not([readonly])", profile);
+    const initial = fields.map((f) => f.value);
+    let dirty = false;
+    fields.forEach((f) => on(f, "input", () => { dirty = true; }));
+    on(save, "click", () => {
+      let ok = true;
+      $$("[data-req]", profile).forEach((input) => {
+        const key = input.dataset.req;
+        if (!input.value.trim()) {
+          setError(input, key, key === "first" ? "Add your first name." : "Add your last name.");
+          ok = false;
+        } else setError(input, key, "");
+      });
+      if (!ok) {
+        if (error) error.hidden = false;
+        const bad = $('[aria-invalid="true"]', profile);
+        if (bad) bad.focus();
+        return;
+      }
+      if (error) error.hidden = true;
+      dirty = false;
+      toast("Details updated");
+    });
+    on(discard, "click", () => {
+      fields.forEach((f, i) => { f.value = initial[i]; });
+      $$("[data-req]", profile).forEach((input) => setError(input, input.dataset.req, ""));
+      if (error) error.hidden = true;
+      dirty = false;
+      toast("Changes discarded");
+    });
+    addEventListener("beforeunload", (e) => {
+      if (!dirty) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
   }
 })();

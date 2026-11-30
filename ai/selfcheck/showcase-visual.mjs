@@ -57,6 +57,7 @@ function slug(page) {
   return page.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/[\\/]+/g, "-") || "home";
 }
 function archetypeOf(page) {
+  if (page.startsWith("admin/")) return "admin";
   if (page === "index.html") return "homepage";
   if (page.startsWith("shop/") || page.startsWith("search/")) return "plp";
   if (page.startsWith("products/")) return "pdp";
@@ -211,9 +212,10 @@ try {
     if (seedScriptId) await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: seedScriptId });
     const seed = /^(cart|checkout)\//.test(page);
     const added = await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
-      source: seed
-        ? `try{localStorage.setItem('sh.cart.v1', ${JSON.stringify(CART_FIXTURE)});}catch(e){}`
-        : "try{localStorage.removeItem('sh.cart.v1');}catch(e){}",
+      source:
+        `try{localStorage.setItem('sh.cookie.v1','all')}catch(e){}` + (seed
+          ? `try{localStorage.setItem('sh.cart.v1', ${JSON.stringify(CART_FIXTURE)});}catch(e){}`
+          : "try{localStorage.removeItem('sh.cart.v1');}catch(e){}"),
     });
     seedScriptId = added.identifier;
 

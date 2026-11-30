@@ -3,7 +3,9 @@
  * Still House behavior gate — 8 keyboard/DOM flows over CDP.
  * Requires Chrome/Chromium (CHROME_PATH). Exit 0 only when all flows pass.
  */
-import { launch, sleep } from "./lib/cdp.mjs";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { launch, root as REPO, sleep } from "./lib/cdp.mjs";
 
 const BASE = "showcase/dtc-storefront/still-house/";
 const CART = JSON.stringify([
@@ -13,7 +15,7 @@ const CART = JSON.stringify([
 
 const results = [];
 const cdp = await launch({ port: 9362, width: 1280, height: 900 });
-await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+const seedScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
   source: `try{localStorage.setItem('sh.cart.v1', ${JSON.stringify(CART)});localStorage.setItem('sh.cookie.v1','none');}catch(e){}`,
 });
 
@@ -29,6 +31,14 @@ const check = async (flow, label, fn) => {
   }
 };
 const must = (cond, msg) => { if (!cond) throw new Error(msg); };
+const checkPage = async (page, flow, label, fn) => {
+  if (!existsSync(join(REPO, BASE, page))) {
+    results.push({ flow, label, skipped: "page-missing" });
+    console.log(`SKIP  ${flow} · ${label} — page-missing: ${page}`);
+    return;
+  }
+  await check(flow, label, fn);
+};
 const click = (sel) => ev(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return false; el.click(); return true; })()`);
 const focus = (sel) => ev(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return false; el.focus(); return document.activeElement === el; })()`);
 
@@ -403,10 +413,272 @@ try {
     const r2 = await ev(`document.querySelector('[data-filterdrawer]').classList.contains('is-open')`);
     must(!r2, "drawer still open");
   });
+
+  /* W1–W4 · page flows — skip while the page is not built; replace the skip with the
+     real assertion in the wave that builds the page (a built page with a pending
+     assertion must fail, never silently skip). */
+  await cdp.viewport(1280, 900);
+  await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: seedScript.identifier });
+  await ev(`try{localStorage.setItem('sh.cookie.v1','unset');}catch(e){}`);
+  await cdp.navigate(BASE + "index.html");
+  await sleep(1200);
+  await checkPage("index.html", "consent_banner_keyboard", "unset choice shows the banner; Reject all works by keyboard", async () => {
+    const shown = await ev(`(() => { const c = document.querySelector('[data-cookie]'); return !!c && !c.hidden; })()`);
+    must(shown, "banner not shown for unset choice");
+    const labels = await ev(`(() => { const c = document.querySelector('[data-cookie]'); return [...c.querySelectorAll('button')].filter((b) => b.checkVisibility()).map((b) => b.textContent.trim()); })()`);
+    for (const t of ["Reject all", "Manage preferences", "Accept all"]) must(labels.includes(t), `missing button: ${t} (${labels.join("|")})`);
+    await focus("[data-cookie-reject]");
+    await cdp.press("Space");
+    await sleep(150);
+    const r = await ev(`(() => ({ hidden: document.querySelector('[data-cookie]').hidden, choice: localStorage.getItem('sh.cookie.v1'), toast: document.querySelector('[data-toast]')?.textContent || "" }))()`);
+    must(r.hidden, "banner still visible after Reject all");
+    must(r.choice === "none", `stored choice: ${r.choice}`);
+    must(/Cookies rejected/.test(r.toast), `toast: ${r.toast}`);
+  });
+  await checkPage("account/returns/index.html", "returns_wizard_keyboard", "submit pre-enabled; Space selects; error summary focused; RMA confirm", async () => {
+    await cdp.navigate(BASE + "account/returns/index.html");
+    await sleep(150);
+    const enabled = await ev(`!document.querySelector("[data-returns-form] button[type=submit]").disabled`);
+    must(enabled, "request return is pre-disabled without items");
+    await ev(`document.querySelector("[data-returns-form] button[type=submit]").click()`);
+    await sleep(150);
+    const errFocus = await ev(`(() => { const e = document.querySelector("[data-return-error]"); return !!e && !e.hidden && document.activeElement === e; })()`);
+    must(errFocus, "error summary not shown or not focused on empty submit");
+    await focus("[data-return-item]");
+    await cdp.press("Space");
+    await sleep(100);
+    const checked = await ev(`document.querySelector("[data-return-item]").checked`);
+    must(checked, "item not selected with Space");
+    const reasons = await ev(`document.querySelectorAll("[data-returns-form] select[name=reason] option").length`);
+    must(reasons === 4, `reason options: ${reasons}`);
+    const refund = await ev(`document.querySelector('input[name="resolution"][value="refund"]').checked`);
+    must(refund, "refund is not the default resolution");
+    await ev(`document.querySelector("[data-returns-form] button[type=submit]").click()`);
+    await sleep(200);
+    const sub = await ev(`(() => { const s = document.querySelector('[data-state="submitted"]'); return !!s && !s.hidden && s.textContent.includes("RMA-0987"); })()`);
+    must(sub, "submitted confirmation missing RMA-0987");
+  });
+  await checkPage("account/verify/index.html", "auth_otp_keyboard", "digits advance, Backspace returns, resend counts down", async () => {
+    await cdp.navigate(BASE + "account/verify/index.html");
+    await sleep(150);
+    const six = await ev(`document.querySelectorAll("[data-otp] input").length`);
+    must(six === 6, `otp inputs: ${six}`);
+    await focus("[data-otp] input");
+    await cdp.type("1");
+    await sleep(80);
+    let idx = await ev(`[...document.querySelectorAll("[data-otp] input")].indexOf(document.activeElement)`);
+    must(idx === 1, `focus after first digit: ${idx}`);
+    await cdp.type("2");
+    await sleep(80);
+    idx = await ev(`[...document.querySelectorAll("[data-otp] input")].indexOf(document.activeElement)`);
+    must(idx === 2, `focus after second digit: ${idx}`);
+    const bs = { key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8, nativeVirtualKeyCode: 8 };
+    await cdp.send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...bs });
+    await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", ...bs });
+    await sleep(80);
+    const back = await ev(`(() => { const ins = [...document.querySelectorAll("[data-otp] input")]; return { i: ins.indexOf(document.activeElement), v: ins[2].value }; })()`);
+    must(back.v === "", `third input not empty after Backspace: ${back.v}`);
+    must(back.i === 1, `Backspace did not return focus: ${back.i}`);
+    await click("[data-otp-resend]");
+    await sleep(150);
+    const c = await ev(`(() => ({ disabled: document.querySelector("[data-otp-resend]").disabled, status: document.querySelector("[data-otp-status]").textContent }))()`);
+    must(c.disabled, "resend not disabled during countdown");
+    must(/Resend available in \d+ seconds/.test(c.status), `countdown status: ${c.status}`);
+  });
+  await checkPage("account/privacy/index.html", "privacy_delete_type_confirm", "type-to-confirm gates the destructive dialog; Esc returns focus", async () => {
+    await cdp.navigate(BASE + "account/privacy/index.html");
+    await sleep(150);
+    let disabled = await ev(`document.querySelector("[data-delete-open]").disabled`);
+    must(disabled, "delete enabled before the email is confirmed");
+    await focus("[data-delete-confirm]");
+    await cdp.type("wrong@example.com");
+    await sleep(100);
+    disabled = await ev(`document.querySelector("[data-delete-open]").disabled`);
+    must(disabled, "delete enabled for a wrong email");
+    await ev(`(() => { const i = document.querySelector("[data-delete-confirm]"); i.value = ""; i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+    await cdp.type("jane@example.com");
+    await sleep(100);
+    disabled = await ev(`document.querySelector("[data-delete-open]").disabled`);
+    must(!disabled, "delete still disabled for the account email");
+    await focus("[data-delete-open]");
+    await cdp.press("Space");
+    await sleep(250);
+    const opened = await ev(`(() => { const d = document.querySelector("[data-delete-modal]"); return d.open && d.contains(document.activeElement); })()`);
+    must(opened, "confirm dialog did not open with focus inside");
+    await cdp.press("Escape");
+    await sleep(250);
+    const stillOpen = await ev(`document.querySelector("[data-delete-modal]").open`);
+    must(!stillOpen, "dialog still open after Escape");
+    const returned = await ev(`document.activeElement === document.querySelector("[data-delete-open]")`);
+    must(returned, "focus not returned to the delete trigger");
+  });
+  await checkPage("admin/index.html", "admin_palette_open_escape_return", "palette opens from the keyboard; Esc returns focus", async () => {
+    await cdp.navigate(BASE + "admin/index.html");
+    await sleep(150);
+    await focus(".ad-topbar__search");
+    await cdp.press("Space");
+    await sleep(250);
+    const opened = await ev(`(() => { const d = document.getElementById("palette"); return d.open && d.contains(document.activeElement); })()`);
+    must(opened, "palette did not open with focus inside");
+    await cdp.press("Escape");
+    await sleep(250);
+    const closed = await ev(`!document.getElementById("palette").open`);
+    must(closed, "palette still open after Escape");
+    const returned = await ev(`document.activeElement === document.querySelector(".ad-topbar__search")`);
+    must(returned, "focus not returned to the palette trigger");
+  });
+  await checkPage("admin/orders/index.html", "admin_table_sort_keyboard", "sort header cycles aria-sort from the keyboard", async () => {
+    await cdp.navigate(BASE + "admin/orders/index.html");
+    await sleep(150);
+    await focus("th[aria-sort] button");
+    await cdp.press("Space");
+    await sleep(100);
+    let sort = await ev(`document.querySelector("th[aria-sort] button").closest("th").getAttribute("aria-sort")`);
+    must(sort === "ascending", `aria-sort after first toggle: ${sort}`);
+    await cdp.press("Space");
+    await sleep(100);
+    sort = await ev(`document.querySelector("th[aria-sort] button").closest("th").getAttribute("aria-sort")`);
+    must(sort === "descending", `aria-sort after second toggle: ${sort}`);
+    await cdp.press("Space");
+    await sleep(100);
+    sort = await ev(`document.querySelector("th[aria-sort] button").closest("th").getAttribute("aria-sort")`);
+    must(sort === "none", `aria-sort after third toggle: ${sort}`);
+  });
+  await checkPage("admin/orders/index.html", "admin_bulk_select_bar", "bulk bar appears when a row is selected", async () => {
+    await cdp.navigate(BASE + "admin/orders/index.html");
+    await sleep(150);
+    const hiddenBefore = await ev(`document.querySelector(".m-bulkbar").hidden`);
+    must(hiddenBefore, "bulk bar visible before selection");
+    await focus('tbody input[type="checkbox"]');
+    await cdp.press("Space");
+    await sleep(120);
+    const r = await ev(`(() => ({ hidden: document.querySelector(".m-bulkbar").hidden, count: document.querySelector("[data-bulk-count]").textContent }))()`);
+    must(!r.hidden, "bulk bar still hidden after selecting a row");
+    must(r.count === "1", `bulk count: ${r.count}`);
+    await cdp.press("Space");
+    await sleep(120);
+    const hiddenAfter = await ev(`document.querySelector(".m-bulkbar").hidden`);
+    must(hiddenAfter, "bulk bar still visible after clearing the selection");
+  });
+  await checkPage("admin/inventory/index.html", "admin_modal_focus_return", "adjust modal traps focus and returns it", async () => {
+    await cdp.navigate(BASE + "admin/inventory/index.html");
+    await sleep(150);
+    await focus('[data-modal-open="adjust"]');
+    await cdp.press("Space");
+    await sleep(250);
+    const opened = await ev(`(() => { const d = document.getElementById("adjust"); return d.open && d.contains(document.activeElement); })()`);
+    must(opened, "adjust dialog did not open with focus inside");
+    await cdp.press("Escape");
+    await sleep(250);
+    const closed = await ev(`!document.getElementById("adjust").open`);
+    must(closed, "adjust dialog still open after Escape");
+    const returned = await ev(`document.activeElement === document.querySelector('[data-modal-open="adjust"]')`);
+    must(returned, "focus not returned to the Adjust trigger");
+  });
+  await checkPage("account/subscriptions/sub-2210/index.html", "subscription_cancel_confirm", "named cancel dialog; Esc returns focus; confirm cancels", async () => {
+    await cdp.navigate(BASE + "account/subscriptions/sub-2210/index.html");
+    await sleep(150);
+    const named = await ev(`document.getElementById("cancel-sub").textContent.includes("Cancel the candle subscription?")`);
+    must(named, "dialog does not name the subscription");
+    await focus('[data-modal-open="cancel-sub"]');
+    await cdp.press("Space");
+    await sleep(250);
+    const opened = await ev(`(() => { const d = document.getElementById("cancel-sub"); return d.open && d.contains(document.activeElement); })()`);
+    must(opened, "cancel dialog did not open with focus inside");
+    await cdp.press("Escape");
+    await sleep(250);
+    const closed = await ev(`!document.getElementById("cancel-sub").open`);
+    must(closed, "dialog still open after Escape");
+    const returned = await ev(`document.activeElement === document.querySelector('[data-modal-open="cancel-sub"]')`);
+    must(returned, "focus not returned to the cancel trigger");
+    await cdp.press("Space");
+    await sleep(250);
+    await ev(`document.querySelector("[data-cancel-confirm]").click()`);
+    await sleep(200);
+    const done = await ev(`(() => { const s = document.querySelector('[data-state="cancelled"]'); return !!s && !s.hidden && s.textContent.includes("Subscription cancelled"); })()`);
+    must(done, "cancelled confirmation missing");
+  });
+  await checkPage("returns/start/index.html", "guest_return_flow", "guest lookup falls back, finds SH-0987 and submits", async () => {
+    await cdp.navigate(BASE + "returns/start/index.html");
+    await sleep(150);
+    await focus('[data-guest-return-form] [name="order"]');
+    await cdp.type("SH-0000");
+    await focus('[data-guest-return-form] [name="email"]');
+    await cdp.type("jane@example.com");
+    await ev(`document.querySelector('[data-guest-return-form] button[type=submit]').click()`);
+    await sleep(150);
+    const nf = await ev(`!document.querySelector('[data-state="not-found"]').hidden`);
+    must(nf, "not-found not shown for an unknown order");
+    await ev(`document.querySelector("[data-guest-back]").click()`);
+    await sleep(120);
+    const back = await ev(`!document.querySelector('[data-state="default"]').hidden`);
+    must(back, "Try again did not return to the lookup form");
+    await ev(`(() => { document.querySelector('[data-guest-return-form] [name="order"]').value = ""; document.querySelector('[data-guest-return-form] [name="email"]').value = ""; })()`);
+    await focus('[data-guest-return-form] [name="order"]');
+    await cdp.type("SH-0987");
+    await focus('[data-guest-return-form] [name="email"]');
+    await cdp.type("jane@example.com");
+    await ev(`document.querySelector('[data-guest-return-form] button[type=submit]').click()`);
+    await sleep(150);
+    const step2 = await ev(`!document.querySelector('[data-state="step-2"]').hidden`);
+    must(step2, "step-2 not shown for SH-0987");
+    await focus("[data-guest-item]");
+    await cdp.press("Space");
+    await sleep(100);
+    await ev(`document.querySelector("[data-guest-submit]").click()`);
+    await sleep(150);
+    const sub = await ev(`(() => { const s = document.querySelector('[data-state="submitted"]'); return !!s && !s.hidden && s.textContent.includes("RMA-0987"); })()`);
+    must(sub, "submitted confirmation missing RMA-0987");
+  });
+  await checkPage("admin/settings/shop/index.html", "settings_unsaved_guard", "dirty savebar visible with focusable Save and Discard", async () => {
+    await cdp.navigate(BASE + "admin/settings/shop/index.html");
+    await sleep(150);
+    const bar = await ev(`(() => {
+      const el = document.querySelector(".m-savebar");
+      if (!el) return { ok: false, why: "savebar missing" };
+      const r = el.getBoundingClientRect();
+      const visible = r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
+      const msg = el.textContent.includes("Unsaved changes");
+      const labels = Array.from(el.querySelectorAll("button")).map((b) => b.textContent.trim());
+      return { ok: visible && msg && labels.includes("Save") && labels.includes("Discard"), why: JSON.stringify({ visible, msg, labels }) };
+    })()`);
+    must(bar.ok, "savebar incomplete: " + (bar.why || "").slice(0, 160));
+    const dirty = await ev(`(() => {
+      const input = document.querySelector('input[name="name"]');
+      if (!input) return false;
+      input.focus();
+      input.value = input.value + " ";
+      return document.activeElement === input;
+    })()`);
+    must(dirty, "store name field missing or not focusable");
+    await focus('.m-savebar button:not(.m-btn--primary)');
+    const discardFocused = await ev(`document.activeElement === Array.from(document.querySelectorAll(".m-savebar button")).find((b) => b.textContent.trim() === "Discard")`);
+    must(discardFocused, "Discard in savebar is not keyboard focusable");
+    await focus(".m-savebar .m-btn--primary");
+    const saveFocused = await ev(`document.activeElement === Array.from(document.querySelectorAll(".m-savebar button")).find((b) => b.textContent.trim() === "Save")`);
+    must(saveFocused, "Save in savebar is not keyboard focusable");
+  });
+  await checkPage("admin/orders/sh-1042/refund/index.html", "refund_form_validation_focus", "empty refund amount blocks submit and takes focus", async () => {
+    await cdp.navigate(BASE + "admin/orders/sh-1042/refund/index.html");
+    await sleep(150);
+    const named = await ev(`document.getElementById("refund-confirm").textContent.includes("Refund $28.00 to Visa")`);
+    must(named, "confirm dialog does not name amount and card");
+    await ev(`(() => { const i = document.querySelector('[name="amount-mug"]'); i.value = ""; })()`);
+    await ev(`document.querySelector('#refund-form button[type=submit]').click()`);
+    await sleep(150);
+    const r = await ev(`(() => { const i = document.querySelector('[name="amount-mug"]'); return { focused: document.activeElement === i, invalid: i.matches(":invalid") }; })()`);
+    must(r.invalid, "empty amount is not :invalid");
+    must(r.focused, "invalid amount did not take focus on submit");
+  });
 } finally {
   await cdp.close();
 }
 
-const failed = results.filter((r) => !r.ok);
-console.log(`\nbehavior: ${failed.length ? "FAIL" : "PASS"} (${results.length} checks, ${failed.length} failing)`);
+const failed = results.filter((r) => !r.ok && !r.skipped);
+const skipped = results.filter((r) => r.skipped);
+if (skipped.length) {
+  console.log("\nskipped flows:");
+  for (const s of skipped) console.log(`  - ${s.flow} (${s.skipped})`);
+}
+console.log(`\nbehavior: ${failed.length ? "FAIL" : "PASS"} (${results.length} checks, ${failed.length} failing, ${skipped.length} skipped)`);
 process.exit(failed.length ? 1 : 0);

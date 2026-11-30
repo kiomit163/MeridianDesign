@@ -84,3 +84,23 @@
 ## 11. 状态矩阵
 
 以契约附录 D 为准；实现状态在 `reports/refine-2026-11-29/REPORT.md` 逐行登记。
+
+## 12. 账户口径页（Gate C）
+
+- R-S1 骨架：`.sf-account` > `.sf-sidenav`（11 项固定：Overview · Orders · Returns · Addresses · Wishlist · Credit · Subscriptions · Profile · Notifications · Privacy · Sign out；当前页 `aria-current="page"` + `is-active`；未建成目标 `href="#"` + `aria-disabled="true"`）+ `.sf-stack.sf-gap-8` 主区。
+- 页头 = eyebrow + `sf-h1` + `sf-small`；每页恰一个 `<h1>`；非默认状态容器内不出现 `<h1>`（用 `<h2>` 或 `p.sf-h1`）。
+- 状态：所有状态容器常驻 DOM，`data-state` 命名 + `hidden` 切换；默认态是加载时唯一可见者；不为状态新增 CSS。
+- 新 CSS 只来自 §10 卡片预算（`components/18` Gate C 表），规则写在 `storefront.css` 的 `/* Gate C · <ID> */` 段内（每页 ≤ 8 条）。
+
+## 13. 法务与合规页（Gate C）
+
+- R-S3 骨架：`.sf-policy` > `.sf-toc` + `.sf-prose`；eyebrow "Legal" + H1 + `.sf-meta`（Last updated: <month year>）。
+- 法务声明标 `[Pending Legal Review]`（`sf-small`）；节标题 `h2[id]` 与 TOC 锚一致；日期只用整月或 ≥ 2026-12 的绝对日。
+- 表单页（privacy-request / withdrawal）复用 `m-field` / `m-textarea`；错误就地 + 提交聚焦；确认段 `hidden` + `data-state="sent"`。
+
+## 14. 后台壳层与五种配方（Gate C）
+
+- 壳层范本：`reports/gate-c-<date>/shell-canonical/admin-shell.html`（逐字翻译 Locust BaseLayout；`<html class="stage-admin">`）；加载顺序 fonts → tokens → brand-tokens → brand-still-house → meridian-ui → admin.css；脚本仅 `admin.js`。
+- 导航 13 项固定：Home · Orders · Products · Inventory · Collections · Customers · Content · Files · Reports · Analytics · Compliance · Automation · Settings；整树恰一个 `is-active` + `aria-current="page"`。
+- 配方：R-A1 列表（views + toolrow + bulkbar + table + pagination）/ R-A2 详情（stack + detail + summary + timeline）/ R-A3 表单设置（settings nav + formgrid + savebar）/ R-A4 仪表盘（seg + KPI + chart）/ R-A5 认证（无壳层 ad-login）。
+- 浮层一律 `<dialog class="m-modal">` + `data-modal-open`/`data-modal-close`；状态集按配方默认：R-A1 default/empty/no-match/loading · R-A2 default · R-A3 default/dirty/error · R-A4 default/loading/error · R-A5 default/error。

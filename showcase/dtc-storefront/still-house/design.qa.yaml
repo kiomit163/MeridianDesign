@@ -5,9 +5,10 @@
 version: 1
 root: showcase/dtc-storefront/still-house
 approved:
-  date: 2026-11-29
-  scope: win32 v4 + linux v2 (current); v1/v2/v3/linux-v1 historical (10 pages x 3 viewports = 30 shots each)
+  date: 2026-11-30
+  scope: win32 v5 + linux v2 (current); v1/v2/v3/v4/linux-v1 historical (v4 = 10 pages x 3 viewports = 30 shots; v5 = +90 routes x 3 = 270 shots)
   manifests:
+    win32_v5: reports/gate-c-2026-11-29/baseline-candidate-win32.sha256
     win32_v4: reports/gate-b-2026-11-29/baseline-candidate/win32.sha256
     linux_v2: reports/refine-2026-11-29/baseline-sha256-linux-v2.txt
     win32_v2_historical: reports/refine-2026-11-29/baseline-sha256-v2.txt
@@ -44,6 +45,7 @@ static:
     illegal_inline_styles: 0
     important: 0
     untrusted_innerhtml: 0
+    stage_mismatch: 0
 
 data:
   command: node --test ai/selfcheck/showcase-data.test.mjs
@@ -73,6 +75,97 @@ visual:
     - checkout/index.html
     - journal/imperfect-glaze/index.html
     - 404.html
+    # Gate C (win32 v5, approved 2026-11-30): 90 new routes
+    - account/forgot/index.html
+    - account/reset/index.html
+    - account/verify/index.html
+    - account/profile/index.html
+    - account/notifications/index.html
+    - account/privacy/index.html
+    - account/credit/index.html
+    - gift-cards/index.html
+    - account/returns/index.html
+    - account/returns/rma-0987/index.html
+    - unsubscribe/index.html
+    - legal/ccpa-privacy/index.html
+    - legal/privacy-request/index.html
+    - legal/withdrawal/index.html
+    - gift-cards/balance/index.html
+    - returns/start/index.html
+    - account/subscriptions/index.html
+    - account/subscriptions/sub-2210/index.html
+    - legal/product-safety/index.html
+    - checkout/error/index.html
+    - help/index.html
+    - sale/index.html
+    - maintenance/index.html
+    - 500/index.html
+    - legal/prop-65/index.html
+    - legal/promo-terms/index.html
+    - gift-guide/index.html
+    - reviews/index.html
+    - trade/index.html
+    - admin/index.html
+    - admin/login/index.html
+    - admin/403/index.html
+    - admin/404/index.html
+    - admin/orders/index.html
+    - admin/orders/sh-1042/index.html
+    - admin/products/index.html
+    - admin/products/arden-carafe/index.html
+    - admin/inventory/index.html
+    - admin/customers/index.html
+    - admin/login/mfa/index.html
+    - admin/login/recovery/index.html
+    - admin/login/forgot/index.html
+    - admin/login/reset/index.html
+    - admin/invite/index.html
+    - admin/staff/index.html
+    - admin/orders/sh-1042/refund/index.html
+    - admin/orders/sh-1042/ship/index.html
+    - admin/returns/rma-0987/index.html
+    - admin/orders/abandoned/index.html
+    - admin/payments/index.html
+    - admin/products/new/index.html
+    - admin/inventory/arden-carafe-clear/index.html
+    - admin/collections/index.html
+    - admin/discounts/index.html
+    - admin/gifts/index.html
+    - admin/customers/cl-8801/index.html
+    - admin/compliance/index.html
+    - admin/content/pages/index.html
+    - admin/files/index.html
+    - admin/reports/index.html
+    - admin/analytics/index.html
+    - admin/settings/index.html
+    - admin/settings/shop/index.html
+    - admin/settings/shipping/index.html
+    - admin/settings/tax/index.html
+    - admin/settings/payments/index.html
+    - admin/settings/privacy/index.html
+    - admin/settings/notifications/index.html
+    - admin/settings/policies/index.html
+    - admin/markets/index.html
+    - admin/audit/index.html
+    - admin/orders/sh-1042/edit/index.html
+    - admin/orders/sh-1042/print/index.html
+    - admin/orders/drafts/index.html
+    - admin/compliance/dr-0031/index.html
+    - admin/content/blogs/index.html
+    - admin/content/articles/a-118/index.html
+    - admin/content/menus/index.html
+    - admin/content/redirects/index.html
+    - admin/builder/page-12/index.html
+    - admin/builder/theme/index.html
+    - admin/attract/index.html
+    - admin/automation/index.html
+    - admin/i18n/index.html
+    - admin/settings/checkout/index.html
+    - admin/settings/access/index.html
+    - admin/settings/import-export/index.html
+    - admin/jobs/index.html
+    - admin/onboarding/index.html
+    - admin/commands/index.html
   masks:
     - "[data-mask]"
     - ".sf-delivery"
@@ -98,6 +191,97 @@ runtime:
     - account/orders/sh-0951/index.html
     - journal/imperfect-glaze/index.html
     - 404.html
+    # Gate C (win32 v5): same 90 new routes as visual.routes
+    - account/forgot/index.html
+    - account/reset/index.html
+    - account/verify/index.html
+    - account/profile/index.html
+    - account/notifications/index.html
+    - account/privacy/index.html
+    - account/credit/index.html
+    - gift-cards/index.html
+    - account/returns/index.html
+    - account/returns/rma-0987/index.html
+    - unsubscribe/index.html
+    - legal/ccpa-privacy/index.html
+    - legal/privacy-request/index.html
+    - legal/withdrawal/index.html
+    - gift-cards/balance/index.html
+    - returns/start/index.html
+    - account/subscriptions/index.html
+    - account/subscriptions/sub-2210/index.html
+    - legal/product-safety/index.html
+    - checkout/error/index.html
+    - help/index.html
+    - sale/index.html
+    - maintenance/index.html
+    - 500/index.html
+    - legal/prop-65/index.html
+    - legal/promo-terms/index.html
+    - gift-guide/index.html
+    - reviews/index.html
+    - trade/index.html
+    - admin/index.html
+    - admin/login/index.html
+    - admin/403/index.html
+    - admin/404/index.html
+    - admin/orders/index.html
+    - admin/orders/sh-1042/index.html
+    - admin/products/index.html
+    - admin/products/arden-carafe/index.html
+    - admin/inventory/index.html
+    - admin/customers/index.html
+    - admin/login/mfa/index.html
+    - admin/login/recovery/index.html
+    - admin/login/forgot/index.html
+    - admin/login/reset/index.html
+    - admin/invite/index.html
+    - admin/staff/index.html
+    - admin/orders/sh-1042/refund/index.html
+    - admin/orders/sh-1042/ship/index.html
+    - admin/returns/rma-0987/index.html
+    - admin/orders/abandoned/index.html
+    - admin/payments/index.html
+    - admin/products/new/index.html
+    - admin/inventory/arden-carafe-clear/index.html
+    - admin/collections/index.html
+    - admin/discounts/index.html
+    - admin/gifts/index.html
+    - admin/customers/cl-8801/index.html
+    - admin/compliance/index.html
+    - admin/content/pages/index.html
+    - admin/files/index.html
+    - admin/reports/index.html
+    - admin/analytics/index.html
+    - admin/settings/index.html
+    - admin/settings/shop/index.html
+    - admin/settings/shipping/index.html
+    - admin/settings/tax/index.html
+    - admin/settings/payments/index.html
+    - admin/settings/privacy/index.html
+    - admin/settings/notifications/index.html
+    - admin/settings/policies/index.html
+    - admin/markets/index.html
+    - admin/audit/index.html
+    - admin/orders/sh-1042/edit/index.html
+    - admin/orders/sh-1042/print/index.html
+    - admin/orders/drafts/index.html
+    - admin/compliance/dr-0031/index.html
+    - admin/content/blogs/index.html
+    - admin/content/articles/a-118/index.html
+    - admin/content/menus/index.html
+    - admin/content/redirects/index.html
+    - admin/builder/page-12/index.html
+    - admin/builder/theme/index.html
+    - admin/attract/index.html
+    - admin/automation/index.html
+    - admin/i18n/index.html
+    - admin/settings/checkout/index.html
+    - admin/settings/access/index.html
+    - admin/settings/import-export/index.html
+    - admin/jobs/index.html
+    - admin/onboarding/index.html
+    - admin/commands/index.html
   thresholds:
     axe_serious_critical: 0
     horizontal_overflow_px: 1
@@ -187,3 +371,484 @@ states:
       states:
         - name: default
           trigger: "load"
+    # Gate C 声明（§10 卡片状态行；新页建成前只做声明，截图与行为接入随波次落地）
+    - route: account/forgot/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: sent
+          trigger: "submit a valid email"
+        - name: error
+          trigger: "submit an invalid email"
+    - route: account/reset/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: mismatch
+          trigger: "submit two different passwords"
+        - name: weak
+          trigger: "submit a password under 12 characters"
+        - name: success
+          trigger: "update with a valid password"
+    - route: account/verify/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: wrong
+          trigger: "enter an incorrect code"
+        - name: expired
+          trigger: "resend window lapses"
+    - route: account/profile/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: error
+          trigger: "save with an invalid field"
+        - name: saved
+          trigger: "save changes"
+        - name: dirty
+          trigger: "edit a field and leave"
+    - route: account/notifications/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: saved
+          trigger: "save preferences"
+    - route: account/privacy/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: export-pending
+          trigger: "request export"
+        - name: confirm-open
+          trigger: "open the delete dialog"
+    - route: account/credit/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no store credit"
+    - route: gift-cards/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: invalid-email
+          trigger: "submit a malformed recipient email"
+        - name: added
+          trigger: "add the gift card to the cart"
+    - route: account/returns/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: no-items
+          trigger: "submit without choosing items"
+        - name: submitted
+          trigger: "request the return"
+    - route: account/returns/rma-0987/index.html
+      states:
+        - name: default
+          trigger: "load (in transit)"
+        - name: received
+          trigger: "mark received"
+        - name: refunded
+          trigger: "refund after receipt"
+        - name: rejected
+          trigger: "reject the return"
+    - route: unsubscribe/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: saved
+          trigger: "save preferences"
+        - name: all-off
+          trigger: "unsubscribe from all"
+    - route: legal/privacy-request/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: sent
+          trigger: "send the request"
+        - name: error
+          trigger: "submit an invalid email"
+    - route: legal/withdrawal/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: sent
+          trigger: "send the withdrawal"
+        - name: error
+          trigger: "submit missing fields"
+    - route: admin/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: loading
+          trigger: "slow network"
+        - name: error
+          trigger: "chart fetch fails"
+    - route: admin/login/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: error
+          trigger: "submit wrong credentials"
+    - route: admin/403/index.html
+      states:
+        - name: default
+          trigger: "load"
+    - route: admin/404/index.html
+      states:
+        - name: default
+          trigger: "load"
+    - route: admin/orders/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no orders"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/orders/sh-1042/index.html
+      states:
+        - name: default
+          trigger: "load"
+    - route: admin/products/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no products"
+        - name: no-match
+          trigger: "filter to zero results"
+    - route: admin/products/arden-carafe/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit a field"
+        - name: saving
+          trigger: "save"
+        - name: error
+          trigger: "save fails"
+    - route: admin/inventory/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no variants"
+        - name: adjusting
+          trigger: "open the adjust dialog"
+    - route: admin/customers/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no customers"
+        - name: no-match
+          trigger: "filter to zero results"
+    - route: gift-cards/balance/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: invalid
+          trigger: "submit an unknown code"
+        - name: result
+          trigger: "submit a valid code"
+        - name: error
+          trigger: "lookup fails"
+    - route: returns/start/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: not-found
+          trigger: "submit an unknown order"
+        - name: step-2
+          trigger: "order matched"
+        - name: submitted
+          trigger: "request the return"
+    - route: account/subscriptions/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no subscriptions"
+    - route: account/subscriptions/sub-2210/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: skipped
+          trigger: "skip once"
+        - name: paused
+          trigger: "pause"
+        - name: cancel-open
+          trigger: "open the cancel dialog"
+        - name: cancelled
+          trigger: "confirm cancel"
+    - route: checkout/error/index.html
+      states:
+        - name: card-declined
+          trigger: "card declined"
+        - name: bank-verification
+          trigger: "3DS verification required"
+        - name: session-expired
+          trigger: "checkout session lapses"
+    - route: admin/staff/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no staff"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/orders/abandoned/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no abandoned checkouts"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/payments/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no payments"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/collections/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no collections"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/gifts/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no gift cards"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/compliance/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no requests"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/content/pages/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no pages"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/files/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no files"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/markets/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no markets"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/audit/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: empty
+          trigger: "no events"
+        - name: no-match
+          trigger: "filter to zero results"
+        - name: loading
+          trigger: "slow network"
+    - route: admin/returns/rma-0987/index.html
+      states:
+        - name: default
+          trigger: "load"
+    - route: admin/customers/cl-8801/index.html
+      states:
+        - name: default
+          trigger: "load"
+    - route: admin/orders/sh-1042/refund/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit an amount"
+        - name: error
+          trigger: "submit an invalid amount"
+    - route: admin/orders/sh-1042/ship/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit tracking"
+        - name: error
+          trigger: "submit without a carrier"
+    - route: admin/products/new/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit a field"
+        - name: error
+          trigger: "save without a title"
+    - route: admin/inventory/arden-carafe-clear/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "adjust the quantity"
+        - name: error
+          trigger: "submit without a reason"
+    - route: admin/discounts/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit the form"
+        - name: error
+          trigger: "save an invalid value"
+    - route: admin/settings/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit a key name"
+        - name: error
+          trigger: "create without a name"
+    - route: admin/settings/shop/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit a field"
+        - name: error
+          trigger: "save with an invalid email"
+    - route: admin/settings/shipping/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit a rate"
+        - name: error
+          trigger: "save a negative rate"
+    - route: admin/settings/tax/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit a region"
+        - name: error
+          trigger: "save an invalid rate"
+    - route: admin/settings/payments/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "toggle test mode"
+        - name: error
+          trigger: "save without a webhook"
+    - route: admin/settings/privacy/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit banner text"
+        - name: error
+          trigger: "save empty copy"
+    - route: admin/settings/notifications/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "toggle a channel"
+        - name: error
+          trigger: "save with no channel"
+    - route: admin/settings/policies/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: dirty
+          trigger: "edit a policy"
+        - name: error
+          trigger: "save empty text"
+    - route: admin/reports/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: loading
+          trigger: "run a report"
+        - name: error
+          trigger: "report fails"
+    - route: admin/analytics/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: loading
+          trigger: "change the range"
+        - name: error
+          trigger: "chart fetch fails"
+    - route: admin/login/mfa/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: error
+          trigger: "enter an incorrect code"
+    - route: admin/login/recovery/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: error
+          trigger: "enter an invalid code"
+    - route: admin/login/forgot/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: error
+          trigger: "submit an invalid email"
+    - route: admin/login/reset/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: error
+          trigger: "submit a weak password"
+    - route: admin/invite/index.html
+      states:
+        - name: default
+          trigger: "load"
+        - name: error
+          trigger: "submit a weak password"

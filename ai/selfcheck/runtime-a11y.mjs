@@ -68,7 +68,7 @@ const CUSTOM_CHECKS = `(() => {
 
   for (const btn of document.querySelectorAll('.ad-topbar__search')) {
     const name = (btn.getAttribute('aria-label') || '').trim() || btn.innerText.trim();
-    if (!name || !/搜索/.test(name)) problems.push('search-name: ' + label(btn) + ' name=' + JSON.stringify(name));
+    if (!name || !/搜索|Search/i.test(name)) problems.push('search-name: ' + label(btn) + ' name=' + JSON.stringify(name));
   }
 
   for (const sep of document.querySelectorAll('[role="separator"]')) {

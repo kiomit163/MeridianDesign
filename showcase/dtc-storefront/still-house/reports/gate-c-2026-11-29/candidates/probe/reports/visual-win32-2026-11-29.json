@@ -1,0 +1,59 @@
+{
+  "mode": "update",
+  "root": "D:\\AiCode\\Meridian Design\\showcase\\dtc-storefront\\still-house",
+  "threshold": 0.001,
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "pages": 1,
+  "shots": 3,
+  "failed": 0,
+  "quantified_failures": 0,
+  "quantified_notes": 3,
+  "results": [
+    {
+      "page": "account/login/index.html",
+      "width": 375,
+      "name": "account-login--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "account/login/index.html",
+      "width": 768,
+      "name": "account-login--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "account/login/index.html",
+      "width": 1440,
+      "name": "account-login--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    }
+  ]
+}

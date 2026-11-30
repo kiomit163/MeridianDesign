@@ -1,0 +1,101 @@
+{
+  "mode": "update",
+  "root": "D:\\AiCode\\Meridian Design\\showcase\\dtc-storefront\\still-house",
+  "threshold": 0.001,
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "pages": 2,
+  "shots": 6,
+  "failed": 0,
+  "quantified_failures": 0,
+  "quantified_notes": 6,
+  "results": [
+    {
+      "page": "account/subscriptions/index.html",
+      "width": 375,
+      "name": "account-subscriptions--375.png",
+      "width_px": 375,
+      "height_px": 1763,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "account/subscriptions/index.html",
+      "width": 768,
+      "name": "account-subscriptions--768.png",
+      "width_px": 768,
+      "height_px": 1202,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "account/subscriptions/index.html",
+      "width": 1440,
+      "name": "account-subscriptions--1440.png",
+      "width_px": 1440,
+      "height_px": 1194,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "account/subscriptions/sub-2210/index.html",
+      "width": 375,
+      "name": "account-subscriptions-sub-2210--375.png",
+      "width_px": 375,
+      "height_px": 2236,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "account/subscriptions/sub-2210/index.html",
+      "width": 768,
+      "name": "account-subscriptions-sub-2210--768.png",
+      "width_px": 768,
+      "height_px": 1739,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "account/subscriptions/sub-2210/index.html",
+      "width": 1440,
+      "name": "account-subscriptions-sub-2210--1440.png",
+      "width_px": 1440,
+      "height_px": 1498,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    }
+  ]
+}

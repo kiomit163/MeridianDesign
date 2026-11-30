@@ -30,6 +30,7 @@ const loadOrder = [
   "assets/vendor/meridian/meridian-ui.css",
   "assets/vendor/meridian/site.css",
   "assets/css/storefront.css",
+  "assets/vendor/meridian/admin.css",
 ];
 
 const read = (p) => readFileSync(p, "utf8");
@@ -84,6 +85,7 @@ const report = {
     untrustedHtmlSinks: [],
     expiredDates: [],
     pageHygiene: [],
+    stageMismatch: [],
   },
   counts: {},
   jsonldTypes: {},
@@ -163,6 +165,18 @@ for (const p of pages) {
   const skip = /class="[^"]*(?:skip|skiplink)[^"]*"/i.test(html) || /href="#main"/i.test(html);
   if (h1 !== 1 || lang.toLowerCase() !== "en" || !viewport || !skip) {
     report.issues.pageHygiene.push({ page, h1, lang, viewport, skip });
+  }
+
+  const htmlTag = /<html\b[^>]*>/i.exec(html)?.[0] || "";
+  const adminStage = /class="[^"]*\bstage-admin\b/.test(htmlTag);
+  if (page.startsWith("admin/")) {
+    if (!adminStage) report.issues.stageMismatch.push({ page, detail: "admin page missing stage-admin on <html>" });
+    if (/class="[^"]*\bsf-/.test(html)) report.issues.stageMismatch.push({ page, detail: "admin page uses sf-* class" });
+    if (/href="[^"]*\b(?:site|storefront)\.css"/.test(html)) report.issues.stageMismatch.push({ page, detail: "admin page links storefront css" });
+  } else {
+    if (adminStage) report.issues.stageMismatch.push({ page, detail: "storefront page carries stage-admin" });
+    if (/class="[^"]*\bad-/.test(html)) report.issues.stageMismatch.push({ page, detail: "storefront page uses ad-* class" });
+    if (/href="[^"]*\badmin\.css"/.test(html)) report.issues.stageMismatch.push({ page, detail: "storefront page links admin.css" });
   }
 
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
@@ -257,9 +271,14 @@ for (const [name, where] of tokenUsed) {
 }
 
 for (const [cls, where] of uses) {
-  if (/^sf-/.test(cls) && !classDefs.has(cls)) report.issues.undefinedClasses.push({ cls, where: [...where].slice(0, 6) });
+  if (/^(sf|ad)-/.test(cls) && !classDefs.has(cls)) report.issues.undefinedClasses.push({ cls, where: [...where].slice(0, 6) });
 }
 for (const cls of classDefs) {
+  // The dead-class ratchet stays on the sf- tree only. The ad- tree is guarded by
+  // the undefined-class check above (typos fail) and by the admin recipes; folding
+  // ad- into this ratchet would require growing dead-classes-baseline.json by ~70
+  // pre-consumption entries (HC-22 forbids growth) and would fail every per-page
+  // gate until the whole admin tree exists.
   if (/^sf-/.test(cls) && !uses.has(cls)) report.issues.deadClasses.push(cls);
 }
 report.issues.deadClasses.sort();
@@ -311,6 +330,7 @@ report.counts = {
   untrustedHtmlSinks: report.issues.untrustedHtmlSinks.length,
   expiredDates: report.issues.expiredDates.length,
   pageHygiene: report.issues.pageHygiene.length,
+  stageMismatch: report.issues.stageMismatch.length,
   innerHtmlOccurrences: report.innerHtmlOccurrences,
   inlineStyleAttrs: report.inlineStyleAttrs,
 };
@@ -320,7 +340,7 @@ for (const p of pages) report.counts.images += (read(p).match(/<img\b/gi) || [])
 const hardKeys = [
   "missingAlt", "missingDimensions", "brokenRefs", "duplicateIds", "rawColors",
   "inlineViolations", "undefinedTokens", "undefinedClasses", "important",
-  "outlineNone", "pageHygiene", "newDeadClasses",
+  "outlineNone", "pageHygiene", "newDeadClasses", "stageMismatch",
 ];
 const hardTotal = hardKeys.reduce((n, k) => n + report.counts[k], 0);
 

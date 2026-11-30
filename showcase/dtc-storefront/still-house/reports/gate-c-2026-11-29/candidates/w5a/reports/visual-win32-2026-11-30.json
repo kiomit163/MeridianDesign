@@ -1,0 +1,152 @@
+{
+  "mode": "update",
+  "root": "D:\\AiCode\\Meridian Design\\showcase\\dtc-storefront\\still-house",
+  "threshold": 0.001,
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "pages": 3,
+  "shots": 9,
+  "failed": 0,
+  "quantified_failures": 0,
+  "quantified_notes": 9,
+  "results": [
+    {
+      "page": "gift-guide/index.html",
+      "width": 375,
+      "name": "gift-guide--375.png",
+      "width_px": 375,
+      "height_px": 3823,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "gift-guide/index.html",
+      "width": 768,
+      "name": "gift-guide--768.png",
+      "width_px": 768,
+      "height_px": 4584,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "gift-guide/index.html",
+      "width": 1440,
+      "name": "gift-guide--1440.png",
+      "width_px": 1440,
+      "height_px": 3415,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "reviews/index.html",
+      "width": 375,
+      "name": "reviews--375.png",
+      "width_px": 375,
+      "height_px": 2975,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "reviews/index.html",
+      "width": 768,
+      "name": "reviews--768.png",
+      "width_px": 768,
+      "height_px": 2050,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "reviews/index.html",
+      "width": 1440,
+      "name": "reviews--1440.png",
+      "width_px": 1440,
+      "height_px": 1917,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/builder/page-12/index.html",
+      "width": 375,
+      "name": "admin-builder-page-12--375.png",
+      "width_px": 375,
+      "height_px": 1266,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/builder/page-12/index.html",
+      "width": 768,
+      "name": "admin-builder-page-12--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    },
+    {
+      "page": "admin/builder/page-12/index.html",
+      "width": 1440,
+      "name": "admin-builder-page-12--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "result": "baseline"
+    }
+  ]
+}
