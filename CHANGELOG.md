@@ -2,6 +2,45 @@
 
 本项目遵循"任何视觉可见的值变更 ≥ MINOR；语义重指向 / 删 token / 改变默认舞台 = MAJOR + 迁移说明"。
 
+## 1.8.0 — 2026-12-02
+
+> 规范与参考实现、版本七源与 still-house 字节副本已同步到 **1.8.0**；win32 v6 视觉基线已重签（300 张，见 `reports/re-sign-2026-12-02/APPROVAL.md`）；linux v2 为迁移前历史，待 Linux/CI 重签。
+
+### Changed（视觉方向）
+
+- **默认卡改为「无描边 + e1 轻阴影」**：`docs/02 §5.1/§5.2` 重写表面轴，`docs/04 §三` 将 e1 设为默认卡片分离层，`components/18` Card 契约与 `ai/AGENTS.md` 舞台表同步；`filled` / `tinted` 降为显式弱化档，白卡描边兜底与「无描边卡不得加阴影」旧规废止。
+- **选中态去左侧竖线**：`docs/02 §四` 删除“左侧指示条”表述；`components/18` 新增 Sidenav 状态矩阵（hover 必须可见；selected = 底色 + 字重；禁止 `inset ±2px` / 单边竖线）；卡片选中改用整圈 ring；RTL 不再需要竖线镜像。
+- **决策登记**：`docs/00` 新增 O26（默认卡/选中态）与 O27（`.sf-summary-card` 归类）；决策页 `docs/decisions/2026-12-02-sf-summary-card.md`。
+
+### Implementation（2026-12-02）
+
+- `.m-card`：默认无描边 + e1（两舞台一致）；卡内装饰性 header/footer 横线默认关闭；`filled` / `tinted` 保持无阴影弱化档；嵌套卡取消第二层阴影；`data-card-grid` 单元继续用共用边线，不消费 e1。
+- `.m-sidenav` / `.m-shell__sidenav`：选中态移除 `inset 2px` 左侧竖线与 RTL 镜像，保留 hover 状态层；Tabs 激活态仍为水平下划线。
+- `.sf-summary-card`：归类为默认 e1 卡，`--m-bg-band` → `--m-bg-surface` + `--m-shadow-e1`；决策页 `docs/decisions/2026-12-02-sf-summary-card.md`。
+- `ai/admin.css`：移除 `.ad-detail__aside .m-card { box-shadow:none }` 旧覆盖，回到默认 e1。
+- `ai/tokens.css` / `ai/tokens.json`：后台 `card-shadow` 由 `none` 改为 `var(--m-shadow-e1)` / `shadow-e1`；`--m-card-border` 仅保留给共享边线网格。
+- 同步 `showcase/.../assets/vendor/meridian` 的 `tokens.css` / `meridian-ui.css` / `admin.css` 与 `assets_md5.txt`。
+- 同步 still-house `.agents` 技能参考副本（`component-contracts.md` / `design-philosophy.md` / `agents-spec.md`）与本地 `design-contract.md` 迁移注记；`design-system.html` 的 c42/c48 标注同步为新规则。
+- **质量证据**：`components/component-quality.json` 的 c42 Sidenav / c48 Card 由 `incomplete` 升为 `complete`，审计抽样 10 → 12；Sidenav disabled 状态补 CSS 与 specimen。
+- **版本**：七源统一 `1.8.0`；`qa-yaml.test` 路由数断言由 10 修正为 100（Gate C 后遗留）。
+
+### Baseline（win32 v6，2026-12-02）
+
+- 100 路由 × 3 视口 = **300 张**；`visual update: 300 shots, 0 failing`。
+- 重签前：`300 shots, 1 failing`（`cart--1440`，0.2316%，摘要卡 e1）；0 尺寸不符 / 0 量化失败。
+- 重签后：`300 shots, 0 failing`，300/300 pass。
+- v5→v6 哈希差异：**168 changed / 132 same / 0 added / 0 missing**（162 admin + 3 cart + 3 account）。
+- 清单：`reports/re-sign-2026-12-02/baseline-win32-v6.sha256`（300 行），清单 sha256 `547d934c0089c8c20888f4d6f28bddd29ca2ac52876a6d62c9a171681f22d6a8`。
+- v5 归档：`reports/re-sign-2026-12-02/archive-v5-live-expected/`；v4 30/30 + v5 270/270 OK；74 张非清单历史图移至 `win32-stale/`。
+- linux v2 为迁移前历史，本机 Docker daemon 不可用，未产出/未签 linux。
+
+### Gates
+
+- `node ai/validate.mjs . --exclude ai/selfcheck/fixtures --baseline ai/selfcheck/r18-baseline.json`：0 violations。
+- `npm test`：**322/322 通过**（qa-yaml 路由数断言修正为 100）。
+- `npm run verify`：**exit 0**——a11y 8 combos、behavior 48 checks、ax 全匹配（含新增 disabled Sidenav 节点）、i18n 2 locales × 28 keys、l10n 24 checks。
+- `npm run verify:showcase`：**exit 0**——static 0 硬违规、data 12/12、a11y 60 combos、**visual check 300 shots / 0 failing**、behavior 43 checks、perf PASS（LCP 136–208ms，CLS 0）。
+
 ## 未发布 · v1.7.0（进行中：依据 `docs/superpowers/plans/2026-11-05-wiring-and-baseline-remediation-v1.7.0.md`）
 
 > 依据：2026-11-05 独立评审（趋势对标 / 产物兑现 / 机器门有效性三轴）。本轮主线是**接线**：

@@ -72,7 +72,7 @@ Semantic categories: `bg-*` (page/surface/surface-hover/surface-selected/inset/b
 | Shell topology | Canvas（`--m-bg-page`）+ 按卡型分层（见 docs/02 §五 卡片三分法） | A for record pages, **B · Chrome+Work-surface for multi-pane shells** (docs/02 §五) |
 | Body text | 16px (`text-lg`) | 14px (`text-md`) |
 | Density | airy, sections `--m-space-section` | **row 48px comfortable 默认**；`[data-density="productive"]` 切 36px |
-| Card separation | `tinted` gray card on white, no border; white-card fallback keeps 1px border | filled white card on ink-2, no border; shadow by exception |
+| Card separation | default no border + `--m-shadow-e1`; explicit `filled`/`tinted` are flat weak variants; product card is containerless (no shadow) | default no border + `--m-shadow-e1`; explicit `filled`/`tinted` are flat weak variants |
 | Motion | expressive allowed (450–600ms on entry) | restrained (100–300ms) |
 | Buttons | primary CTA `--m-btn-h-cta` (52px) | standard `--m-btn-h-md` (36px) |
 | Primary color | `--m-primary` re-pointed to **near-black ink** (dark theme: near-white) — product imagery is the protagonist | `--m-primary` = brand green |
@@ -98,6 +98,7 @@ State priority (highest wins): `disabled` → `loading` → `active` → `focus-
 - Hover/press on tinted components: overlay `color-mix(in oklab, currentColor var(--m-state-hover), transparent)` (pressed 12%, selected 10%).
 - Solid fills: use `-hover`/`-active` semantic tokens. The single rule is **move away from the current endpoint**: light theme darkens (9→10), dark theme lightens (9→8). Storefront primary is an endpoint colour — near-black in light (hover lightens 8%, pressed 14%) and near-white in dark (hover darkens to `ink-4`, pressed to `ink-5`). Never copy the light-theme direction into dark.
 - Transitions: `transition: background-color, border-color, color, box-shadow var(--m-duration-150) var(--m-ease-standard)`.
+- Selection: sidebar/tab items use a background rung + medium weight; selected cards use a full-perimeter ring. Never use a one-sided vertical bar (`inset ±2px 0 0` / `border-inline-start`) as a selection cue.
 - Every async action shows a loading state within 100ms (button spinner or skeleton — never both a spinner AND a frozen layout).
 - `prefers-reduced-motion` 由 tokens.css 全局降级；不得用 per-component override 放宽全局降级；组合层自有 keyframes（如 `.rv-*`）必须自带 reduced-motion 守卫（见 `:87`）。
 

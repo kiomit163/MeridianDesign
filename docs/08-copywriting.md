@@ -95,7 +95,7 @@ critical:"Payments are disabled because your billing information expired."      
 3. 文案不得暗示"完全真实""纯人工"或"无修饰"；来源只允许 `docs/10 §2.4` 的四值枚举。
 4. 图像披露不与促销文案合并（"AI-generated image · 20% off" ❌）——披露必须独立可读。
 
-## 验证口径（v1.7.0）
+## 验证口径（v1.8.0）
 
 - 320px 视口无横向滚动（Rule-0）。
 - 200% 文本缩放：以 720px 视口模拟 1440 设计稿 @200%，无横向滚动且主 CTA 可达。

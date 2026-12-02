@@ -17,7 +17,7 @@ test(":root 已经给出前台近黑主操作", () => {
 test("后台才是必须显式声明的那一侧", () => {
   assert.match(block(".stage-admin"), /--m-primary:\s*var\(--m-brand-9\)/);
   assert.match(block(".stage-admin"), /--m-fg-link:\s*var\(--m-brand-11\)/);
-  assert.match(block(".stage-admin"), /--m-card-shadow:\s*none/);
+  assert.match(block(".stage-admin"), /--m-card-shadow:\s*var\(--m-shadow-e1\)/);
   assert.match(block(".stage-admin"), /--m-body-fs:\s*var\(--m-text-md\)/);
 });
 test("主题类可与舞台类同元素", () => {

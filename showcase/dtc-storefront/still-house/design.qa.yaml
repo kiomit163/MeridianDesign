@@ -1,22 +1,24 @@
-# Still House · Design QA protocol (approved 2026-11-29)
+# Still House · Design QA protocol (approved 2026-12-02)
 # Consumed by ai/selfcheck/showcase-static.mjs, showcase-visual.mjs,
 # runtime-a11y.mjs --profile showcase, and verify:showcase.
 
 version: 1
 root: showcase/dtc-storefront/still-house
 approved:
-  date: 2026-11-30
-  scope: win32 v5 + linux v2 (current); v1/v2/v3/v4/linux-v1 historical (v4 = 10 pages x 3 viewports = 30 shots; v5 = +90 routes x 3 = 270 shots)
+  date: 2026-12-02
+  scope: win32 v6 (current, v1.8.0, 100 routes x 3 = 300 shots); win32 v5/v4 and linux v2 historical; linux pending Linux/CI re-sign
   manifests:
+    win32_v6: reports/re-sign-2026-12-02/baseline-win32-v6.sha256
     win32_v5: reports/gate-c-2026-11-29/baseline-candidate-win32.sha256
     win32_v4: reports/gate-b-2026-11-29/baseline-candidate/win32.sha256
-    linux_v2: reports/refine-2026-11-29/baseline-sha256-linux-v2.txt
+    linux_v2_historical: reports/refine-2026-11-29/baseline-sha256-linux-v2.txt
     win32_v2_historical: reports/refine-2026-11-29/baseline-sha256-v2.txt
     linux_v1_historical: reports/refine-2026-11-29/baseline-sha256-linux-v1.txt
     win32_v1_historical: reports/refine-2026-11-29/baseline-sha256-v1.txt
   archived_v1: reports/refine-2026-11-29/screenshots/approved-v1
   archived_linux_v1: reports/refine-2026-11-29/screenshots/approved-linux-v1
-  linux_note: generated in Docker Debian + Chromium 156; compare on first CI Ubuntu run
+  archived_v5: reports/re-sign-2026-12-02/archive-v5-live-expected/win32
+  linux_note: linux v2 is pre-v1.8 historical; regenerate on Linux/CI and re-sign before claiming Linux parity
 
 demo_policy: "cart seed only with ?demo=1 or empty-cart button"
 

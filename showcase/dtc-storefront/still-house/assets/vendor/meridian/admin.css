@@ -325,7 +325,6 @@
 .ad-detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--m-space-4); align-items: start; }
 .ad-detail__main { display: flex; flex-direction: column; gap: var(--m-space-4); min-width: 0; }
 .ad-detail__aside { display: flex; flex-direction: column; gap: var(--m-space-4); position: sticky; top: calc(56px + var(--m-space-4)); }
-.ad-detail__aside .m-card { box-shadow: none; }
 
 .ad-summary-line {
   display: flex; align-items: baseline; justify-content: space-between; gap: var(--m-space-3);

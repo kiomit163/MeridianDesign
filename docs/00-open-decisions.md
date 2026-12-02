@@ -9,7 +9,7 @@
 | O3 | 阶位单调性是否作为硬约束 | v1.4 已修正 ink-9→12 的倒挂并加亮度单调性回归；其余色带仍按"用途为准 + 倒挂登记"，硬约束需 MAJOR 重生成 | 全色带 | 需要时另开 |
 | O4 | 是否提供带行为的官方参考实现（headless + conformance） | **已解决（v1.4）**：`npm run a11y` 用 axe-core + Chrome CDP 跑 5 个页面（WCAG A/AA + 320px）；参考实现仍只有 CSS，行为层契约由组件规范约束 | 组件层、S4 | 已关闭 |
 | O5 | 图表是否独立色板（现 8 色取自语义色带） | **已解决（v1.4）**：独立 8 色 `--m-chart-*`；对白底/深底 ≥3:1，CVD 模拟最小 ΔE2000 浅色 ≥12 / 深色 ≥10（`chart-cvd.test.mjs`） | 数据可视化 | 已关闭 |
-| O6 | ~~87 演示 vs 22 契约~~ **已裁定（v1.6）**：契约规模以 `components/18` 的 `##` 分组为准（当前 **15 组组件契约 + 3 份状态契约**），不再引用历史数字；演示数量（87）保留，但不再充当契约规模的度量 | 数字口径已统一并由测试守护 | — | 已关闭 |
+| O6 | ~~87 演示 vs 22 契约~~ **已裁定（v1.6）**：契约规模以 `components/18` 的 `##` 分组为准（当前 **18 组组件契约 + 3 份状态契约**），不再引用历史数字；演示数量（87）保留，但不再充当契约规模的度量 | 数字口径已统一并由测试守护 | — | 已关闭 |
 | O7 | core / commerce / console 包边界（多窗格外壳规则现混在电商规范内） | 未定 | 版本与决策耦合 | S6 |
 | O9 | demo 层 R01/R11 整体豁免 vs 区段级 | **已解决（v1.4）**：demo 层纳入 R01/R11；`design-system.html` 静态源 0 裸色 / 0 primitive，ramp 浏览器仅通过运行时动态 `var()` 注入 | 治理 / 校验器 | 已关闭 |
 | O10 | 后台侧栏在 768–1023px 是否要自动收成图标轨道 | **已解决（v1.5）**：`.m-shell__sidenav` 与 `.ad-sidenav` 统一为 ≤1024 → 56px 图标轨，<768 → 抽屉，≥1024 → 240px（可手动 64px） | 后台外壳 / 密度 | 已关闭 |
@@ -24,6 +24,8 @@
 | O23 | `.m-crumbs` 没有当前项样式（`aria-current="page"` 无色阶/字重变化），06 只能内联 `color` / `font-weight` 复刻；02 的今日项则靠 `is-active`。同一语义两种实现 | 未定；需补 `.m-crumbs [aria-current="page"]` 并删内联（R18 会随之下降） | 组件契约缺口 | v2.0 |
 | O24 | `.ad-sidenav` 刻意不声明 width（依赖 `.m-shell__sidenav` 的 56/240 两档），组合层单独引用时没有宽度；admin/14 未记录 `.ad-topbar` 的搜索/通知/账户顺序与 `.ad-builder` 三栏结构 | 未定；builder 结构仍只在 06 的呈报清单里 | 组合层文档债 | v2.0 |
 | O25 | PDP 数量步进器（44px）与加购 CTA（52px）同排高度不一致；`.sf-buyrow` 只拉伸外框、内部三段仍 44px，且该组合类未文档化且零消费者。页面用 `.m-row` 手搓，六门全绿仍可出厂 | **已裁定并修复（v1.7 补丁）**：`.sf-buyrow` 把外框与三个子控件一起对齐到 `--m-btn-h-cta`；PDP 改用该组合类；`storefront/11` 与 `components/18` 补契约；a11y 门新增计算高度断言 | 购买箱 / 同排基线 | 已关闭 |
+| O26 | 默认卡分离与选中态指示：卡片是否保留描边/底色差兜底；侧边栏 tab 与卡片选中是否保留左侧竖线 | **已关闭（v1.8.0，2026-12-02）**：默认卡统一「无描边 + e1 轻阴影」；侧边栏 tab / 卡片选中禁用左侧竖线——导航用底色 + 字重，卡片用整圈 ring；`filled` / `tinted` 仅作显式弱化档。规范、参考实现、showcase 字节副本与 win32 v6 视觉基线均已落地（300 张，见 `reports/re-sign-2026-12-02/APPROVAL.md`）；linux v2 为迁移前历史，待 Linux/CI 重签 | 卡片表面轴 / 导航选中态 / 视觉基线 | 已关闭 |
+| O27 | `.sf-summary-card` 归类：默认 e1 卡还是 tinted 弱化档 | **已关闭（v1.8.0，2026-12-02）**：归入默认 e1 卡（无描边 + `--m-shadow-e1`），不再用 `--m-bg-band` 平铺；决策页 `docs/decisions/2026-12-02-sf-summary-card.md`；win32 v6 基线已重签 | 卡片表面轴 / 样张消费 | 已关闭 |
 | O-新1 | 演示购物车种子改为显式触发（`[Pending Legal Review]`） | 未定；`site.js:181-188` 空存储即写入 2 件商品，与 HC-09 冲突；Gate B 改为仅 `?demo=1` 或空车态按钮触发，法务口径待审 | 全部 47 页徽标与购物车抽屉 | Gate B · 待法务 |
 | O-新2 | `--m-bg-editorial` 消费 `--m-paper-warm` | 已裁定（Gate B · D-5）：新增语义令牌 `--m-bg-editorial`（系统默认 = `--m-bg-inset`），Still House 覆盖为 `--m-paper-warm`，用于叙事带 | Tier 2 Axis 2 表面色温 | 已关闭 |
 | O-新3 | Journal sticky TOC + 阅读进度已实现（Gate B） | 已实现（Gate B · D-6）：`journal/imperfect-glaze` 加载 `.sf-progress` 与 sticky `.sf-toc` | Journal 原型 | 已关闭 |

@@ -714,7 +714,7 @@ html [hidden] { display: none; }
 .sf-line__rm { border: 0; background: none; padding: 0; font: inherit; font-size: var(--m-text-xs); color: var(--m-fg-subtle); text-decoration: underline; cursor: pointer; }
 .sf-line__rm:hover { color: var(--m-critical-fg); }
 .sf-line__price { font-size: var(--m-text-md); font-variant-numeric: tabular-nums; text-align: end; }
-.sf-summary-card { background: var(--m-bg-band); border-radius: var(--m-radius-lg); padding: var(--m-space-6); display: flex; flex-direction: column; gap: var(--m-space-4); position: sticky; inset-block-start: calc(var(--m-header-h) + var(--m-space-4)); }
+.sf-summary-card { background: var(--m-bg-surface); box-shadow: var(--m-shadow-e1); border-radius: var(--m-radius-lg); padding: var(--m-space-6); display: flex; flex-direction: column; gap: var(--m-space-4); position: sticky; inset-block-start: calc(var(--m-header-h) + var(--m-space-4)); }
 .sf-summary-row { display: flex; justify-content: space-between; gap: var(--m-space-4); font-size: var(--m-text-sm); }
 .sf-summary-row .v { font-variant-numeric: tabular-nums; font-weight: var(--m-weight-medium); }
 .sf-summary-total { border-block-start: 1px solid var(--m-border-strong); padding-block-start: var(--m-space-3); font-size: var(--m-text-lg); font-weight: var(--m-weight-semibold); }

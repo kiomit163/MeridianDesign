@@ -55,16 +55,18 @@ progress: complete(✓) | partial(◔) | empty  ← 可选进度点（Polaris Ba
 
 ## Card
 
-stage 决定默认分离方式：后台 `bg-surface` 白卡 on ink-2 画布（无描边）；前台优先 `tinted` 灰卡（无描边），白卡兜底才带 1px 描边。radius-lg/xl（stage 决定）+ padding 16/24；头部插槽（标题 + 动作区）、主体、底部动作条；卡内 header/footer 横线仅兜底白卡保留。可折叠手风琴变体（chevron 200ms）。嵌套卡禁用第二层阴影（用 bg-inset 区分）。
+stage 决定圆角与内距：radius-lg/xl（stage 决定）+ padding 16/24；默认卡为**无描边 + `--m-shadow-e1`**（两舞台一致）；头部插槽（标题 + 动作区）、主体、底部动作条；卡内装饰性 header/footer 横线默认关闭，数据型卡需要功能性分隔时才显式开启 `--m-card-divider`。可折叠手风琴变体（chevron 200ms）。嵌套卡禁用第二层阴影（用 `filled` / `tinted` 或 `bg-inset` 区分）。
 
-**表面轴**（`data-surface`，封闭集）：默认（按舞台：后台 filled / 前台白卡描边）· `filled`（纯填充，无描边无阴影）· `tinted`（灰卡，无描边无阴影；前台默认）· `elevated`（无描边 + e1）。启用 `filled`/`tinted` 的前提是**画布 ≠ 卡片色**，否则卡片消失（见 docs/02 §5.1）。无描边卡内的 `--m-card-divider` 必须为 transparent。
+**表面轴**（`data-surface`，封闭集）：默认（无描边 + e1）· `filled`（纯填充，无描边无阴影；嵌套/密集区）· `tinted`（灰卡，无描边无阴影；弱化档）· `elevated`（显式 e1，与默认同值，用于钉死语义）。`filled` / `tinted` 的前提是**画布 ≠ 卡片色**，且不得再叠 e1 或装饰性描边（见 docs/02 §5.1）。
+
+**选中卡**：可选卡片（支付方式 / 配送选项 / 元素槽等）选中时用**整圈 ring**（`border-color: var(--m-primary)` + `box-shadow: 0 0 0 1px var(--m-primary)`）加可选 `--m-primary-tint`；**禁止左侧竖线/单边指示条**。`data-card-grid` 单元不消费默认 e1。
 
 **共享边缘网格**（`data-card-grid`，v1.6）：n 张卡片拼成一张表，相邻卡片共用一条线（4n 条 → n+1 条）。
 
 | 层 | 规则 |
 |---|---|
 | 容器 | `display: grid` + `gap: 0` + 1px 外环（`box-shadow`，不占布局） |
-| 单元 | `border: 0`，只用 `inset` 画左/上两条线；右/下由邻居或容器提供，天然不重叠 |
+| 单元 | `border: 0`，不消费默认 e1；只用 `inset` 画左/上两条线；右/下由邻居或容器提供，天然不重叠 |
 | 列数 | 旋钮 `--m-card-grid-cols`（未声明取 3），不得写死 `grid-template-columns` |
 | 圆角 | **0**。共享线在四角会断开，圆角与"一张表"的语义冲突 |
 | hover | 用 `bg-surface-hover` 底色，**不加阴影**——加阴影会让单元浮出网格，破坏共用边 |
@@ -72,9 +74,25 @@ stage 决定默认分离方式：后台 `bg-surface` 白卡 on ink-2 画布（�
 
 > 对照依据：Arco 的 `.arco-card-grid` 用 5 条 `box-shadow` 同时画外框与内分隔线，卡片自身无 border。
 
-## Tabs
+## Tabs / Sidenav
 
-下划线式（后台）/ 药丸式（前台）二选一；激活下划线 2px primary；键盘 ←→ 循环；`role="tablist/tab/tabpanel"`。**PDP 信息区禁用 Tabs**（storefront/11-storefront-pdp.md 结论：用手风琴）。
+下划线式（后台）/ 药丸式（前台）二选一；激活下划线 2px primary（水平下划线，不得改为左侧竖线）；键盘 ←→ 循环；`role="tablist/tab/tabpanel"`。**PDP 信息区禁用 Tabs**（storefront/11-storefront-pdp.md 结论：用手风琴）。
+
+### Sidenav 侧边导航（v1.8）
+
+| 状态 | 规格 |
+|---|---|
+| default | 透明底，`--m-fg-muted`；图标 16/20，标签 `--m-text-sm` |
+| hover | 状态层叠加 `color-mix(in oklab, var(--m-fg) 8%, transparent)`；落在 chrome 壳内可用 `--m-bg-chrome-hover`。hover 必须与选中态可区分 |
+| selected / current | `--m-bg-chrome-selected` 底 + `--m-fg` 文字 + `--m-weight-medium`。**禁止左侧竖线/指示条**（`inset ±2px 0 0`、`border-inline-start` 等一律不用）；RTL 无镜像需求 |
+| focus-visible | 全局 outline 焦点环（tokens.css 唯一来源），不得移除 |
+| disabled | `aria-disabled="true"` + `--m-fg-disabled`；不响应指针 |
+| rail | ≤1024 → 56px / 手动 64px；标签用 sr-clip 保留可访问名，选中态仍只用底色 + 字重 |
+
+- 语义挂点：当前页 `aria-current="page"` + `.is-active`，整树恰一个。
+- hover 是必需态：选中项不用竖线，但必须保留与未选中项可辨的 hover 反馈。
+- 选中态的第二线索是字重，不是竖线；需要更强对比时提高选中底色梯度（`chrome-selected` 两档更深），不加单边条。
+- 范围：覆盖侧栏主项、子导航与设置导航；卡片选中见 `## Card`（整圈 ring）。
 
 ## Accordion
 

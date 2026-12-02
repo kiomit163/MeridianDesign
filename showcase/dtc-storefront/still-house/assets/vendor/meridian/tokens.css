@@ -1,5 +1,5 @@
 /* ============================================================================
-   MERIDIAN DESIGN SYSTEM — Design Tokens v1.7.0
+   MERIDIAN DESIGN SYSTEM — Design Tokens v1.8.0
    面向欧美市场的电商视觉设计规范 · 机器可读令牌层
    ----------------------------------------------------------------------------
    命名语法:  --m-{category}-{concept}(-{variant})(-{state})
@@ -459,7 +459,7 @@
   --m-primary-border: var(--m-brand-8);
   --m-fg-link: var(--m-brand-11);
   --m-fg-link-hover: var(--m-brand-12);
-  --m-card-shadow: none;
+  --m-card-shadow: var(--m-shadow-e1);
   --m-card-radius: var(--m-radius-lg);
   --m-overlay-blur: 0px;
   --m-body-fs: var(--m-text-md);
@@ -630,14 +630,12 @@
 
   /* Card（radius/shadow/blur 归语义舞台层，此处不得重复声明——同特异性后者会反覆盖前台） */
   --m-card-bg: var(--m-bg-surface);
-  /* v1.7 · tinted：白画布上的灰卡（无描边）。前台默认画布与卡面同为白色，
-     filled 在那里无法成立；tinted 用一档灰完成分离，是前台"灰卡无描边"的唯一合法档。 */
+  /* v1.8 · tinted：灰卡弱化档（无描边无阴影）。默认卡已改为无描边 + e1；
+     tinted 仅在需要"更安静"的卡面且画布与卡面不同色时使用。 */
   --m-card-bg-tinted: light-dark(var(--m-bg-inset), var(--m-bg-surface-hover));
-  /* v1.6 · 卡片分隔线与语义边界分离。
-     --m-border 是"控件边界"，v1.5 为满足 3:1 把它提到 ink-6（对白 1.52:1）——这是对的。
-     但卡片描边是**装饰线**，不需要 3:1；直接复用 --m-border 会让每张卡都获得一条 1.52:1 的硬框，
-     与 1.06:1 的画布差叠加成"双弱边缘"。对照 Arco：卡片描边 1.25:1 且 bordered 是可选变体。
-     取 ink-5（对白 1.33:1）落在装饰带内，且仍明显轻于语义边界。 */
+  /* v1.8 · 共享边线 token：仅用于 [data-card-grid] 的外环/内嵌线。
+     默认卡片不再消费它（默认卡无描边 + e1）；取 ink-5（对白 1.33:1）
+     落在装饰带内，仍明显轻于语义边界。 */
   --m-card-border: var(--m-ink-5);
   --m-card-padding: var(--m-space-4);
 

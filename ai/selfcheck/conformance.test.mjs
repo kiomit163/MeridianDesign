@@ -346,7 +346,19 @@ test("表面轴：filled / tinted / elevated 与画布前提必须双向存在",
   assert.doesNotMatch(ui, /data-surface="raised"/, "raised 已更名，不得残留");
 });
 
-// v1.7 · 描边收口：装饰框只留给兜底白卡，商品卡 / tint 徽章 / 卡内横线一律关闭。
+// v1.8 · 默认卡无描边 + e1；侧栏选中无左侧竖线
+test("v1.8 视觉方向：默认卡与侧栏选中态", () => {
+  has(ui, /\.m-card\s*\{[^}]*border:\s*1px solid transparent/, "默认卡不得有装饰描边");
+  has(ui, /\.m-card\s*\{[^}]*box-shadow:\s*var\(--m-card-shadow\)/, "默认卡必须消费舞台卡片阴影");
+  has(ui, /\.m-card\s*\{[^}]*--m-card-divider:\s*transparent/, "默认卡装饰分隔线必须关闭");
+  has(ui, /\.m-card \.m-card\s*\{[^}]*box-shadow:\s*none/, "嵌套卡不得叠第二层阴影");
+  has(ui, /\.m-sidenav a:hover\s*\{[^}]*background:/, "侧栏必须保留 hover 态");
+  assert.doesNotMatch(ui, /\.m-sidenav a\.is-active\s*\{[^}]*box-shadow/, "侧栏主项选中不得有左侧竖线");
+  assert.doesNotMatch(ui, /\.m-shell__sidenav a\.is-active\s*\{[^}]*box-shadow/, "侧栏壳选中不得有左侧竖线");
+  assert.doesNotMatch(ui, /\[dir="rtl"\] \.m-sidenav a\.is-active/, "侧栏选中不得残留 RTL 竖线");
+});
+
+// v1.7 · 描边收口：商品卡 / tint 徽章 / 卡内横线一律关闭。
 test("装饰描边：商品卡、tint 徽章与卡内横线必须收口", () => {
   has(ui, /\.m-product-card\s*\{[^}]*background:\s*transparent[^}]*border:\s*1px solid transparent/, "商品卡不得有装饰框（透明 1px 保盒模型）");
   assert.doesNotMatch(ui, /\.m-product-card:hover\s*\{[^}]*box-shadow/, "商品卡 hover 不得投射阴影");

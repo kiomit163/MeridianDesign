@@ -1,6 +1,6 @@
-# Still House × Meridian v1.7 · 本地设计契约
+# Still House × Meridian v1.8.0 · 本地设计契约
 
-> 状态：**approved**（2026-11-30）：win32 v5 + linux v2 为当前批准基线（v1/v2/v3/v4 历史已签；win32 v4 = Gate B 停点 3 签字 2026-11-29；win32 v5 = Gate C 停点 F 签字 2026-11-30，新增 90 路由 × 3 视口 = 270 张，既有 10 路由沿用 v4）；linux v3 待 Linux/CI 环境。
+> 状态：**approved**（2026-12-02）：win32 v6 为当前批准基线（v1.8.0，100 路由 × 3 视口 = 300 张，见 `reports/re-sign-2026-12-02/APPROVAL.md`）；win32 v5/v4 与 linux v2 为历史基线；linux 待 Linux/CI 重签（v1/v2/v3/v4 历史见 `reports/refine-2026-11-29/APPROVAL.md`）。
 > 见 `reports/refine-2026-11-29/APPROVAL.md`；v1 归档于 `screenshots/approved-v1/`、`approved-linux-v1/`；v3 归档于 `reports/gate-b-2026-11-29/screenshots/approved-v3/`。
 > 上级规范：`ai/AGENTS.md` → `ai/tokens.css` → `docs/01–08/10` → `components/18`。
 > 本文件只登记“样张为什么这样落地”，不覆盖上级规范。
@@ -109,7 +109,7 @@ FACET_INDEX = derive(CATALOG)                 // PLP 从卡片 dataset 派生，
 - `*2` 组件未与源层合并（登记为品牌形态）。
 - 119 个 `sf-` 死类为基线；只降不升。
 - `--m-card-grid-cols` / `--m-swatch-color` 为带 fallback 的组件旋钮，未提升为全局 token（需规范提案）。
-- 视觉基线：win32 v4（Gate B 停点 3 签字）与 linux v2 为当前批准基线（2026-11-29）；linux v3 待 Linux/CI 环境；CI Ubuntu 首跑需与 linux v2 对比。
+- 视觉基线：win32 v6（2026-12-02，v1.8.0）为当前批准基线；linux v2 为迁移前历史，待 Linux/CI 重签；CI Ubuntu 首跑需与 linux v2 对比，不能声称已对齐。
 
 ## 11. Tier-2 实例化（Still House）
 

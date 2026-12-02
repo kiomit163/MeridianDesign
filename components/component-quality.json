@@ -2,8 +2,8 @@
   "_readme": "组件质量合同（R-13）。每个 design-system specimen 必须有条目；status=complete 需要状态/键盘/内容/变体/主题-locale-断点与至少一个非 specimen 证据。缺失状态写 incomplete，展示页存在不等于完成。抽查审计见 audit。",
   "schemaVersion": 1,
   "audit": {
-    "date": "2026-11-28",
-    "completed": 10,
+    "date": "2026-12-02",
+    "completed": 12,
     "sampled": [
       "c01",
       "c07",
@@ -13,10 +13,12 @@
       "c32",
       "c38",
       "c39",
+      "c42",
+      "c48",
       "c49",
       "c66"
     ],
-    "note": "10 个关键组件可追溯；其余标记 incomplete，待逐批补证。"
+    "note": "12 个关键组件可追溯；其余标记 incomplete，待逐批补证。"
   },
   "components": {
     "c01": {
@@ -519,8 +521,52 @@
     },
     "c42": {
       "name": "Sidenav 侧边导航",
-      "status": "incomplete",
-      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c42",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/conformance.test.mjs",
+        "ai/selfcheck/runtime-behavior.mjs",
+        "ai/meridian-ui.css",
+        "docs/02-color-system.md"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "selected/current",
+        "focus-visible",
+        "disabled (aria-disabled)",
+        "rail 56/64"
+      ],
+      "keyboard": [
+        "Tab 到达每个导航项",
+        "全局 :focus-visible outline 焦点环",
+        "aria-current=page 标记当前页，整树恰一个"
+      ],
+      "content": [
+        "图标 + 标签；rail 下标签 sr-clip 保留可访问名",
+        "选中态只用底色 + 字重，无左侧竖线",
+        "计数徽章可选，不承载状态语义"
+      ],
+      "variants": [
+        "m-sidenav 主项 / subnav / settingnav",
+        "240 / 56 / 64 rail",
+        "RTL 无竖线镜像需求"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
     },
     "c43": {
       "name": "PageHeader 页面标题",
@@ -549,8 +595,54 @@
     },
     "c48": {
       "name": "Card 卡片",
-      "status": "incomplete",
-      "reason": "状态/键盘/内容/变体/主题-locale-断点证据待补；展示页存在不等于质量完成"
+      "status": "complete",
+      "evidence": [
+        "design-system.html#c48",
+        "components/18-component-contracts.md",
+        "ai/selfcheck/conformance.test.mjs",
+        "ai/selfcheck/runtime-a11y.mjs",
+        "ai/meridian-ui.css",
+        "ai/tokens.css",
+        "docs/02-color-system.md"
+      ],
+      "states": [
+        "default (no border + e1)",
+        "nested (no second shadow)",
+        "filled / tinted (flat weak variants)",
+        "elevated (explicit e1)",
+        "selected card (composition ring)",
+        "card-grid cell (shared inset edge)"
+      ],
+      "keyboard": [
+        "容器本身不拦截键盘",
+        "内部交互子元素保持原生 Tab 顺序",
+        "选中卡使用整圈 ring，不改变焦点语义"
+      ],
+      "content": [
+        "header/body/footer 插槽",
+        "装饰性卡内横线默认关闭，功能性分隔显式开启",
+        "嵌套卡用 filled/tinted 或 bg-inset 区分"
+      ],
+      "variants": [
+        "default / filled / tinted / elevated",
+        "前台 radius-xl / 后台 radius-lg",
+        "data-card-grid 共享边线",
+        "选中卡 ring（.sf-payopt / .ad-elslot 组合层）"
+      ],
+      "coverage": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "locales": [
+          "en",
+          "de"
+        ],
+        "breakpoints": [
+          375,
+          1440
+        ]
+      }
     },
     "c50": {
       "name": "FilterChips 已选筛选",

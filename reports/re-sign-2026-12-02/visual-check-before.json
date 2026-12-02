@@ -1,0 +1,5348 @@
+{
+  "mode": "check",
+  "root": "D:\\AiCode\\Meridian Design\\showcase\\dtc-storefront\\still-house",
+  "threshold": 0.001,
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "pages": 100,
+  "shots": 300,
+  "failed": 1,
+  "quantified_failures": 0,
+  "quantified_notes": 291,
+  "results": [
+    {
+      "page": "index.html",
+      "width": 375,
+      "name": "index--375.png",
+      "width_px": 375,
+      "height_px": 7339,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "name": "index--768.png",
+      "width_px": 768,
+      "height_px": 8403,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "name": "index--1440.png",
+      "width_px": 1440,
+      "height_px": 5479,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "shop/index.html",
+      "width": 375,
+      "name": "shop--375.png",
+      "width_px": 375,
+      "height_px": 4290,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "shop/index.html",
+      "width": 768,
+      "name": "shop--768.png",
+      "width_px": 768,
+      "height_px": 3700,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "shop/index.html",
+      "width": 1440,
+      "name": "shop--1440.png",
+      "width_px": 1440,
+      "height_px": 2746,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "shop/tableware/index.html",
+      "width": 375,
+      "name": "shop-tableware--375.png",
+      "width_px": 375,
+      "height_px": 3243,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "shop/tableware/index.html",
+      "width": 768,
+      "name": "shop-tableware--768.png",
+      "width_px": 768,
+      "height_px": 2524,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "shop/tableware/index.html",
+      "width": 1440,
+      "name": "shop-tableware--1440.png",
+      "width_px": 1440,
+      "height_px": 2652,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "products/arden-carafe/index.html",
+      "width": 375,
+      "name": "products-arden-carafe--375.png",
+      "width_px": 375,
+      "height_px": 5456,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "products/arden-carafe/index.html",
+      "width": 768,
+      "name": "products-arden-carafe--768.png",
+      "width_px": 768,
+      "height_px": 4910,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "products/arden-carafe/index.html",
+      "width": 1440,
+      "name": "products-arden-carafe--1440.png",
+      "width_px": 1440,
+      "height_px": 3727,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "products/sable-mug/index.html",
+      "width": 375,
+      "name": "products-sable-mug--375.png",
+      "width_px": 375,
+      "height_px": 5169,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "products/sable-mug/index.html",
+      "width": 768,
+      "name": "products-sable-mug--768.png",
+      "width_px": 768,
+      "height_px": 4646,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "products/sable-mug/index.html",
+      "width": 1440,
+      "name": "products-sable-mug--1440.png",
+      "width_px": 1440,
+      "height_px": 3488,
+      "quantified": {
+        "violations": [],
+        "notes": []
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "search/index.html",
+      "width": 375,
+      "name": "search--375.png",
+      "width_px": 375,
+      "height_px": 5441,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "search/index.html",
+      "width": 768,
+      "name": "search--768.png",
+      "width_px": 768,
+      "height_px": 4707,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "search/index.html",
+      "width": 1440,
+      "name": "search--1440.png",
+      "width_px": 1440,
+      "height_px": 4035,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "cart/index.html",
+      "width": 375,
+      "name": "cart--375.png",
+      "width_px": 375,
+      "height_px": 3394,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
+      "changed_px": 328,
+      "ratio": 0.000258,
+      "result": "pass"
+    },
+    {
+      "page": "cart/index.html",
+      "width": 768,
+      "name": "cart--768.png",
+      "width_px": 768,
+      "height_px": 3044,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
+      "changed_px": 705,
+      "ratio": 0.000302,
+      "result": "pass"
+    },
+    {
+      "page": "cart/index.html",
+      "width": 1440,
+      "name": "cart--1440.png",
+      "width_px": 1440,
+      "height_px": 2122,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
+      "changed_px": 7077,
+      "ratio": 0.002316,
+      "result": "diff"
+    },
+    {
+      "page": "checkout/index.html",
+      "width": 375,
+      "name": "checkout--375.png",
+      "width_px": 375,
+      "height_px": 2796,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "checkout/index.html",
+      "width": 768,
+      "name": "checkout--768.png",
+      "width_px": 768,
+      "height_px": 2230,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "checkout/index.html",
+      "width": 1440,
+      "name": "checkout--1440.png",
+      "width_px": 1440,
+      "height_px": 1678,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "journal/imperfect-glaze/index.html",
+      "width": 375,
+      "name": "journal-imperfect-glaze--375.png",
+      "width_px": 375,
+      "height_px": 4135,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "journal/imperfect-glaze/index.html",
+      "width": 768,
+      "name": "journal-imperfect-glaze--768.png",
+      "width_px": 768,
+      "height_px": 3296,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "journal/imperfect-glaze/index.html",
+      "width": 1440,
+      "name": "journal-imperfect-glaze--1440.png",
+      "width_px": 1440,
+      "height_px": 3716,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 1 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "404.html",
+      "width": 375,
+      "name": "404--375.png",
+      "width_px": 375,
+      "height_px": 1770,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "404.html",
+      "width": 768,
+      "name": "404--768.png",
+      "width_px": 768,
+      "height_px": 1622,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "404.html",
+      "width": 1440,
+      "name": "404--1440.png",
+      "width_px": 1440,
+      "height_px": 1148,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/forgot/index.html",
+      "width": 375,
+      "name": "account-forgot--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/forgot/index.html",
+      "width": 768,
+      "name": "account-forgot--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/forgot/index.html",
+      "width": 1440,
+      "name": "account-forgot--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/reset/index.html",
+      "width": 375,
+      "name": "account-reset--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/reset/index.html",
+      "width": 768,
+      "name": "account-reset--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/reset/index.html",
+      "width": 1440,
+      "name": "account-reset--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/verify/index.html",
+      "width": 375,
+      "name": "account-verify--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/verify/index.html",
+      "width": 768,
+      "name": "account-verify--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/verify/index.html",
+      "width": 1440,
+      "name": "account-verify--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/profile/index.html",
+      "width": 375,
+      "name": "account-profile--375.png",
+      "width_px": 375,
+      "height_px": 2039,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/profile/index.html",
+      "width": 768,
+      "name": "account-profile--768.png",
+      "width_px": 768,
+      "height_px": 1543,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/profile/index.html",
+      "width": 1440,
+      "name": "account-profile--1440.png",
+      "width_px": 1440,
+      "height_px": 1302,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/notifications/index.html",
+      "width": 375,
+      "name": "account-notifications--375.png",
+      "width_px": 375,
+      "height_px": 2237,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/notifications/index.html",
+      "width": 768,
+      "name": "account-notifications--768.png",
+      "width_px": 768,
+      "height_px": 1752,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/notifications/index.html",
+      "width": 1440,
+      "name": "account-notifications--1440.png",
+      "width_px": 1440,
+      "height_px": 1511,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/privacy/index.html",
+      "width": 375,
+      "name": "account-privacy--375.png",
+      "width_px": 375,
+      "height_px": 2053,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/privacy/index.html",
+      "width": 768,
+      "name": "account-privacy--768.png",
+      "width_px": 768,
+      "height_px": 1587,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/privacy/index.html",
+      "width": 1440,
+      "name": "account-privacy--1440.png",
+      "width_px": 1440,
+      "height_px": 1305,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/credit/index.html",
+      "width": 375,
+      "name": "account-credit--375.png",
+      "width_px": 375,
+      "height_px": 2144,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/credit/index.html",
+      "width": 768,
+      "name": "account-credit--768.png",
+      "width_px": 768,
+      "height_px": 1684,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/credit/index.html",
+      "width": 1440,
+      "name": "account-credit--1440.png",
+      "width_px": 1440,
+      "height_px": 1443,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-cards/index.html",
+      "width": 375,
+      "name": "gift-cards--375.png",
+      "width_px": 375,
+      "height_px": 2263,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-cards/index.html",
+      "width": 768,
+      "name": "gift-cards--768.png",
+      "width_px": 768,
+      "height_px": 1868,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-cards/index.html",
+      "width": 1440,
+      "name": "gift-cards--1440.png",
+      "width_px": 1440,
+      "height_px": 1618,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/returns/index.html",
+      "width": 375,
+      "name": "account-returns--375.png",
+      "width_px": 375,
+      "height_px": 2249,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/returns/index.html",
+      "width": 768,
+      "name": "account-returns--768.png",
+      "width_px": 768,
+      "height_px": 1745,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/returns/index.html",
+      "width": 1440,
+      "name": "account-returns--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/returns/rma-0987/index.html",
+      "width": 375,
+      "name": "account-returns-rma-0987--375.png",
+      "width_px": 375,
+      "height_px": 2536,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 656,
+      "ratio": 0.00069,
+      "result": "pass"
+    },
+    {
+      "page": "account/returns/rma-0987/index.html",
+      "width": 768,
+      "name": "account-returns-rma-0987--768.png",
+      "width_px": 768,
+      "height_px": 1996,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 1410,
+      "ratio": 0.00092,
+      "result": "pass"
+    },
+    {
+      "page": "account/returns/rma-0987/index.html",
+      "width": 1440,
+      "name": "account-returns-rma-0987--1440.png",
+      "width_px": 1440,
+      "height_px": 1755,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 1923,
+      "ratio": 0.000761,
+      "result": "pass"
+    },
+    {
+      "page": "unsubscribe/index.html",
+      "width": 375,
+      "name": "unsubscribe--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "unsubscribe/index.html",
+      "width": 768,
+      "name": "unsubscribe--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "unsubscribe/index.html",
+      "width": 1440,
+      "name": "unsubscribe--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/ccpa-privacy/index.html",
+      "width": 375,
+      "name": "legal-ccpa-privacy--375.png",
+      "width_px": 375,
+      "height_px": 3422,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/ccpa-privacy/index.html",
+      "width": 768,
+      "name": "legal-ccpa-privacy--768.png",
+      "width_px": 768,
+      "height_px": 2357,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/ccpa-privacy/index.html",
+      "width": 1440,
+      "name": "legal-ccpa-privacy--1440.png",
+      "width_px": 1440,
+      "height_px": 2271,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/privacy-request/index.html",
+      "width": 375,
+      "name": "legal-privacy-request--375.png",
+      "width_px": 375,
+      "height_px": 2031,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/privacy-request/index.html",
+      "width": 768,
+      "name": "legal-privacy-request--768.png",
+      "width_px": 768,
+      "height_px": 1582,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/privacy-request/index.html",
+      "width": 1440,
+      "name": "legal-privacy-request--1440.png",
+      "width_px": 1440,
+      "height_px": 1497,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/withdrawal/index.html",
+      "width": 375,
+      "name": "legal-withdrawal--375.png",
+      "width_px": 375,
+      "height_px": 2521,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/withdrawal/index.html",
+      "width": 768,
+      "name": "legal-withdrawal--768.png",
+      "width_px": 768,
+      "height_px": 1835,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/withdrawal/index.html",
+      "width": 1440,
+      "name": "legal-withdrawal--1440.png",
+      "width_px": 1440,
+      "height_px": 1749,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-cards/balance/index.html",
+      "width": 375,
+      "name": "gift-cards-balance--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-cards/balance/index.html",
+      "width": 768,
+      "name": "gift-cards-balance--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-cards/balance/index.html",
+      "width": 1440,
+      "name": "gift-cards-balance--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "returns/start/index.html",
+      "width": 375,
+      "name": "returns-start--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "returns/start/index.html",
+      "width": 768,
+      "name": "returns-start--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "returns/start/index.html",
+      "width": 1440,
+      "name": "returns-start--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/subscriptions/index.html",
+      "width": 375,
+      "name": "account-subscriptions--375.png",
+      "width_px": 375,
+      "height_px": 1763,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/subscriptions/index.html",
+      "width": 768,
+      "name": "account-subscriptions--768.png",
+      "width_px": 768,
+      "height_px": 1202,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/subscriptions/index.html",
+      "width": 1440,
+      "name": "account-subscriptions--1440.png",
+      "width_px": 1440,
+      "height_px": 1194,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/subscriptions/sub-2210/index.html",
+      "width": 375,
+      "name": "account-subscriptions-sub-2210--375.png",
+      "width_px": 375,
+      "height_px": 2236,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/subscriptions/sub-2210/index.html",
+      "width": 768,
+      "name": "account-subscriptions-sub-2210--768.png",
+      "width_px": 768,
+      "height_px": 1739,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "account/subscriptions/sub-2210/index.html",
+      "width": 1440,
+      "name": "account-subscriptions-sub-2210--1440.png",
+      "width_px": 1440,
+      "height_px": 1498,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/product-safety/index.html",
+      "width": 375,
+      "name": "legal-product-safety--375.png",
+      "width_px": 375,
+      "height_px": 2688,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/product-safety/index.html",
+      "width": 768,
+      "name": "legal-product-safety--768.png",
+      "width_px": 768,
+      "height_px": 1981,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/product-safety/index.html",
+      "width": 1440,
+      "name": "legal-product-safety--1440.png",
+      "width_px": 1440,
+      "height_px": 1896,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "checkout/error/index.html",
+      "width": 375,
+      "name": "checkout-error--375.png",
+      "width_px": 375,
+      "height_px": 1878,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "checkout/error/index.html",
+      "width": 768,
+      "name": "checkout-error--768.png",
+      "width_px": 768,
+      "height_px": 1542,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "checkout/error/index.html",
+      "width": 1440,
+      "name": "checkout-error--1440.png",
+      "width_px": 1440,
+      "height_px": 1483,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "help/index.html",
+      "width": 375,
+      "name": "help--375.png",
+      "width_px": 375,
+      "height_px": 2627,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "help/index.html",
+      "width": 768,
+      "name": "help--768.png",
+      "width_px": 768,
+      "height_px": 1487,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "help/index.html",
+      "width": 1440,
+      "name": "help--1440.png",
+      "width_px": 1440,
+      "height_px": 1401,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "sale/index.html",
+      "width": 375,
+      "name": "sale--375.png",
+      "width_px": 375,
+      "height_px": 2167,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "sale/index.html",
+      "width": 768,
+      "name": "sale--768.png",
+      "width_px": 768,
+      "height_px": 1687,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "sale/index.html",
+      "width": 1440,
+      "name": "sale--1440.png",
+      "width_px": 1440,
+      "height_px": 1890,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "maintenance/index.html",
+      "width": 375,
+      "name": "maintenance--375.png",
+      "width_px": 375,
+      "height_px": 1791,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "maintenance/index.html",
+      "width": 768,
+      "name": "maintenance--768.png",
+      "width_px": 768,
+      "height_px": 1681,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "maintenance/index.html",
+      "width": 1440,
+      "name": "maintenance--1440.png",
+      "width_px": 1440,
+      "height_px": 1148,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "500/index.html",
+      "width": 375,
+      "name": "500--375.png",
+      "width_px": 375,
+      "height_px": 1715,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "500/index.html",
+      "width": 768,
+      "name": "500--768.png",
+      "width_px": 768,
+      "height_px": 1651,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "500/index.html",
+      "width": 1440,
+      "name": "500--1440.png",
+      "width_px": 1440,
+      "height_px": 1148,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/prop-65/index.html",
+      "width": 375,
+      "name": "legal-prop-65--375.png",
+      "width_px": 375,
+      "height_px": 2638,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/prop-65/index.html",
+      "width": 768,
+      "name": "legal-prop-65--768.png",
+      "width_px": 768,
+      "height_px": 1871,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/prop-65/index.html",
+      "width": 1440,
+      "name": "legal-prop-65--1440.png",
+      "width_px": 1440,
+      "height_px": 1786,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/promo-terms/index.html",
+      "width": 375,
+      "name": "legal-promo-terms--375.png",
+      "width_px": 375,
+      "height_px": 2433,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/promo-terms/index.html",
+      "width": 768,
+      "name": "legal-promo-terms--768.png",
+      "width_px": 768,
+      "height_px": 1820,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "legal/promo-terms/index.html",
+      "width": 1440,
+      "name": "legal-promo-terms--1440.png",
+      "width_px": 1440,
+      "height_px": 1734,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-guide/index.html",
+      "width": 375,
+      "name": "gift-guide--375.png",
+      "width_px": 375,
+      "height_px": 3823,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-guide/index.html",
+      "width": 768,
+      "name": "gift-guide--768.png",
+      "width_px": 768,
+      "height_px": 4584,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "gift-guide/index.html",
+      "width": 1440,
+      "name": "gift-guide--1440.png",
+      "width_px": 1440,
+      "height_px": 3415,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "reviews/index.html",
+      "width": 375,
+      "name": "reviews--375.png",
+      "width_px": 375,
+      "height_px": 2975,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "reviews/index.html",
+      "width": 768,
+      "name": "reviews--768.png",
+      "width_px": 768,
+      "height_px": 2050,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "reviews/index.html",
+      "width": 1440,
+      "name": "reviews--1440.png",
+      "width_px": 1440,
+      "height_px": 1917,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "trade/index.html",
+      "width": 375,
+      "name": "trade--375.png",
+      "width_px": 375,
+      "height_px": 2524,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "trade/index.html",
+      "width": 768,
+      "name": "trade--768.png",
+      "width_px": 768,
+      "height_px": 2278,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "trade/index.html",
+      "width": 1440,
+      "name": "trade--1440.png",
+      "width_px": 1440,
+      "height_px": 1618,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-4 MacroSpace] n/a — 真实区块 0 < 2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/index.html",
+      "width": 375,
+      "name": "admin--375.png",
+      "width_px": 375,
+      "height_px": 1476,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000179,
+      "result": "pass"
+    },
+    {
+      "page": "admin/index.html",
+      "width": 768,
+      "name": "admin--768.png",
+      "width_px": 768,
+      "height_px": 1220,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.00008,
+      "result": "pass"
+    },
+    {
+      "page": "admin/index.html",
+      "width": 1440,
+      "name": "admin--1440.png",
+      "width_px": 1440,
+      "height_px": 1168,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000045,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/index.html",
+      "width": 375,
+      "name": "admin-login--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/index.html",
+      "width": 768,
+      "name": "admin-login--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/index.html",
+      "width": 1440,
+      "name": "admin-login--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/403/index.html",
+      "width": 375,
+      "name": "admin-403--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/403/index.html",
+      "width": 768,
+      "name": "admin-403--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/403/index.html",
+      "width": 1440,
+      "name": "admin-403--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/404/index.html",
+      "width": 375,
+      "name": "admin-404--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/404/index.html",
+      "width": 768,
+      "name": "admin-404--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/404/index.html",
+      "width": 1440,
+      "name": "admin-404--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/index.html",
+      "width": 375,
+      "name": "admin-orders--375.png",
+      "width_px": 375,
+      "height_px": 1046,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000252,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/index.html",
+      "width": 768,
+      "name": "admin-orders--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/index.html",
+      "width": 1440,
+      "name": "admin-orders--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/index.html",
+      "width": 375,
+      "name": "admin-orders-sh-1042--375.png",
+      "width_px": 375,
+      "height_px": 1906,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000139,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/index.html",
+      "width": 768,
+      "name": "admin-orders-sh-1042--768.png",
+      "width_px": 768,
+      "height_px": 1743,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000056,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/index.html",
+      "width": 1440,
+      "name": "admin-orders-sh-1042--1440.png",
+      "width_px": 1440,
+      "height_px": 1059,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000049,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/index.html",
+      "width": 375,
+      "name": "admin-products--375.png",
+      "width_px": 375,
+      "height_px": 1120,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000236,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/index.html",
+      "width": 768,
+      "name": "admin-products--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/index.html",
+      "width": 1440,
+      "name": "admin-products--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/arden-carafe/index.html",
+      "width": 375,
+      "name": "admin-products-arden-carafe--375.png",
+      "width_px": 375,
+      "height_px": 2980,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000089,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/arden-carafe/index.html",
+      "width": 768,
+      "name": "admin-products-arden-carafe--768.png",
+      "width_px": 768,
+      "height_px": 2170,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000045,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/arden-carafe/index.html",
+      "width": 1440,
+      "name": "admin-products-arden-carafe--1440.png",
+      "width_px": 1440,
+      "height_px": 2118,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000025,
+      "result": "pass"
+    },
+    {
+      "page": "admin/inventory/index.html",
+      "width": 375,
+      "name": "admin-inventory--375.png",
+      "width_px": 375,
+      "height_px": 996,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000265,
+      "result": "pass"
+    },
+    {
+      "page": "admin/inventory/index.html",
+      "width": 768,
+      "name": "admin-inventory--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/inventory/index.html",
+      "width": 1440,
+      "name": "admin-inventory--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/customers/index.html",
+      "width": 375,
+      "name": "admin-customers--375.png",
+      "width_px": 375,
+      "height_px": 1178,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000224,
+      "result": "pass"
+    },
+    {
+      "page": "admin/customers/index.html",
+      "width": 768,
+      "name": "admin-customers--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/customers/index.html",
+      "width": 1440,
+      "name": "admin-customers--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/mfa/index.html",
+      "width": 375,
+      "name": "admin-login-mfa--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/mfa/index.html",
+      "width": 768,
+      "name": "admin-login-mfa--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/mfa/index.html",
+      "width": 1440,
+      "name": "admin-login-mfa--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/recovery/index.html",
+      "width": 375,
+      "name": "admin-login-recovery--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/recovery/index.html",
+      "width": 768,
+      "name": "admin-login-recovery--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/recovery/index.html",
+      "width": 1440,
+      "name": "admin-login-recovery--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/forgot/index.html",
+      "width": 375,
+      "name": "admin-login-forgot--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/forgot/index.html",
+      "width": 768,
+      "name": "admin-login-forgot--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/forgot/index.html",
+      "width": 1440,
+      "name": "admin-login-forgot--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/reset/index.html",
+      "width": 375,
+      "name": "admin-login-reset--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/reset/index.html",
+      "width": 768,
+      "name": "admin-login-reset--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/login/reset/index.html",
+      "width": 1440,
+      "name": "admin-login-reset--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/invite/index.html",
+      "width": 375,
+      "name": "admin-invite--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/invite/index.html",
+      "width": 768,
+      "name": "admin-invite--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/invite/index.html",
+      "width": 1440,
+      "name": "admin-invite--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/staff/index.html",
+      "width": 375,
+      "name": "admin-staff--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/staff/index.html",
+      "width": 768,
+      "name": "admin-staff--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/staff/index.html",
+      "width": 1440,
+      "name": "admin-staff--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/refund/index.html",
+      "width": 375,
+      "name": "admin-orders-sh-1042-refund--375.png",
+      "width_px": 375,
+      "height_px": 1342,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000197,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/refund/index.html",
+      "width": 768,
+      "name": "admin-orders-sh-1042-refund--768.png",
+      "width_px": 768,
+      "height_px": 916,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000107,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/refund/index.html",
+      "width": 1440,
+      "name": "admin-orders-sh-1042-refund--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/ship/index.html",
+      "width": 375,
+      "name": "admin-orders-sh-1042-ship--375.png",
+      "width_px": 375,
+      "height_px": 919,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000287,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/ship/index.html",
+      "width": 768,
+      "name": "admin-orders-sh-1042-ship--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/ship/index.html",
+      "width": 1440,
+      "name": "admin-orders-sh-1042-ship--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/returns/rma-0987/index.html",
+      "width": 375,
+      "name": "admin-returns-rma-0987--375.png",
+      "width_px": 375,
+      "height_px": 1339,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000197,
+      "result": "pass"
+    },
+    {
+      "page": "admin/returns/rma-0987/index.html",
+      "width": 768,
+      "name": "admin-returns-rma-0987--768.png",
+      "width_px": 768,
+      "height_px": 1244,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000079,
+      "result": "pass"
+    },
+    {
+      "page": "admin/returns/rma-0987/index.html",
+      "width": 1440,
+      "name": "admin-returns-rma-0987--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/abandoned/index.html",
+      "width": 375,
+      "name": "admin-orders-abandoned--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/abandoned/index.html",
+      "width": 768,
+      "name": "admin-orders-abandoned--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/abandoned/index.html",
+      "width": 1440,
+      "name": "admin-orders-abandoned--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/payments/index.html",
+      "width": 375,
+      "name": "admin-payments--375.png",
+      "width_px": 375,
+      "height_px": 1113,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/payments/index.html",
+      "width": 768,
+      "name": "admin-payments--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/payments/index.html",
+      "width": 1440,
+      "name": "admin-payments--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/new/index.html",
+      "width": 375,
+      "name": "admin-products-new--375.png",
+      "width_px": 375,
+      "height_px": 1374,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000192,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/new/index.html",
+      "width": 768,
+      "name": "admin-products-new--768.png",
+      "width_px": 768,
+      "height_px": 1155,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000085,
+      "result": "pass"
+    },
+    {
+      "page": "admin/products/new/index.html",
+      "width": 1440,
+      "name": "admin-products-new--1440.png",
+      "width_px": 1440,
+      "height_px": 1179,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000044,
+      "result": "pass"
+    },
+    {
+      "page": "admin/inventory/arden-carafe-clear/index.html",
+      "width": 375,
+      "name": "admin-inventory-arden-carafe-clear--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/inventory/arden-carafe-clear/index.html",
+      "width": 768,
+      "name": "admin-inventory-arden-carafe-clear--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/inventory/arden-carafe-clear/index.html",
+      "width": 1440,
+      "name": "admin-inventory-arden-carafe-clear--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/collections/index.html",
+      "width": 375,
+      "name": "admin-collections--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/collections/index.html",
+      "width": 768,
+      "name": "admin-collections--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/collections/index.html",
+      "width": 1440,
+      "name": "admin-collections--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/discounts/index.html",
+      "width": 375,
+      "name": "admin-discounts--375.png",
+      "width_px": 375,
+      "height_px": 1177,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/discounts/index.html",
+      "width": 768,
+      "name": "admin-discounts--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/discounts/index.html",
+      "width": 1440,
+      "name": "admin-discounts--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/gifts/index.html",
+      "width": 375,
+      "name": "admin-gifts--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/gifts/index.html",
+      "width": 768,
+      "name": "admin-gifts--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/gifts/index.html",
+      "width": 1440,
+      "name": "admin-gifts--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/customers/cl-8801/index.html",
+      "width": 375,
+      "name": "admin-customers-cl-8801--375.png",
+      "width_px": 375,
+      "height_px": 1770,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000149,
+      "result": "pass"
+    },
+    {
+      "page": "admin/customers/cl-8801/index.html",
+      "width": 768,
+      "name": "admin-customers-cl-8801--768.png",
+      "width_px": 768,
+      "height_px": 1642,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000059,
+      "result": "pass"
+    },
+    {
+      "page": "admin/customers/cl-8801/index.html",
+      "width": 1440,
+      "name": "admin-customers-cl-8801--1440.png",
+      "width_px": 1440,
+      "height_px": 1034,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.00005,
+      "result": "pass"
+    },
+    {
+      "page": "admin/compliance/index.html",
+      "width": 375,
+      "name": "admin-compliance--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/compliance/index.html",
+      "width": 768,
+      "name": "admin-compliance--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/compliance/index.html",
+      "width": 1440,
+      "name": "admin-compliance--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/pages/index.html",
+      "width": 375,
+      "name": "admin-content-pages--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/pages/index.html",
+      "width": 768,
+      "name": "admin-content-pages--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/pages/index.html",
+      "width": 1440,
+      "name": "admin-content-pages--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/files/index.html",
+      "width": 375,
+      "name": "admin-files--375.png",
+      "width_px": 375,
+      "height_px": 1608,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000164,
+      "result": "pass"
+    },
+    {
+      "page": "admin/files/index.html",
+      "width": 768,
+      "name": "admin-files--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/files/index.html",
+      "width": 1440,
+      "name": "admin-files--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/reports/index.html",
+      "width": 375,
+      "name": "admin-reports--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/reports/index.html",
+      "width": 768,
+      "name": "admin-reports--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/reports/index.html",
+      "width": 1440,
+      "name": "admin-reports--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/analytics/index.html",
+      "width": 375,
+      "name": "admin-analytics--375.png",
+      "width_px": 375,
+      "height_px": 1709,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000154,
+      "result": "pass"
+    },
+    {
+      "page": "admin/analytics/index.html",
+      "width": 768,
+      "name": "admin-analytics--768.png",
+      "width_px": 768,
+      "height_px": 1644,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000059,
+      "result": "pass"
+    },
+    {
+      "page": "admin/analytics/index.html",
+      "width": 1440,
+      "name": "admin-analytics--1440.png",
+      "width_px": 1440,
+      "height_px": 1713,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.00003,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/index.html",
+      "width": 375,
+      "name": "admin-settings--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/index.html",
+      "width": 768,
+      "name": "admin-settings--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/index.html",
+      "width": 1440,
+      "name": "admin-settings--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/shop/index.html",
+      "width": 375,
+      "name": "admin-settings-shop--375.png",
+      "width_px": 375,
+      "height_px": 1003,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000263,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/shop/index.html",
+      "width": 768,
+      "name": "admin-settings-shop--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/shop/index.html",
+      "width": 1440,
+      "name": "admin-settings-shop--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/shipping/index.html",
+      "width": 375,
+      "name": "admin-settings-shipping--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/shipping/index.html",
+      "width": 768,
+      "name": "admin-settings-shipping--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/shipping/index.html",
+      "width": 1440,
+      "name": "admin-settings-shipping--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/tax/index.html",
+      "width": 375,
+      "name": "admin-settings-tax--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/tax/index.html",
+      "width": 768,
+      "name": "admin-settings-tax--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/tax/index.html",
+      "width": 1440,
+      "name": "admin-settings-tax--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/payments/index.html",
+      "width": 375,
+      "name": "admin-settings-payments--375.png",
+      "width_px": 375,
+      "height_px": 1129,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000234,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/payments/index.html",
+      "width": 768,
+      "name": "admin-settings-payments--768.png",
+      "width_px": 768,
+      "height_px": 998,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000098,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/payments/index.html",
+      "width": 1440,
+      "name": "admin-settings-payments--1440.png",
+      "width_px": 1440,
+      "height_px": 1022,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000051,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/privacy/index.html",
+      "width": 375,
+      "name": "admin-settings-privacy--375.png",
+      "width_px": 375,
+      "height_px": 1066,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000248,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/privacy/index.html",
+      "width": 768,
+      "name": "admin-settings-privacy--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/privacy/index.html",
+      "width": 1440,
+      "name": "admin-settings-privacy--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/notifications/index.html",
+      "width": 375,
+      "name": "admin-settings-notifications--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/notifications/index.html",
+      "width": 768,
+      "name": "admin-settings-notifications--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/notifications/index.html",
+      "width": 1440,
+      "name": "admin-settings-notifications--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/policies/index.html",
+      "width": 375,
+      "name": "admin-settings-policies--375.png",
+      "width_px": 375,
+      "height_px": 1052,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000251,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/policies/index.html",
+      "width": 768,
+      "name": "admin-settings-policies--768.png",
+      "width_px": 768,
+      "height_px": 919,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000106,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/policies/index.html",
+      "width": 1440,
+      "name": "admin-settings-policies--1440.png",
+      "width_px": 1440,
+      "height_px": 943,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000055,
+      "result": "pass"
+    },
+    {
+      "page": "admin/markets/index.html",
+      "width": 375,
+      "name": "admin-markets--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/markets/index.html",
+      "width": 768,
+      "name": "admin-markets--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/markets/index.html",
+      "width": 1440,
+      "name": "admin-markets--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/audit/index.html",
+      "width": 375,
+      "name": "admin-audit--375.png",
+      "width_px": 375,
+      "height_px": 1309,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/audit/index.html",
+      "width": 768,
+      "name": "admin-audit--768.png",
+      "width_px": 768,
+      "height_px": 1083,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/audit/index.html",
+      "width": 1440,
+      "name": "admin-audit--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/edit/index.html",
+      "width": 375,
+      "name": "admin-orders-sh-1042-edit--375.png",
+      "width_px": 375,
+      "height_px": 1727,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000153,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/edit/index.html",
+      "width": 768,
+      "name": "admin-orders-sh-1042-edit--768.png",
+      "width_px": 768,
+      "height_px": 1254,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000078,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/edit/index.html",
+      "width": 1440,
+      "name": "admin-orders-sh-1042-edit--1440.png",
+      "width_px": 1440,
+      "height_px": 1278,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000041,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/print/index.html",
+      "width": 375,
+      "name": "admin-orders-sh-1042-print--375.png",
+      "width_px": 375,
+      "height_px": 1154,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000229,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/print/index.html",
+      "width": 768,
+      "name": "admin-orders-sh-1042-print--768.png",
+      "width_px": 768,
+      "height_px": 904,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000108,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/sh-1042/print/index.html",
+      "width": 1440,
+      "name": "admin-orders-sh-1042-print--1440.png",
+      "width_px": 1440,
+      "height_px": 928,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000056,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/drafts/index.html",
+      "width": 375,
+      "name": "admin-orders-drafts--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/drafts/index.html",
+      "width": 768,
+      "name": "admin-orders-drafts--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/orders/drafts/index.html",
+      "width": 1440,
+      "name": "admin-orders-drafts--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/compliance/dr-0031/index.html",
+      "width": 375,
+      "name": "admin-compliance-dr-0031--375.png",
+      "width_px": 375,
+      "height_px": 1676,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000158,
+      "result": "pass"
+    },
+    {
+      "page": "admin/compliance/dr-0031/index.html",
+      "width": 768,
+      "name": "admin-compliance-dr-0031--768.png",
+      "width_px": 768,
+      "height_px": 1385,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000071,
+      "result": "pass"
+    },
+    {
+      "page": "admin/compliance/dr-0031/index.html",
+      "width": 1440,
+      "name": "admin-compliance-dr-0031--1440.png",
+      "width_px": 1440,
+      "height_px": 978,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000053,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/blogs/index.html",
+      "width": 375,
+      "name": "admin-content-blogs--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/blogs/index.html",
+      "width": 768,
+      "name": "admin-content-blogs--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/blogs/index.html",
+      "width": 1440,
+      "name": "admin-content-blogs--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/articles/a-118/index.html",
+      "width": 375,
+      "name": "admin-content-articles-a-118--375.png",
+      "width_px": 375,
+      "height_px": 1076,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000245,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/articles/a-118/index.html",
+      "width": 768,
+      "name": "admin-content-articles-a-118--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/articles/a-118/index.html",
+      "width": 1440,
+      "name": "admin-content-articles-a-118--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/menus/index.html",
+      "width": 375,
+      "name": "admin-content-menus--375.png",
+      "width_px": 375,
+      "height_px": 1632,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000162,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/menus/index.html",
+      "width": 768,
+      "name": "admin-content-menus--768.png",
+      "width_px": 768,
+      "height_px": 964,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000101,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/menus/index.html",
+      "width": 1440,
+      "name": "admin-content-menus--1440.png",
+      "width_px": 1440,
+      "height_px": 988,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000053,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/redirects/index.html",
+      "width": 375,
+      "name": "admin-content-redirects--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000293,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/redirects/index.html",
+      "width": 768,
+      "name": "admin-content-redirects--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/content/redirects/index.html",
+      "width": 1440,
+      "name": "admin-content-redirects--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/builder/page-12/index.html",
+      "width": 375,
+      "name": "admin-builder-page-12--375.png",
+      "width_px": 375,
+      "height_px": 1266,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000209,
+      "result": "pass"
+    },
+    {
+      "page": "admin/builder/page-12/index.html",
+      "width": 768,
+      "name": "admin-builder-page-12--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/builder/page-12/index.html",
+      "width": 1440,
+      "name": "admin-builder-page-12--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000058,
+      "result": "pass"
+    },
+    {
+      "page": "admin/builder/theme/index.html",
+      "width": 375,
+      "name": "admin-builder-theme--375.png",
+      "width_px": 375,
+      "height_px": 1471,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000179,
+      "result": "pass"
+    },
+    {
+      "page": "admin/builder/theme/index.html",
+      "width": 768,
+      "name": "admin-builder-theme--768.png",
+      "width_px": 768,
+      "height_px": 906,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000108,
+      "result": "pass"
+    },
+    {
+      "page": "admin/builder/theme/index.html",
+      "width": 1440,
+      "name": "admin-builder-theme--1440.png",
+      "width_px": 1440,
+      "height_px": 930,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000056,
+      "result": "pass"
+    },
+    {
+      "page": "admin/attract/index.html",
+      "width": 375,
+      "name": "admin-attract--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/attract/index.html",
+      "width": 768,
+      "name": "admin-attract--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/attract/index.html",
+      "width": 1440,
+      "name": "admin-attract--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/automation/index.html",
+      "width": 375,
+      "name": "admin-automation--375.png",
+      "width_px": 375,
+      "height_px": 1107,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000238,
+      "result": "pass"
+    },
+    {
+      "page": "admin/automation/index.html",
+      "width": 768,
+      "name": "admin-automation--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000109,
+      "result": "pass"
+    },
+    {
+      "page": "admin/automation/index.html",
+      "width": 1440,
+      "name": "admin-automation--1440.png",
+      "width_px": 1440,
+      "height_px": 907,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000057,
+      "result": "pass"
+    },
+    {
+      "page": "admin/i18n/index.html",
+      "width": 375,
+      "name": "admin-i18n--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/i18n/index.html",
+      "width": 768,
+      "name": "admin-i18n--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/i18n/index.html",
+      "width": 1440,
+      "name": "admin-i18n--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/checkout/index.html",
+      "width": 375,
+      "name": "admin-settings-checkout--375.png",
+      "width_px": 375,
+      "height_px": 1010,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000261,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/checkout/index.html",
+      "width": 768,
+      "name": "admin-settings-checkout--768.png",
+      "width_px": 768,
+      "height_px": 950,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000103,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/checkout/index.html",
+      "width": 1440,
+      "name": "admin-settings-checkout--1440.png",
+      "width_px": 1440,
+      "height_px": 974,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000053,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/access/index.html",
+      "width": 375,
+      "name": "admin-settings-access--375.png",
+      "width_px": 375,
+      "height_px": 1092,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.000242,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/access/index.html",
+      "width": 768,
+      "name": "admin-settings-access--768.png",
+      "width_px": 768,
+      "height_px": 930,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000105,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/access/index.html",
+      "width": 1440,
+      "name": "admin-settings-access--1440.png",
+      "width_px": 1440,
+      "height_px": 954,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000055,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/import-export/index.html",
+      "width": 375,
+      "name": "admin-settings-import-export--375.png",
+      "width_px": 375,
+      "height_px": 1149,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 99,
+      "ratio": 0.00023,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/import-export/index.html",
+      "width": 768,
+      "name": "admin-settings-import-export--768.png",
+      "width_px": 768,
+      "height_px": 983,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000099,
+      "result": "pass"
+    },
+    {
+      "page": "admin/settings/import-export/index.html",
+      "width": 1440,
+      "name": "admin-settings-import-export--1440.png",
+      "width_px": 1440,
+      "height_px": 1007,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 75,
+      "ratio": 0.000052,
+      "result": "pass"
+    },
+    {
+      "page": "admin/jobs/index.html",
+      "width": 375,
+      "name": "admin-jobs--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/jobs/index.html",
+      "width": 768,
+      "name": "admin-jobs--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/jobs/index.html",
+      "width": 1440,
+      "name": "admin-jobs--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/onboarding/index.html",
+      "width": 375,
+      "name": "admin-onboarding--375.png",
+      "width_px": 375,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/onboarding/index.html",
+      "width": 768,
+      "name": "admin-onboarding--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/onboarding/index.html",
+      "width": 1440,
+      "name": "admin-onboarding--1440.png",
+      "width_px": 1440,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/commands/index.html",
+      "width": 375,
+      "name": "admin-commands--375.png",
+      "width_px": 375,
+      "height_px": 1072,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/commands/index.html",
+      "width": 768,
+      "name": "admin-commands--768.png",
+      "width_px": 768,
+      "height_px": 900,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    },
+    {
+      "page": "admin/commands/index.html",
+      "width": 1440,
+      "name": "admin-commands--1440.png",
+      "width_px": 1440,
+      "height_px": 902,
+      "quantified": {
+        "violations": [],
+        "notes": [
+          "[Rule-1 TypeScale] n/a — admin stage, per AGENTS §2",
+          "[Rule-2 DisplayLeading] n/a — admin stage, per AGENTS §2",
+          "[Rule-3 PrimaryCTA] n/a — admin stage, per AGENTS §2",
+          "[Rule-4 MacroSpace] n/a — admin stage, per AGENTS §2"
+        ]
+      },
+      "changed_px": 0,
+      "ratio": 0,
+      "result": "pass"
+    }
+  ]
+}

@@ -92,7 +92,7 @@ AU: address1 suburb state(_select_) postcode(4)
 
 **为什么语音不能进 CI**：语音由 AT 与操作系统合成，受语音包、标点停顿、厂商策略影响；同一 AX 树在 NVDA/JAWS/VoiceOver 上的输出并不一致。可自动化的边界是 AX 树（`npm run ax`）与语义/焦点顺序（`npm run behavior`），语音层保留受控人工核对并留档。
 
-## 验证口径（v1.7.0）
+## 验证口径（v1.8.0）
 
 - 320px 视口无横向滚动（Rule-0）。
 - 200% 文本缩放：以 720px 视口模拟 1440 设计稿 @200%，无横向滚动且主 CTA 可达。

@@ -65,17 +65,22 @@
 
 ## 三、Elevation（海拔）
 
-四个阴影层级 + 一条总规则：**静态卡靠底色差与间距分层，阴影只表达浮层高度。**
+四个阴影层级 + 一条总规则：**e1 是默认卡片与画布的分离信号；e2–e4 只表达浮层层级。装饰性描边不参与卡片分离。**
 
 | 层 | Token | 用途 | 前台 | 后台 |
 |---|---|---|---|---|
-| 0 | 无 | 静态卡片 | 灰卡/白卡 e0（兜底白卡才用描边） | 白卡 on ink-2，e0 无描边 |
-| e1 | `--m-shadow-e1` | 显式浮起卡（`data-surface="elevated"`） | 可选，不得叠在 tinted/filled 上 | hover 提示时才用 |
-| e2 | `--m-shadow-e2` | Dropdown / Popover / Combobox 面板 | ✅ | ✅ |
+| 0 | 无 | 显式弱化卡 / 嵌套卡（`filled` / `tinted`） | 可选 | 可选 |
+| e1 | `--m-shadow-e1` | **默认卡片 `.m-card`（无描边）** | ✅ 默认 | ✅ 默认 |
+| e2 | `--m-shadow-e2` | Dropdown / Popover / Combobox 面板；前台卡片 hover（05 章） | ✅ | ✅ |
 | e3 | `--m-shadow-e3` | 抽屉、模态、命令面板 | ✅ | ✅ |
 | e4 | `--m-shadow-e4` | Toast（最高层） | ✅ | ✅ |
 
-深色模式阴影加深（tokens.css 已配对）。**禁止**用阴影表达"品牌感"——无描边的 `tinted`/`filled` 卡不得再叠 e1，否则就是"底色差 + 弱阴影"的双弱信号；e1 只给显式 `elevated` 或后台 hover 提示。
+深色模式阴影加深（tokens.css 已配对）。规则：
+
+1. **默认卡 = 无描边 + e1**；`border` 写 `transparent` 保盒模型，视觉边界由阴影承担。
+2. **e2–e4 只给浮层与 hover 态**；静态内容卡不得使用 e2 以上。`filled` / `tinted` 不投影，e1 也不得与它们叠加。
+3. **嵌套卡不叠第二层阴影**：内层改用 `filled` / `tinted` 或 `--m-bg-inset` 区分。
+4. **禁止用阴影表达"品牌感"**——多向硬影、彩色阴影、装饰性投影一律不允许；e1 是结构轻阴影。
 
 ### 3.1 玻璃材质（v1.7 · 仅限 chrome 与 overlay）
 

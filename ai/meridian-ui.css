@@ -1,5 +1,5 @@
 /* ============================================================================
-   MERIDIAN UI — 参考组件库 v1.7.0（components/18-component-contracts.md 的 CSS 实现）
+   MERIDIAN UI — 参考组件库 v1.8.0（components/18-component-contracts.md 的 CSS 实现）
    依赖: ai/tokens.css（必须先引入）
    约定: 第三方钱包品牌锁定色位于 ai/brand-tokens.css（品牌插槽），本文件只消费 var()。
    ============================================================================ */
@@ -340,10 +340,11 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 .m-sidenav__group { font-size: var(--m-text-xs); font-weight: var(--m-weight-medium); color: var(--m-fg-subtle); letter-spacing: 0.04em; text-transform: uppercase; padding:var(--m-space-3) var(--m-space-2) var(--m-space-1); }
 .m-sidenav a { display: flex; align-items: center; gap:var(--m-space-2); padding:var(--m-space-2); border-radius: var(--m-radius-sm); font-size: var(--m-text-sm); color: var(--m-fg-muted); min-height: 44px; }
 /* host-agnostic：sidenav 通常落在 chrome 上，但也可落在白色台面
-   → hover 用状态层叠加（对任意底色都可见），不用 --m-bg-surface-hover（在 chrome 上会消失） */
+   → hover 用状态层叠加（对任意底色都可见），不用 --m-bg-surface-hover（在 chrome 上会消失）
+   → 选中态只用底色 + 字重，不加左侧竖线（v1.8） */
 .m-sidenav a:hover { background: color-mix(in oklab, var(--m-fg) 8%, transparent); color: var(--m-fg); }
-.m-sidenav a.is-active { background: var(--m-bg-chrome-selected); color: var(--m-fg); font-weight: var(--m-weight-medium); box-shadow: inset 2px 0 0 var(--m-primary); }
-[dir="rtl"] .m-sidenav a.is-active { box-shadow: inset -2px 0 0 var(--m-primary); }
+.m-sidenav a.is-active { background: var(--m-bg-chrome-selected); color: var(--m-fg); font-weight: var(--m-weight-medium); }
+.m-sidenav a[aria-disabled="true"] { color: var(--m-fg-disabled); pointer-events: none; }
 .m-sidenav .count { margin-inline-start: auto; font-size: var(--m-text-xs); color: var(--m-critical-fg); font-variant-numeric: tabular-nums; }
 .m-pagehead { display: flex; justify-content: space-between; align-items: flex-end; gap:var(--m-space-4); flex-wrap: wrap; min-width: 0; }
 /* min-width:0 只解除自动最小尺寸，不会把换行后独占一行的 max-content 拉回行宽；
@@ -363,31 +364,30 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 .m-step-sep { width: 24px; height: 1.5px; background: var(--m-border-strong); }
 
 /* ---------- 06 Data display ---------- */
-/* v1.7 · 表面轴：卡片"靠什么与画布分离"，与舞台解耦，四档封闭取值。
+/* v1.8 · 表面轴：卡片"靠什么与画布分离"，与舞台解耦，四档封闭取值。
 
-   default   —— 1px 描边。仅当画布与卡面同色时使用（前台白底白卡）。
-   filled    —— 纯填充分离，无描边无阴影。后台默认即此档（灰底白卡，1.06:1）。
-   tinted    —— 灰卡无描边。前台默认即此档（白底灰卡）；画布与卡面必须不同色。
-   elevated  —— 无描边 + 一级阴影。
+   default   —— 无描边 + e1 轻阴影。两舞台统一（v1.8）。
+   filled    —— 纯填充分离，无描边无阴影（嵌套/密集区；画布与卡面必须不同色）。
+   tinted    —— 灰卡填充分离，无描边无阴影（弱化档；画布与卡面必须不同色）。
+   elevated  —— 显式 e1；与 default 同值，用于钉死语义。
 
    描边一律写 transparent 而非 border:none —— 保住 1px 盒模型，切换时布局不跳动。
-
-   v1.7 · 语法治理：2026 的卡片分离语言是"底色差 + 间距"，描边只留给
-   功能性边界（输入框、表格行、选中态、焦点环）。后台实测 37 张卡 100% 描边、
-   36 条卡内横线，全部是装饰性的——默认档按舞台分派后一并收掉。 */
-.m-card { --m-card-divider: var(--m-border); background: var(--m-card-bg); border: 1px solid var(--m-card-border); border-radius: var(--m-card-radius); box-shadow: var(--m-card-shadow); }
+   装饰性描边退出卡片；功能性边界（输入、表格、选中环、焦点环）保留。
+   嵌套卡不叠第二层阴影；card-grid 单元由容器统一画线，不消费 e1。 */
+.m-card { --m-card-divider: transparent; background: var(--m-card-bg); border: 1px solid transparent; border-radius: var(--m-card-radius); box-shadow: var(--m-card-shadow); }
 .m-card[data-surface="filled"] { border-color: transparent; box-shadow: none; }
 .m-card[data-surface="tinted"] { background: var(--m-card-bg-tinted); border-color: transparent; box-shadow: none; }
 .m-card[data-surface="elevated"] { border-color: transparent; box-shadow: var(--m-shadow-e1); }
 .m-card[data-surface="filled"], .m-card[data-surface="tinted"] { --m-card-divider: transparent; }
-/* 后台：灰画布 + 白卡 = 1.06:1，默认即 filled。只有画布与卡面同色的前台
-   才需要描边，因此这条覆盖只作用于后台。 */
-.stage-admin .m-card:not([data-surface]) { border-color: transparent; box-shadow: none; --m-card-divider: transparent; }
+/* 后台默认卡：无描边 + e1（token 已指向 e1）；卡内装饰线关闭。 */
+.stage-admin .m-card:not([data-surface]) { border-color: transparent; --m-card-divider: transparent; }
+/* 嵌套卡不叠第二层阴影；网格单元在后续规则里用内嵌线覆盖。 */
+.m-card .m-card { box-shadow: none; }
 
 /* v1.6 · 共享边缘卡片网格（对照 Arco .arco-card-grid 的做法）
 
-   问题：n 张各自描边的卡片 = 4n 条线，一屏读下来是"一堆框"。
-   做法：相邻卡片共用一条边 —— n 张卡只需 n+1 条线。
+   问题：n 张默认卡各自投影/描边，会读成"一堆浮起的小方块"。
+   做法：相邻卡片共用一条边 —— n 张卡只需 n+1 条线；单元不消费默认 e1。
 
    实现：容器给 1px 外环（box-shadow，不占布局），每个单元只画**左 / 上**两条内嵌线。
         单元格的右 / 下边界由右邻或者容器提供，天然不会重叠，也就不需要负 margin。
@@ -764,11 +764,11 @@ table.m-sr-only { table-layout: fixed; max-width: 1px; }
   .m-shell__sidenav .m-sidenav__group { text-align: start; padding-inline: var(--m-space-2); }
 }
 
-/* ---- 框架 hover/选中梯度（14 §2.1 铁律原版；双类特异性压过既有 .m-sidenav a 变体） ---- */
+/* ---- 框架 hover/选中梯度（14 §2.1 铁律原版；双类特异性压过既有 .m-sidenav a 变体）
+   选中态只用底色 + 字重；不加左侧竖线（v1.8）。 ---- */
 .m-shell__sidenav a:hover { background: var(--m-bg-chrome-hover); color: var(--m-fg); }
 .m-shell__sidenav a.is-active {
   background: var(--m-bg-chrome-selected); color: var(--m-fg);
-  box-shadow: inset 2px 0 0 var(--m-primary);
 }
 
 /* ---- 内容容器（docs/04 §二 后台表：标准 1000 / 窄 640 / 宽自适应+24 边距） ---- */

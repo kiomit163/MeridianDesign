@@ -1,5 +1,7 @@
 # 美术与视觉基线签字
 
+> v5 见 `reports/gate-c-2026-11-29/SIGNOFF-2026-11-30.md`；v6（v1.8）见 `reports/re-sign-2026-12-02/APPROVAL.md`。
+
 - **日期**：2026-11-29
 - **批准人**：用户（对话内明确批准）
 - **状态**：**全部 approved**（win32 v1/v2/v3/v4、linux v1/v2）

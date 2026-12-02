@@ -1,6 +1,6 @@
 # Still House · SCREEN_SPEC
 
-> 版本 2026-11-29 · approved (pending baseline re-sign, Gate B)。逐页组的版式、状态、数据、响应式与 a11y 契约。
+> 版本 2026-12-02 · approved（win32 v6 视觉基线，见 `reports/re-sign-2026-12-02/APPROVAL.md`）。逐页组的版式、状态、数据、响应式与 a11y 契约。
 > 视觉主张与反模式见 `DESIGN.md` §6 与 `docs/10 §7`。
 
 ## 0. 全局

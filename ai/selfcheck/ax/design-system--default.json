@@ -1,7 +1,7 @@
 {
   "page": "design-system.html",
   "scenario": "default",
-  "count": 520,
+  "count": 521,
   "nodes": [
     {
       "role": "link",
@@ -2001,6 +2001,11 @@
     {
       "role": "link",
       "name": "Customers"
+    },
+    {
+      "role": "link",
+      "name": "Subscriptions",
+      "disabled": true
     },
     {
       "role": "link",
