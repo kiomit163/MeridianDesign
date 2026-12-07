@@ -26,6 +26,19 @@
 | O25 | PDP 数量步进器（44px）与加购 CTA（52px）同排高度不一致；`.sf-buyrow` 只拉伸外框、内部三段仍 44px，且该组合类未文档化且零消费者。页面用 `.m-row` 手搓，六门全绿仍可出厂 | **已裁定并修复（v1.7 补丁）**：`.sf-buyrow` 把外框与三个子控件一起对齐到 `--m-btn-h-cta`；PDP 改用该组合类；`storefront/11` 与 `components/18` 补契约；a11y 门新增计算高度断言 | 购买箱 / 同排基线 | 已关闭 |
 | O26 | 默认卡分离与选中态指示：卡片是否保留描边/底色差兜底；侧边栏 tab 与卡片选中是否保留左侧竖线 | **已关闭（v1.8.0，2026-12-02）**：默认卡统一「无描边 + e1 轻阴影」；侧边栏 tab / 卡片选中禁用左侧竖线——导航用底色 + 字重，卡片用整圈 ring；`filled` / `tinted` 仅作显式弱化档。规范、参考实现、showcase 字节副本与 win32 v6 视觉基线均已落地（300 张，见 `reports/re-sign-2026-12-02/APPROVAL.md`）；linux v2 为迁移前历史，待 Linux/CI 重签 | 卡片表面轴 / 导航选中态 / 视觉基线 | 已关闭 |
 | O27 | `.sf-summary-card` 归类：默认 e1 卡还是 tinted 弱化档 | **已关闭（v1.8.0，2026-12-02）**：归入默认 e1 卡（无描边 + `--m-shadow-e1`），不再用 `--m-bg-band` 平铺；决策页 `docs/decisions/2026-12-02-sf-summary-card.md`；win32 v6 基线已重签 | 卡片表面轴 / 样张消费 | 已关闭 |
+| O28 | 品牌审美族选择：F1 暖纸编辑 / F2 北欧功能 / F3 法意克制 / F4 德系网格，主族与次族各选一 | 未定；`docs/12-taste-judgement.md §三` 已给码表，未选族即实现视为滑入默认外观 | 全部前台的取值方向 | v1.9 下一批 · 需品牌方 |
+| O29 | 识别资产清单的审批人与变更分级 | 未定；建议：登记即 MAJOR，改动需迁移说明 | `docs/12-taste-judgement.md §四` | v1.9 下一批 |
+| O30 | 判别层验收指标：单看"认出率下降"还是三联指标 | **已裁定（v1.9.0，方法论变更，待设计负责人复核）**：认出率单指标废止。它无法区分"有品格"与"脱离品类码"；改为场景归属正确率（原称品类归属）/ 品牌归属正确率 / 强制二选一偏好率三联，三项同时成立 | `docs/12-taste-judgement.md §六` | 已关闭（待复核） |
+| O31 | 参照集采集通道：G2/G3 反爬、G4 在登录墙后 | **部分证据（2026-12-04）**：G2/G3 已用活站采到 14 条；G4 实测 4 个公开演示全部不合格（shadcn 品牌校验、Tremor 渲染错误、Filament 跳登录、Directus 跳销售页）→ G4 只能走 `human` 截图或负责人提供演示租户 | `docs/12-taste-judgement.md §五` | v1.9 下一批 |
+| O32 | Campaign / Lookbook 原型的品牌时刻配额 | 未定；`docs/10 §6.1` 未列该原型，`docs/01 §五` 现标"待补登"，评审暂按 Homepage 变体处理 | `docs/01 §五` 矩阵、`docs/10 §6.1` | v1.9 下一批 |
+| O33 | 表达层动效上限：2026 目标 200–400ms vs `docs/05 §一` 现文 200–600ms | 未定；本轮不改 `docs/05`，目标只登记不落地，避免已签目标静默消失 | `docs/05 §一`、`docs/12-taste-judgement.md §七` V8 | v1.9 下一批 |
+| O34 | 表面阶梯的单页使用上限：2026 目标 ≤3 阶，而 `docs/02 §四` 定义四阶（inset −2 → overlay +1） | 未定；阶梯本身无冲突，"单页 ≤3"是使用约束，口径未锁（v2.1 亦记"未锁，暂不判"） | `docs/02 §四`、`docs/12-taste-judgement.md §七` V5 | v1.9 下一批 |
+| O35 | 区块节奏的三级刻度（72/112/160）与既有 `--m-space-section` clamp(48→96)、量化美学「第二真实区块 padding-top ≥72」的关系 | 未定；三级刻度与既有口径不等价，V3 本轮改回引用并登记 | `docs/04 §一`、`docs/01 §六`、`docs/12-taste-judgement.md §七` V3 | v1.9 下一批 |
+| O36 | display 文案词数上限：2026 通用目标 ≤18 词 vs 原型 A 的 H1 ≤8 词 | 未定；两条上限并存会让 9–18 词的 H1 在 §七通过、在 §四违规 | `docs/10 §四`、`docs/12-taste-judgement.md §七` V2 | v1.9 下一批 |
+| O37 | 行宽口径：探针实测「每行字符数」与 V2 的 `ch` 目标之间的换算 | 未定；两者不是同一单位，本批 35–80 字符不能直接判 55–75ch 达标 | `docs/12-taste-judgement.md §五`/`§七` V2、`reports/taste-bench-2026-12-04/00-collection.md` | v1.9 下一批 |
+| O38 | 非对称占比的测量口径：探针只统计 CSS grid 容器 | 未定；`0/0` = 未检出 grid，不等于无非对称；V3 区间只覆盖 grid 布局 | `docs/12-taste-judgement.md §七` V3、`reports/taste-bench-2026-12-04/00-collection.md` | v1.9 下一批 |
+| O39 | 品牌识别的可测性：需要每品牌 ≥3 页（2 页熟悉 + 1 页测试），当前参照集 1 页/品牌 | 未定；不补资产则品牌项 blocked，三联最高只能判 WEAK | `docs/12-taste-judgement.md §6.2`/`§6.5`、`reports/taste-bench-2026-12-04/01-panel-plan.md` | v1.9 下一批 |
+| O40 | 码表族判定所需维度：底色已测两级（DOM + 渲染），影像以纹理/密度代理；字族 serif/sans 未测 | 未定；渲染显示影像是主色，G1 的 b* 全正但 a* 不一；字族分类缺失前不归族 | `docs/12-taste-judgement.md §十`、`reports/taste-bench-2026-12-04/02-palette.md`、`03-rendered.md` | v1.9 下一批 |
 | O-新1 | 演示购物车种子改为显式触发（`[Pending Legal Review]`） | 未定；`site.js:181-188` 空存储即写入 2 件商品，与 HC-09 冲突；Gate B 改为仅 `?demo=1` 或空车态按钮触发，法务口径待审 | 全部 47 页徽标与购物车抽屉 | Gate B · 待法务 |
 | O-新2 | `--m-bg-editorial` 消费 `--m-paper-warm` | 已裁定（Gate B · D-5）：新增语义令牌 `--m-bg-editorial`（系统默认 = `--m-bg-inset`），Still House 覆盖为 `--m-paper-warm`，用于叙事带 | Tier 2 Axis 2 表面色温 | 已关闭 |
 | O-新3 | Journal sticky TOC + 阅读进度已实现（Gate B） | 已实现（Gate B · D-6）：`journal/imperfect-glaze` 加载 `.sf-progress` 与 sticky `.sf-toc` | Journal 原型 | 已关闭 |
@@ -54,6 +67,7 @@
 | ④ | `theme-dark` 可达性 | **3/5** 店面页可切换（08/09/10；11 刻意不提供，12 未接线） | `runtime-batch3.mjs`（08/09/10）+ 本表 |
 | ⑤ | 镜像字段归属率 | **419/419（100%）** | `tokens-sync.test.mjs` 归属表 |
 | ⑥ | 外部基线表最后核对日期 | **2026-11-05** | `docs/11-external-baseline.md` + `external-baseline.test.mjs`（90 天） |
+| ⑦ | 可判定性覆盖（M / S / J / X） | **M 24 · S 3 · J 6 · X 2（已移交）**（2026-12-04） | `docs/00-normative-kernel.md §七` 登记表 |
 
 ## 校验器已知局限（零依赖路线的定价）
 

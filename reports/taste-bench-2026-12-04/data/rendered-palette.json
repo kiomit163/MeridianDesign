@@ -1,0 +1,317 @@
+{
+  "generatedAt": "2026-12-04T07:27:23.123Z",
+  "results": [
+    {
+      "id": "repo/home",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 89.4,
+        "a": -1.3,
+        "b": 4.1,
+        "neutral": 66.9,
+        "texture": 6.8,
+        "photo": 15.4
+      }
+    },
+    {
+      "id": "repo/plp",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 87,
+        "a": -1.3,
+        "b": 1.3,
+        "neutral": 80.5,
+        "texture": 8.3,
+        "photo": 20.2
+      }
+    },
+    {
+      "id": "repo/pdp",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 75.5,
+        "a": -2.6,
+        "b": -1.4,
+        "neutral": 67.9,
+        "texture": 9.4,
+        "photo": 23
+      }
+    },
+    {
+      "id": "repo/cart",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 94.8,
+        "a": -1.3,
+        "b": 0.1,
+        "neutral": 95.1,
+        "texture": 5.8,
+        "photo": 14.1
+      }
+    },
+    {
+      "id": "repo/search",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 80.7,
+        "a": -1.3,
+        "b": 2.1,
+        "neutral": 69.6,
+        "texture": 8.9,
+        "photo": 24.8
+      }
+    },
+    {
+      "id": "repo/journal",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 79,
+        "a": -3.7,
+        "b": 3.1,
+        "neutral": 67.7,
+        "texture": 10,
+        "photo": 26.1
+      }
+    },
+    {
+      "id": "repo/legal",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 95.3,
+        "a": -1.3,
+        "b": 0.1,
+        "neutral": 93.4,
+        "texture": 7,
+        "photo": 20.2
+      }
+    },
+    {
+      "id": "repo/checkout",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 97.7,
+        "a": 0.4,
+        "b": -0.2,
+        "neutral": 98.2,
+        "texture": 3.6,
+        "photo": 3.7
+      }
+    },
+    {
+      "id": "repo/admin",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "L": 97.1,
+        "a": 0,
+        "b": -0.8,
+        "neutral": 99.2,
+        "texture": 3.9,
+        "photo": 2.8
+      }
+    },
+    {
+      "id": "ref/schoolhouse",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "L": 59.8,
+        "a": -1,
+        "b": 6.8,
+        "neutral": 41.3,
+        "texture": 13.4,
+        "photo": 30.4
+      }
+    },
+    {
+      "id": "ref/mud",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "L": 66.6,
+        "a": -4.3,
+        "b": 15.1,
+        "neutral": 29.3,
+        "texture": 6.5,
+        "photo": 5.7
+      }
+    },
+    {
+      "id": "ref/ferm",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "L": 28.4,
+        "a": 16.3,
+        "b": 12,
+        "neutral": 18.5,
+        "texture": 14,
+        "photo": 33.1
+      }
+    },
+    {
+      "id": "ref/hay",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "L": 58,
+        "a": 10.6,
+        "b": 3.6,
+        "neutral": 63.3,
+        "texture": 13.1,
+        "photo": 34.6
+      }
+    },
+    {
+      "id": "ref/muuto",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "L": 42.1,
+        "a": -21.2,
+        "b": 19.8,
+        "neutral": 19.3,
+        "texture": 12.2,
+        "photo": 29.3
+      }
+    },
+    {
+      "id": "ref/fritzhansen",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "L": 29.7,
+        "a": 1.5,
+        "b": 4.2,
+        "neutral": 67.6,
+        "texture": 8.5,
+        "photo": 15.9
+      }
+    },
+    {
+      "id": "ref/acne",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "L": 45.2,
+        "a": 0.2,
+        "b": 0.2,
+        "neutral": 90.8,
+        "texture": 7.7,
+        "photo": 17.6
+      }
+    },
+    {
+      "id": "ref/apc",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "L": 38.4,
+        "a": 1.3,
+        "b": 2.1,
+        "neutral": 99.7,
+        "texture": 10,
+        "photo": 28.7
+      }
+    },
+    {
+      "id": "ref/lemaire",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "L": 43.9,
+        "a": -0.7,
+        "b": -1.2,
+        "neutral": 46.7,
+        "texture": 10.7,
+        "photo": 23.1
+      }
+    },
+    {
+      "id": "ref/filippa",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "L": 42.6,
+        "a": 0.6,
+        "b": 0.8,
+        "neutral": 93.5,
+        "texture": 9.3,
+        "photo": 12.2
+      }
+    },
+    {
+      "id": "ref/rodebjer",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "L": 80.3,
+        "a": -1.8,
+        "b": 0.1,
+        "neutral": 78.8,
+        "texture": 8.9,
+        "photo": 13.9
+      }
+    },
+    {
+      "id": "ref/tekla",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "L": 64.8,
+        "a": 0.3,
+        "b": 2,
+        "neutral": 83.3,
+        "texture": 6.1,
+        "photo": 10.2
+      }
+    },
+    {
+      "id": "ref/storymfg",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "L": 72.1,
+        "a": 3.6,
+        "b": -2.7,
+        "neutral": 43.1,
+        "texture": 11.1,
+        "photo": 17.2
+      }
+    },
+    {
+      "id": "ref/studionicholson",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "L": 53.1,
+        "a": 0.6,
+        "b": 8.9,
+        "neutral": 55.9,
+        "texture": 6.5,
+        "photo": 10.9
+      }
+    },
+    {
+      "id": "ref/kinfolk",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "L": 92.1,
+        "a": 3.5,
+        "b": 3.1,
+        "neutral": 90.3,
+        "texture": 5.9,
+        "photo": 17.6
+      }
+    }
+  ]
+}

@@ -2,6 +2,74 @@
 
 本项目遵循"任何视觉可见的值变更 ≥ MINOR；语义重指向 / 删 token / 改变默认舞台 = MAJOR + 迁移说明"。
 
+## 1.9.1 — 2026-12-04
+
+> 补丁：**只补发布说明与封存**，不改令牌、规则、组件契约或视觉。
+
+### 实际改动（1.9.1）
+
+- 七源版本 1.9.0 → 1.9.1；`package-lock.json` 同步；vendored 五份 CSS 与 `assets_md5.txt` 重算。
+- 新增本条目与 `reports/release-1.9.1/SEAL.md`。
+- `README.md` 的版本行与封存链接更新。
+
+### 补记（1.9.0 窗口内已生效，当时条目未列）
+
+> 证：1.9.0 与 1.9.1 两版 SEAL 对下列文件的 MD5 相同，不是 1.9.1 新增。
+
+- `reports/release-1.9.0/`：READINESS（发布检查单）、DECISIONS（O28–O40 推荐默认）、SEAL（定版哈希）。
+- `README.md` 规范状态分层：稳定 / 实验 / 未验证。
+- `docs/00-open-decisions.md` 的 O32–O40。
+- 内核 §7.6 Batch 2 分级（M\* 2 / S\* 1 / J 15；状态契约 A/B/C 另计 S\*）。
+- `docs/12` 的后续演化：§3.3「未声明族别不判缺陷」、§6.2 品牌项 blocked 的第二个理由、§七 V 表改为索引。
+
+### Not changed
+
+- 令牌、规则、组件契约、视觉基线均未改。
+- 1.9.1 只改版本注释与文档；**未重跑视觉基线**，1.9.0 定版时的 300/0 记录仍有效。
+
+### Sync
+
+- 七源版本统一 `1.9.1`；vendored 五份 CSS 与 `assets_md5.txt` 重算。
+- 1.9.1 封存：`reports/release-1.9.1/SEAL.md`。
+
+## 1.9.0 — 2026-12-04
+
+> 本轮只改**规范层**（元层、判别层、令牌值域、规则），不重签视觉基线：13 处裸字距归并中 11 处为等值替换，2 处位于零消费者的死类（`.ad-idx-card .num`、`.sf-co-divider`），不产生可渲染的像素变化。
+
+### Added（元层与判别层）
+
+- `docs/00-normative-kernel.md`：规范内核。可判定性四级（M/S/J/X）、陈述格式、唯一性与双向追溯、变更分级、规则通胀闸门；Batch 1 登记 33 条（M 24 / S 3 / J 6），现行 18 条规则（R01–R05、R07–R19）逐条有唯一 MUST 引用，X 级 2 项移交判别层。
+- `docs/12-taste-judgement.md`：判别层。四族 2026 欧美 DTC 品类码（F1 暖纸编辑 / F2 北欧功能 / F3 法意克制 / F4 德系网格）、识别资产五类登记、成对比较（Bradley–Terry）与三联指标、八变量表达预算、11 条反模式、主张卡。
+- `ai/checks/r19-raw-tracking.mjs` 与 `ai/selfcheck/fixtures/R19/{fail,pass}`：裸字距规则；`manifest.json` 与 A4–A7 验收同步。
+- 令牌 `--m-tracking-caps-sm` / `--m-tracking-caps` / `--m-tracking-caps-lg`（0.04 / 0.08 / 0.16em），同步 `tokens.json` 与 `tailwind-theme.css`。
+
+### Changed（规范层）
+
+- `docs/10 §五`：字体从 8 标签白名单改为**角色制**（brand / h1 / h2 / quote），判定范围 `body *`；新增字阶链 3–5 步契约。
+- `docs/10 §六`：七处品牌时刻降为**候选池**；配额拆两栏（壳层时刻 + 页面增量），PLP/PDP/Search 与 Cart/Utility/Legal 合计上限统一为 2；计数改注释组口径，删除 `brand-still-house.css:20-26` 行号区间。
+- `docs/10 §七`：合规门（M/S）与判别门（J）分列；计数题移出判别门；反模式清单移入 `docs/12 §八`，保持单一事实源。
+- `docs/10 §八`：删除两条已不存在的路径（`storefront/09`、`admin/14`）。
+- `docs/03`：字距表由 2 档扩到 7 档并声明封闭集；行长下限 45ch → 55ch（中文 28–36 字）；补字阶步数契约。
+- `docs/00`：新增 O28–O31（审美族选择、识别资产审批、判别指标替换、参照集通道）；贯穿指标新增 ⑦ 可判定性覆盖。
+- 13 处裸字距归并到令牌（11 处等值，2 处死类）。
+
+### Policy（本轮裁定）
+
+- **认出率单指标废止**。它无法区分"有品格"与"脱离品类码"，且会奖励匿名化。改为三联：场景归属正确率（原称品类归属）/ 品牌归属正确率 / 强制二选一偏好率；三项同时成立。见 O30，待设计负责人复核。
+- **审美判断不得写成 MUST**。X 级条款必须移交 `docs/12-taste-judgement.md` 或标 J；新增规则须满足内核 §六 五件套。
+
+### Sync
+
+- 七源版本统一 `1.9.0`；`package-lock.json` 同步。
+- `showcase/.../assets/vendor/meridian` 五个 CSS 字节副本与 `assets_md5.txt` 重算并复验。
+- 未同步：`showcase/.../.agents/skills/meridian-still-house/references/tokens.json`（未跟踪的本地镜像，非版本源；不代改他人未跟踪工作）。
+
+### Not done（明确排除）
+
+- 视觉基线未重签：本轮无像素变更，`showcase:visual` 未跑。
+- 参照集 G2/G3/G4 仍未采集；成对比较未执行；外部效标未接入。
+- 矩阵双向漂移测试待建；内核 **Batch 2 已登记**（§7.6，M* 2 / S* 1 / J 15）；Batch 3（本地化、性能、邮件面）未登记。
+
 ## 1.8.0 — 2026-12-02
 
 > 规范与参考实现、版本七源与 still-house 字节副本已同步到 **1.8.0**；win32 v6 视觉基线已重签（300 张，见 `reports/re-sign-2026-12-02/APPROVAL.md`）；linux v2 为迁移前历史，待 Linux/CI 重签。

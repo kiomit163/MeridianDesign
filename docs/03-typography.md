@@ -75,6 +75,8 @@
 | `--m-text-display-lg` | clamp(44→96) | **首屏 hero（唯一允许 96px 的场景）** | 禁止 |
 
 > **前台叙事档（v1.7）**：display 由单档拆为三档，上限从 60px 提到 96px，全部为流式 clamp（视口驱动，无断点跳变）。分档解决的是"60px 装不下大屏 hero、但每个区块都上 hero 尺寸会毁掉层级"——**同一页面最多一个 display-lg**，其余叙事区块用 display-sm 或 display。后台不受影响，仍禁止 display 档。
+>
+> **步数契约（v1.9）**：同一页面必须跨 **3–5 个字阶步**（不含字标）。这是 V1 的可判定形式（`docs/12-taste-judgement.md §七`）：少于 3 步只有一个音量，多于 5 步没有层级。
 
 > **行高已 token 化（v1.3）**：`--m-leading-xs … --m-leading-6xl` 与 `--m-leading-display` 与上表一一对应；组件 UI 文本与标题必须使用这些 token。长文正文由 `--m-body-leading` 驱动（前台 1.6 / 后台 1.45）；display/hero 与代码块允许光学例外（见 §四.3）。Tailwind 侧桥接为 `--text-*--line-height`，因此 `text-lg` 等工具类不会再落回浏览器默认行高。
 >
@@ -106,10 +108,10 @@
 ## 四、排版规则（硬约束）
 
 1. **正文最小 12px**，任何场景禁止更小（含法律小字——用 12px + fg-muted）。
-2. **行长 45–75ch**：前台正文列 `max-w` ≈ 65ch；后台表单说明 ≤60ch。
+2. **行长 55–75ch**（中文 28–36 字）：前台正文列 `max-w` ≈ 65ch；后台表单说明 ≤60ch。低于 55ch 属于**下限过窄**——窄行读起来不是克制，是气短。
 3. **行高**：组件 UI 文本与标题走 `--m-leading-*`；长文正文 1.6（前台）/1.45（后台）；display/hero 用 `--m-leading-display`（1.05）或 `--m-leading-title-1/2`，代码块固定 `--m-code-leading` (1.7)。**除这些 token 外禁止自定义行高**（R16 校验；光学行高族见 §三）。
 4. **数字一律 `tabular-nums`**：价格、库存、表格、倒计时（`.tnum` 已在 base 提供）。价格永远走 Price 组件，不许手拼。
-5. **追踪**：≤20px 标题可用 tight；正文永不加宽（letter-spacing > 0 仅限 ALL-CAPS 短标签如 "FREE SHIPPING"，≤3 词）。
+5. **追踪**：只允许七档封闭集（§四.1）；正文永不加宽，正字距仅限 ALL-CAPS 短标签（≤3 词，如 "FREE SHIPPING"）。裸值由 R19 拦截。
 6. **禁止**：全大写正文、两端对齐、正文下划线（链接除外）、纯斜体强调（用 `--m-weight-medium`）、文字替代图标语义。
 7. **多语言**：德语 +35% 文本膨胀 → 按钮/标签永不定宽（`w-fit` / auto），标题容器禁止固定高度；中文/西文混排只用 `lang` 属性控制。
 8. **层级兜底**：当不确定层级时，优先"字号降一级 + fg-muted"，而不是加粗——加粗是稀缺资源。
@@ -118,8 +120,15 @@
 
 | Token | 值 | 用途 |
 |---|---|---|
-| `--m-tracking-wide` | 0.02em | 元信息与数字标签的正字距 |
-| `--m-tracking-wider` | 0.06em | 全大写 eyebrow/kicker |
+| `--m-tracking-tight` | −0.02em | 拉丁大标题（汉字为 0） |
+| `--m-tracking-tightest` | −0.035em | 展示级标题、字标收紧 |
+| `--m-tracking-wide` | 0.02em | 元信息、数字标签的正字距 |
+| `--m-tracking-wider` | 0.06em | 全大写 eyebrow / kicker |
+| `--m-tracking-caps-sm` | 0.04em | 小号全大写标签 |
+| `--m-tracking-caps` | 0.08em | 表头、导航元信息 |
+| `--m-tracking-caps-lg` | 0.16em | 首屏 eyebrow、章节编号 |
+
+> **七档是封闭集**，由 R19 强制：任何裸 `letter-spacing` 值即违规。唯一豁免是品牌字标 `.sf-brand` 的 0.14em——它是识别资产，不是刻度。`0` 与 `normal` 始终合法（`docs/03 §二之二` 的 CJK 契约需要它们）。
 
 数字等宽选择器：`.sf-price, [data-price], .sf-cartline__price, .sf-summary__total, .sf-summary__row .v, .sf-reviews2__score .big, [data-numeric="tabular"]`；`[data-price]` 仅对可见文本含数字的元素生效。
 

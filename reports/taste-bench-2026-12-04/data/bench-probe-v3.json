@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-04T06:16:59.574Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G1",
+      "name": "Ferm Living",
+      "requestedUrl": "https://www.fermliving.com/",
+      "capturedAt": "2026-12-04T06:17:00.256Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://fermliving.com/",
+        "title": "Ferm Living | Danish design | Furniture, accessories and lamps",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          14,
+          18,
+          32
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "canela",
+          "teka"
+        ],
+        "charsPerLine": 50,
+        "paraLines": 4,
+        "interactive": 68,
+        "surfaceCount": 5,
+        "asymN": "6/18"
+      }
+    },
+    {
+      "group": "G1",
+      "name": "&Tradition",
+      "requestedUrl": "https://www.andtradition.com/",
+      "capturedAt": "2026-12-04T06:17:10.589Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.andtradition.com/",
+        "title": "&Tradition",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "init",
+            "fixed": true,
+            "areaPct": 99
+          }
+        ],
+        "blockingOverlay": true,
+        "heroBlocks": null,
+        "headingTiers": [
+          23,
+          36
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "adobe-garamond-pro"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": null,
+        "surfaceCount": 4,
+        "asymN": null
+      }
+    },
+    {
+      "group": "G1",
+      "name": "Vitra",
+      "requestedUrl": "https://www.vitra.com/",
+      "capturedAt": "2026-12-04T06:17:23.631Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.vitra.com/",
+        "title": "请稍候…",
+        "lang": "zh-cn",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          24,
+          40
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "system-ui"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": 2,
+        "surfaceCount": 0,
+        "asymN": "0/0"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "Arket",
+      "requestedUrl": "https://www.arket.com/",
+      "capturedAt": "2026-12-04T06:17:28.453Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.arket.com/",
+        "title": "Access Denied",
+        "lang": null,
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 3,
+        "headingTiers": [
+          32
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "Noto Sans SC"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": 0,
+        "surfaceCount": 0,
+        "asymN": "0/0"
+      }
+    }
+  ]
+}

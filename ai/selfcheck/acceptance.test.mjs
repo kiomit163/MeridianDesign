@@ -7,9 +7,9 @@ const run = (args) => { try { return { code: 0, out: execFileSync(process.execPa
   catch (e) { return { code: e.status, out: e.stdout ?? "" }; } };
 const count = (args) => JSON.parse(run([...args, "--json"]).out || '{"violations":[]}').violations.length;
 
-// A4–A7: 17 rules repo-wide = 0（fixtures 排除）。R18 的存量内联 style 由账本吸收，
+// A4–A7: 18 rules repo-wide = 0（fixtures 排除）。R18 的存量内联 style 由账本吸收，
 // 但账本只记账不是豁免：新增仍然红（见 r18-inline-style.test.mjs 的全等断言）。
-for (const rule of ["R01","R02","R03","R04","R05","R07","R08","R09","R10","R11","R12","R13","R14","R15","R16","R17","R18"]) {
+for (const rule of ["R01","R02","R03","R04","R05","R07","R08","R09","R10","R11","R12","R13","R14","R15","R16","R17","R18","R19"]) {
   const args = [".", "--exclude", "ai/selfcheck/fixtures", "--only=" + rule];
   if (rule === "R18") args.push("--baseline", "ai/selfcheck/r18-baseline.json");
   test(`A4-A7: ${rule} 全仓 0 违规`, () => assert.equal(count(args), 0));

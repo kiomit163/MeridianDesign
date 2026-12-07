@@ -1,5 +1,5 @@
 /* ============================================================================
-   MERIDIAN UI — 参考组件库 v1.8.0（components/18-component-contracts.md 的 CSS 实现）
+   MERIDIAN UI — 参考组件库 v1.9.1（components/18-component-contracts.md 的 CSS 实现）
    依赖: ai/tokens.css（必须先引入）
    约定: 第三方钱包品牌锁定色位于 ai/brand-tokens.css（品牌插槽），本文件只消费 var()。
    ============================================================================ */
@@ -337,7 +337,7 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 .m-page:hover { background: var(--m-bg-surface-hover); color: var(--m-fg); }
 .m-page.is-active { background: var(--m-primary); color: var(--m-primary-fg); }
 .m-sidenav { display: flex; flex-direction: column; gap:2px; }
-.m-sidenav__group { font-size: var(--m-text-xs); font-weight: var(--m-weight-medium); color: var(--m-fg-subtle); letter-spacing: 0.04em; text-transform: uppercase; padding:var(--m-space-3) var(--m-space-2) var(--m-space-1); }
+.m-sidenav__group { font-size: var(--m-text-xs); font-weight: var(--m-weight-medium); color: var(--m-fg-subtle); letter-spacing: var(--m-tracking-caps-sm); text-transform: uppercase; padding:var(--m-space-3) var(--m-space-2) var(--m-space-1); }
 .m-sidenav a { display: flex; align-items: center; gap:var(--m-space-2); padding:var(--m-space-2); border-radius: var(--m-radius-sm); font-size: var(--m-text-sm); color: var(--m-fg-muted); min-height: 44px; }
 /* host-agnostic：sidenav 通常落在 chrome 上，但也可落在白色台面
    → hover 用状态层叠加（对任意底色都可见），不用 --m-bg-surface-hover（在 chrome 上会消失）
@@ -541,7 +541,7 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 .m-wallet--google-pay { background: var(--m-wallet-google-pay-bg); border-color: var(--m-border-strong); color: var(--m-wallet-google-pay-fg); }
 .m-wallet--paypal { background: var(--m-wallet-paypal-bg); border-color: var(--m-wallet-paypal-bg); color: var(--m-wallet-paypal-fg); }
 .m-payrow { display: flex; gap:var(--m-space-2); flex-wrap: wrap; }
-.m-payrow span { display: inline-grid; place-items: center; height: 26px; padding:0 var(--m-space-2); border: 1px solid transparent; border-radius: var(--m-radius-xs); background: transparent; font-size: var(--m-text-xs); font-weight: var(--m-weight-semibold); letter-spacing: 0.02em; color: var(--m-fg-muted); font-style: italic; }
+.m-payrow span { display: inline-grid; place-items: center; height: 26px; padding:0 var(--m-space-2); border: 1px solid transparent; border-radius: var(--m-radius-xs); background: transparent; font-size: var(--m-text-xs); font-weight: var(--m-weight-semibold); letter-spacing: var(--m-tracking-wide); color: var(--m-fg-muted); font-style: italic; }
 .m-shiprow { display: grid; grid-template-columns: 1fr auto; gap:var(--m-space-1) var(--m-space-4); font-size: var(--m-text-sm); width: 100%; }
 .m-shiprow .v { text-align: end; font-weight: var(--m-weight-medium); font-variant-numeric: tabular-nums; }
 .m-shiprow .total { border-top: 1px solid var(--m-border-strong); padding-top: var(--m-space-2); margin-top: var(--m-space-1); font-weight: var(--m-weight-semibold); }

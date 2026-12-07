@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-04T07:55:44.978Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G2",
+      "name": "The Future Perfect",
+      "requestedUrl": "https://www.thefutureperfect.com/",
+      "capturedAt": "2026-12-04T07:55:45.641Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.thefutureperfect.com/",
+        "title": "The Future Perfect | Designers + Collections",
+        "lang": "en-US",
+        "overlays": [
+          {
+            "cls": "module_cookie_consent.velocity-animating",
+            "fixed": true,
+            "areaPct": 4
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          11,
+          19,
+          28
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "FuturaBTWXX-CondensedLight",
+          "FuturaBTWXX-CondensedMedium",
+          "FuturaBTWXX-Heavy"
+        ],
+        "charsPerLine": 51,
+        "paraLines": 4,
+        "interactive": 89,
+        "surfaceCount": 2,
+        "asymN": "0/0"
+      }
+    }
+  ]
+}

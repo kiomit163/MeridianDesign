@@ -9,7 +9,7 @@
 ```
 Build the {{collection page}} for {{store}} following Meridian Design System.
 
-Read first: storefront/10-storefront-plp.md, docs/04-spacing-layout-elevation.md, ai/AGENTS.md
+Read first: docs/10-art-direction.md §四（原型 B）, docs/04-spacing-layout-elevation.md, components/18-component-contracts.md, ai/AGENTS.md
 
 Storefront stage needs no class (:root is storefront); never add .stage-admin to storefront pages.
 Requirements:
@@ -27,7 +27,7 @@ Acceptance: `node ai/validate.mjs . --exclude ai/selfcheck/fixtures` exits 0; ke
 ```
 Build an admin {{orders index page}} per Meridian admin specs.
 
-Read first: admin/14-admin-foundations.md, admin/15-admin-data-tables.md, ai/AGENTS.md
+Read first: docs/10-art-direction.md §四（原型 D）, components/18-component-contracts.md, ai/AGENTS.md
 
 Root element carries .stage-admin (and .theme-dark when the dark theme is on).
 Requirements:
@@ -82,7 +82,7 @@ Storefront stage needs no class (:root is storefront); never add .stage-admin to
 
 - docs/06-accessibility-compliance.md (WCAG 2.2 AA mapping table + GDPR consent spec + dark-pattern never-list)
 - docs/07-localization.md (DE expansion, address schema, tax display)
-- storefront/12-storefront-cart-checkout.md (guest-first, collapsible completed steps, SCA states, express placement)
+- docs/10-art-direction.md §四（Checkout 原型：guest-first、折叠已完成步骤、主 CTA 单一）与 components/18-component-contracts.md 的结算契约
 
 Report format: per checkpoint — ✅ pass / ❌ fail + file:line + the exact rule + suggested fix. Group: A11y / Compliance / Conversion / Localization. End with a blocking-issues list ordered by legal risk.
 ```

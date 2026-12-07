@@ -1,11 +1,22 @@
 # Meridian Design System（子午线）
 
-**面向欧美市场的企业级电商视觉设计规范** · v1.8.0 · 2026-12-02
+**面向欧美市场的企业级电商视觉设计规范** · v1.9.1 · 2026-12-04
 
 > 子午线连接东西。一套 token 骨架，驱动两个舞台：**卖货的前台**（信任 · 转化 · 表达）与**运营的后台**（密度 · 效率 · 控制），并且让 AI 能确定性地产出符合规范的界面。
 
----
+## 规范状态（v1.9.1 · 2026-12-04）
 
+| 层 | 状态 | 可以怎么用 |
+|---|---|---|
+| 令牌与机器规则（`ai/tokens.css`、R01–R19、组件契约） | **稳定** | 可直接依赖；删令牌 / 改语义指向 = MAJOR |
+| 设计基础（`docs/01`–`08`、`10`） | **稳定** | 机器契约与原型契约可按文档实现 |
+| 规范内核（`docs/00-normative-kernel.md`） | **Batch 1 稳定** | 可判定性分级与登记表；**Batch 2 已登记**（§7.6，M* 2 / S* 1 / J 15；状态契约 A/B/C 另计 S*）；Batch 3 未收编 |
+| 判别层（`docs/12-taste-judgement.md`） | **实验** | 可读、可用来组织评审；**不得当验收依据** |
+| 审美 PASS/FAIL、品牌识别、G4 参照 | **未验证** | 需外部证据，当前不出结论 |
+
+> 发布检查单与证据：`reports/release-1.9.0/READINESS.md`；1.9.1 补丁封存见 `reports/release-1.9.1/SEAL.md`。
+
+---
 ## 体系来源（精髓承接）
 
 - **Shopify Polaris**（2025-10 起转向 Web Components）：语义角色色板、状态族五件套、content-first 文案、Contextual Save Bar、Saved Views、"何时删除一个组件"的判断（Sheet 废弃案例）
@@ -24,6 +35,7 @@
 ├── README.md                          ← 你在这里
 ├── AUDIT-1.4.0.md                     ← 独立审计报告（P0–P3 清单 + 验收标准 + 状态）
 ├── docs/                              ← 设计基础（所有人必读 01/02）
+│   ├── 00-normative-kernel.md        规范内核：可判定性四级 / 唯一性 / 变更分级 / 登记表
 │   ├── 01-design-philosophy.md        设计哲学：来源解构 + 十原则 + 架构图
 │   ├── 02-color-system.md             色彩：12 阶语义 / 8 色带 / 对比契约 / 深色模式
 │   ├── 03-typography.md               字体：Inter 调校 / 双舞台字阶 / 价格排版
@@ -32,7 +44,9 @@
 │   ├── 06-accessibility-compliance.md WCAG 2.2 AA 映射 / GDPR / FTC / 暗黑模式禁令
 │   ├── 07-localization.md             US/CA/UK/DE/FR/AU 速查 + 地址矩阵
 │   ├── 08-copywriting.md              文案系统：模板库 + 法律固定文案
-│   └── 10-art-direction.md            美术指导：影像序列/插画契约/版式原型/字体身份/品牌时刻
+│   ├── 10-art-direction.md            美术指导：影像序列/插画契约/版式原型/字体身份/品牌时刻
+│   ├── 11-external-baseline.md        外部基线：7 条对标登记（采用 / 观察 / 拒绝）
+│   └── 12-taste-judgement.md          判别层：四族品类码 / 识别资产 / 成对比较 / 表达预算
 ├── storefront/                        ← 规范章已裁剪（界面契约转由 components/18 与 showcase 承载）
 ├── admin/                             ← 规范章已裁剪（界面契约转由 components/18 与 design-system.html 承载）
 ├── components/

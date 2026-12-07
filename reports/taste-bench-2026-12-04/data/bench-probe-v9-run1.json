@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-04T06:29:35.760Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G2",
+      "name": "Phaidon",
+      "requestedUrl": "https://www.phaidon.com/",
+      "capturedAt": "2026-12-04T06:29:36.420Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.phaidon.com/en-int",
+        "title": "Home | Phaidon",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "shopify-section.footer-newsletter",
+            "fixed": false,
+            "areaPct": 18
+          },
+          {
+            "cls": "newsletter-wrapper",
+            "fixed": false,
+            "areaPct": 18
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          16,
+          30
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "akzidenz-grotesk-next-pro"
+        ],
+        "charsPerLine": 44,
+        "paraLines": 7,
+        "interactive": 100,
+        "surfaceCount": 16,
+        "asymN": "9/20"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Monocle",
+      "requestedUrl": "https://monocle.com/",
+      "capturedAt": "2026-12-04T06:29:44.699Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://monocle.com/",
+        "title": "Monocle - global affairs, culture and design",
+        "lang": "en-US",
+        "overlays": [
+          {
+            "cls": "CybotEdge.CybotMultilevel",
+            "fixed": true,
+            "areaPct": 40
+          },
+          {
+            "cls": "CybotCookiebotDialogContentWrapper",
+            "fixed": false,
+            "areaPct": 33
+          },
+          {
+            "cls": "DIV",
+            "fixed": false,
+            "areaPct": 28
+          },
+          {
+            "cls": "CybotCookiebotDialogTabPanel",
+            "fixed": false,
+            "areaPct": 28
+          }
+        ],
+        "blockingOverlay": true,
+        "heroBlocks": null,
+        "headingTiers": [
+          16,
+          20,
+          24,
+          28,
+          32
+        ],
+        "headingTierCount": 5,
+        "headingFamilies": [
+          "Plantin",
+          "Helvetica Neue"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": null,
+        "surfaceCount": 5,
+        "asymN": null
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Kinfolk",
+      "requestedUrl": "https://www.kinfolk.com/",
+      "capturedAt": "2026-12-04T06:29:51.273Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.kinfolk.com/",
+        "title": "Home - Kinfolk",
+        "lang": "en-US",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          20,
+          32,
+          50
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "Kinfolk-Serif-Deck",
+          "Kinfolk-Serif-Display",
+          "Kinfolk-Serif-Text"
+        ],
+        "charsPerLine": 52,
+        "paraLines": 3,
+        "interactive": 52,
+        "surfaceCount": 3,
+        "asymN": "8/19"
+      }
+    }
+  ]
+}

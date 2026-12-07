@@ -1,0 +1,138 @@
+/* ---------------------------------------------------------------------------
+   Admin后台设计.fig · 语义别名层（define 层）
+
+   这一层不再持有颜色取值：每个 --adp-* 都是 Meridian token 的别名，解析值由
+   tokens.css 的 .stage-admin 作用域决定（画布/表面/墨色三级/分线/品牌/警示/
+   info/成功 tint/字阶/字重/圆角/阴影/间距）。
+   作用域仍是 .stage-admin（BaseLayout / LoginLayout 挂在 <html> 上），不污染店面。
+
+   为什么单独成文件：meridiangate 的 layer 判定按文件名（*tokens.css = define），
+   define 层才允许出现裸色值（R01 只扫 component/feature/demo）。写进 admin.css
+   会撞 R01；写进 tokens.css 会改底座、触发 SEAL 重封并带崩店面副本。
+   业务 CSS 只许引用这里的 --adp-*，不得再写第二处字面量。
+
+   仍保留 px 字面量的少数几项，是因为 Meridian 没有对应档位，且替换会改几何：
+   指标值 26/28/40、圆角 3/5/6/7/10、间距 6/10、行高与字距。逐项就地注明。
+   --------------------------------------------------------------------------- */
+
+/* 字体：设计用 Inter（Regular 400 / Medium 500 / SemiBold 600 / Bold 700）。
+   vendored 的是 Inter Variable latin 子集（400–700 单文件，自托管，零外链）。
+   来源同字节副本：设计仓 showcase/dtc-storefront/still-house/assets/fonts/
+   inter-latin-7.woff2 → ai/fonts/inter-latin-7.woff2 → 本目录 static/fonts/。
+   已知缺口：该子集不含 U+2318（⌘），设计里「⌘K」提示需另给字形（待裁定）。 */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/admin/static/fonts/inter-latin-7.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.stage-admin {
+  /* 颜色 —— 全部指向 Meridian 语义 token */
+  --adp-brand: var(--m-brand-9);
+  --adp-brand-soft: var(--m-brand-2);
+  /* 设计取样 = 主色 28%（Live view 柱）；用 color-mix 保持与主色同源 */
+  --adp-brand-bar: color-mix(in oklab, var(--m-brand-9) 28%, transparent);
+  --adp-brand-ink: var(--m-brand-11);
+  --adp-canvas: var(--m-bg-page);
+  --adp-sidebar: var(--m-bg-inset);
+  --adp-surface: var(--m-bg-surface);
+  --adp-ink: var(--m-fg);
+  --adp-ink-secondary: var(--m-fg-muted);
+  --adp-ink-tertiary: var(--m-fg-subtle);
+  /* 分线：Meridian 自己的组合层用 --m-border（20 处）、强线只用于控件边界（6 处）。
+     设计的三档（line / line-soft）在这里收敛成两档 --m-border / --m-ink-4。 */
+  --adp-line: var(--m-border);
+  --adp-line-soft: var(--m-ink-4);
+  --adp-chip: var(--m-bg-inset);
+  --adp-active: var(--m-bg-chrome-selected);
+  --adp-dot: var(--m-ink-5);
+  --adp-neutral-soft: var(--m-bg-inset);
+  --adp-negative: var(--m-critical-solid);
+  --adp-warning-soft: var(--m-warning-2);
+  --adp-warning-ink: var(--m-warning-11);
+  --adp-info: var(--m-info-9);
+  --adp-info-soft: var(--m-info-2);
+  /* 图表 */
+  --adp-chart-alt: var(--m-brand-4);
+  --adp-chart-area: var(--m-brand-2);
+  --adp-chart-shadow: var(--m-ink-12);
+  --adp-map-bg: var(--m-ink-1);
+
+  /* tint（裁定 2 / 裁定 7）：设计的 6 色塌缩为 warm / blue / sage + neutral，
+     plum 与 clay 消失——统一并入 blue 与 warm，不再新增 Meridian 色阶。 */
+  --adp-tint-warm: var(--m-warning-1);
+  --adp-tint-warm-ink: var(--m-warning-11);
+  --adp-tint-blue: var(--m-info-1);
+  --adp-tint-blue-ink: var(--m-info-11);
+  --adp-tint-sage: var(--m-success-1);
+  --adp-tint-sage-ink: var(--m-success-11);
+
+  --adp-font-sans: var(--m-font-sans);
+  --adp-font-mono: var(--m-font-mono);
+
+  /* 字阶（裁定 1：页头 22 → 24） */
+  --adp-fs-xs: var(--m-text-xs);   /* 12 */
+  --adp-fs-sm: var(--m-text-sm);   /* 13 */
+  --adp-fs-md: var(--m-text-md);   /* 14 */
+  --adp-fs-lg: var(--m-text-3xl);  /* 22 → 24 */
+  --adp-fs-2xl: var(--m-text-4xl); /* 30，与设计同值 */
+  --adp-fs-xl: 28px;               /* Meridian 无 28 档 */
+  --adp-fs-metric: 26px;           /* Analytics 指标值：无 26 档 */
+  --adp-fs-metric-lg: 40px;        /* Live view 实时值：无 40 档 */
+
+  /* 行高：设计按 px 量（14/16/18/26/32/34）；Meridian 的 leading 是按档 pair 的
+     rem/倍率，逐档替换会改行盒高度。保留 px（不参与颜色门）。 */
+  --adp-lh-xs: 14px;
+  --adp-lh-sm: 16px;
+  --adp-lh-md: 18px;
+  --adp-lh-lg: 26px;
+  --adp-lh-xl: 32px;
+  --adp-lh-2xl: 34px;
+
+  /* 字距：设计只在大号标题上使用负字距，单位 px；Meridian 用 em。保留。 */
+  --adp-tracking-snug: -0.3px;
+  --adp-tracking-tight: -0.5px;
+  --adp-tracking-tighter: -0.6px;
+
+  --adp-weight-regular: var(--m-weight-regular);
+  --adp-weight-medium: var(--m-weight-medium);
+  --adp-weight-semibold: var(--m-weight-semibold);
+
+  /* 圆角：12 = 卡片、8 = 控件，与 Meridian 同值；4 也同值。
+     3/5/6/7/10 无对应档，保留 px（圆角不改几何）。 */
+  --adp-r-card: var(--m-radius-lg);
+  --adp-r-2xl: var(--m-radius-md);
+  --adp-r-sm: var(--m-radius-sm);
+  --adp-r-xs: 3px;
+  --adp-r-md: 5px;
+  --adp-r-lg: 6px;
+  --adp-r-xl: 7px;
+  --adp-r-3xl: 10px;
+
+  /* 阴影：设计两档 Polaris 阴影 ≈ Meridian 的后台两档 */
+  --adp-shadow-1: var(--m-shadow-e1);
+  --adp-shadow-2: var(--m-shadow-e2);
+
+  /* 间距：与 Meridian 同值的档位全部别名化；6/10 无对应档保留 */
+  --adp-space-1: var(--m-space-05);  /* 2 */
+  --adp-space-2: var(--m-space-1);   /* 4 */
+  --adp-space-3: 6px;
+  --adp-space-4: var(--m-space-2);   /* 8 */
+  --adp-space-5: 10px;
+  --adp-space-6: var(--m-space-3);   /* 12 */
+  --adp-space-7: var(--m-space-6);   /* 24 */
+  --adp-space-8: var(--m-space-4);   /* 16 */
+  --adp-space-10: var(--m-space-5);  /* 20 */
+  --adp-space-16: var(--m-space-8);  /* 32 */
+  /* 徽章内距 7px：设计 Badge · vip 32 = 7 + 18 + 7 */
+  --adp-badge-pad: 7px;
+
+  /* 外壳几何（布局常数，无 token） */
+  --adp-sidebar-w: 240px;
+  --adp-content-pad: var(--m-space-8);
+}

@@ -1,0 +1,341 @@
+{
+  "generatedAt": "2026-12-04T07:22:19.338Z",
+  "results": [
+    {
+      "id": "repo/home",
+      "group": "repo",
+      "kind": "repo",
+      "source": "index.html",
+      "data": {
+        "bgL": 87.7,
+        "bgA": -5.5,
+        "bgB": 0.5,
+        "neutralShare": 81.9,
+        "paintedAreaRatio": 4.42,
+        "colors": 5
+      }
+    },
+    {
+      "id": "repo/plp",
+      "group": "repo",
+      "kind": "repo",
+      "source": "shop/index.html",
+      "data": {
+        "bgL": 97.9,
+        "bgA": -0.6,
+        "bgB": 0,
+        "neutralShare": 98,
+        "paintedAreaRatio": 2.25,
+        "colors": 5
+      }
+    },
+    {
+      "id": "repo/pdp",
+      "group": "repo",
+      "kind": "repo",
+      "source": "products/arden-carafe/index.html",
+      "data": {
+        "bgL": 97.2,
+        "bgA": -0.3,
+        "bgB": -0.3,
+        "neutralShare": 98.5,
+        "paintedAreaRatio": 3.49,
+        "colors": 9
+      }
+    },
+    {
+      "id": "repo/cart",
+      "group": "repo",
+      "kind": "repo",
+      "source": "cart/index.html",
+      "data": {
+        "bgL": 97.5,
+        "bgA": -0.6,
+        "bgB": -0.1,
+        "neutralShare": 98.1,
+        "paintedAreaRatio": 2.25,
+        "colors": 4
+      }
+    },
+    {
+      "id": "repo/search",
+      "group": "repo",
+      "kind": "repo",
+      "source": "search/index.html",
+      "data": {
+        "bgL": 97.9,
+        "bgA": -0.4,
+        "bgB": -0.2,
+        "neutralShare": 98.7,
+        "paintedAreaRatio": 3.5,
+        "colors": 5
+      }
+    },
+    {
+      "id": "repo/journal",
+      "group": "repo",
+      "kind": "repo",
+      "source": "journal/imperfect-glaze/index.html",
+      "data": {
+        "bgL": 97.8,
+        "bgA": -0.6,
+        "bgB": -0.2,
+        "neutralShare": 98.3,
+        "paintedAreaRatio": 2.61,
+        "colors": 4
+      }
+    },
+    {
+      "id": "repo/legal",
+      "group": "repo",
+      "kind": "repo",
+      "source": "legal/ccpa-privacy/index.html",
+      "data": {
+        "bgL": 98.2,
+        "bgA": -0.8,
+        "bgB": 0.1,
+        "neutralShare": 97.3,
+        "paintedAreaRatio": 1.64,
+        "colors": 3
+      }
+    },
+    {
+      "id": "repo/checkout",
+      "group": "repo",
+      "kind": "repo",
+      "source": "checkout/index.html",
+      "data": {
+        "bgL": 98,
+        "bgA": 0.2,
+        "bgB": -0.1,
+        "neutralShare": 99.4,
+        "paintedAreaRatio": 1.96,
+        "colors": 6
+      }
+    },
+    {
+      "id": "repo/admin",
+      "group": "repo",
+      "kind": "repo",
+      "source": "admin/orders/index.html",
+      "data": {
+        "bgL": 97.9,
+        "bgA": -0.1,
+        "bgB": -0.5,
+        "neutralShare": 99.8,
+        "paintedAreaRatio": 1.57,
+        "colors": 7
+      }
+    },
+    {
+      "id": "ref/schoolhouse",
+      "group": "G1",
+      "kind": "ref",
+      "source": "https://schoolhouse.com/",
+      "data": {
+        "bgL": 70.4,
+        "bgA": 0,
+        "bgB": 0.1,
+        "neutralShare": 99.4,
+        "paintedAreaRatio": 7.66,
+        "colors": 8
+      }
+    },
+    {
+      "id": "ref/mud",
+      "group": "G1",
+      "kind": "ref",
+      "source": "https://mudaustralia.com/",
+      "data": {
+        "bgL": 96.7,
+        "bgA": -0.3,
+        "bgB": 2,
+        "neutralShare": 100,
+        "paintedAreaRatio": 2.87,
+        "colors": 7
+      }
+    },
+    {
+      "id": "ref/ferm",
+      "group": "G1",
+      "kind": "ref",
+      "source": "https://fermliving.com/",
+      "data": {
+        "bgL": 98.8,
+        "bgA": -0.4,
+        "bgB": 2.3,
+        "neutralShare": 100,
+        "paintedAreaRatio": 6.81,
+        "colors": 15
+      }
+    },
+    {
+      "id": "ref/hay",
+      "group": "G1",
+      "kind": "ref",
+      "source": "https://www.hay.com/",
+      "data": {
+        "bgL": 95.5,
+        "bgA": 0,
+        "bgB": 0,
+        "neutralShare": 99.7,
+        "paintedAreaRatio": 2.6,
+        "colors": 2
+      }
+    },
+    {
+      "id": "ref/muuto",
+      "group": "G1",
+      "kind": "ref",
+      "source": "https://www.muuto.com/",
+      "data": {
+        "bgL": 81,
+        "bgA": -9.1,
+        "bgB": 13.6,
+        "neutralShare": 43.5,
+        "paintedAreaRatio": 10.9,
+        "colors": 7
+      }
+    },
+    {
+      "id": "ref/fritzhansen",
+      "group": "G1",
+      "kind": "ref",
+      "source": "https://fritzhansen.com/",
+      "data": {
+        "bgL": 89,
+        "bgA": 0.3,
+        "bgB": 1,
+        "neutralShare": 92.6,
+        "paintedAreaRatio": 14.88,
+        "colors": 11
+      }
+    },
+    {
+      "id": "ref/acne",
+      "group": "G3",
+      "kind": "ref",
+      "source": "https://www.acnestudios.com/",
+      "data": {
+        "bgL": 61.2,
+        "bgA": 0,
+        "bgB": 0,
+        "neutralShare": 100,
+        "paintedAreaRatio": 1.22,
+        "colors": 4
+      }
+    },
+    {
+      "id": "ref/apc",
+      "group": "G3",
+      "kind": "ref",
+      "source": "https://www.apc.fr/",
+      "data": {
+        "bgL": 90.2,
+        "bgA": 0,
+        "bgB": 0,
+        "neutralShare": 100,
+        "paintedAreaRatio": 4.68,
+        "colors": 13
+      }
+    },
+    {
+      "id": "ref/lemaire",
+      "group": "G3",
+      "kind": "ref",
+      "source": "https://www.lemaire.fr/",
+      "data": {
+        "bgL": 96.1,
+        "bgA": 0.4,
+        "bgB": 1.2,
+        "neutralShare": 100,
+        "paintedAreaRatio": 9.23,
+        "colors": 2
+      }
+    },
+    {
+      "id": "ref/filippa",
+      "group": "G3",
+      "kind": "ref",
+      "source": "https://www.filippa-k.com/",
+      "data": {
+        "bgL": 91.3,
+        "bgA": 0,
+        "bgB": 0,
+        "neutralShare": 100,
+        "paintedAreaRatio": 0,
+        "colors": 1
+      }
+    },
+    {
+      "id": "ref/rodebjer",
+      "group": "G3",
+      "kind": "ref",
+      "source": "https://rodebjer.com/",
+      "data": {
+        "bgL": 98.7,
+        "bgA": 0,
+        "bgB": 0,
+        "neutralShare": 100,
+        "paintedAreaRatio": 8.93,
+        "colors": 3
+      }
+    },
+    {
+      "id": "ref/tekla",
+      "group": "G2",
+      "kind": "ref",
+      "source": "https://teklafabrics.com/",
+      "data": {
+        "bgL": 92.4,
+        "bgA": 0,
+        "bgB": 0,
+        "neutralShare": 100,
+        "paintedAreaRatio": 2.66,
+        "colors": 5
+      }
+    },
+    {
+      "id": "ref/storymfg",
+      "group": "G2",
+      "kind": "ref",
+      "source": "https://www.storymfg.com/",
+      "data": {
+        "bgL": 55.8,
+        "bgA": 0,
+        "bgB": 0.1,
+        "neutralShare": 99.7,
+        "paintedAreaRatio": 25.06,
+        "colors": 3
+      }
+    },
+    {
+      "id": "ref/studionicholson",
+      "group": "G2",
+      "kind": "ref",
+      "source": "https://www.studionicholson.com/",
+      "data": {
+        "bgL": 95.1,
+        "bgA": -0.7,
+        "bgB": 1.6,
+        "neutralShare": 99.8,
+        "paintedAreaRatio": 3.87,
+        "colors": 6
+      }
+    },
+    {
+      "id": "ref/kinfolk",
+      "group": "G2",
+      "kind": "ref",
+      "source": "https://www.kinfolk.com/",
+      "data": {
+        "bgL": 86.1,
+        "bgA": -2,
+        "bgB": 3.1,
+        "neutralShare": 100,
+        "paintedAreaRatio": 17.92,
+        "colors": 3
+      }
+    }
+  ]
+}

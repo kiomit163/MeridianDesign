@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-04T06:25:12.474Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G2",
+      "name": "Toast",
+      "requestedUrl": "https://www.toa.st/",
+      "capturedAt": "2026-12-04T06:25:13.138Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.toa.st/",
+        "title": "TOAST | Womenswear, Menswear and Functional Homeware",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "modal.redirect-modal",
+            "fixed": true,
+            "areaPct": 100
+          },
+          {
+            "cls": "modal__overlay",
+            "fixed": true,
+            "areaPct": 100
+          },
+          {
+            "cls": "modal__card.redirect-modal__card",
+            "fixed": false,
+            "areaPct": 31
+          },
+          {
+            "cls": "redirect-modal__body",
+            "fixed": false,
+            "areaPct": 13
+          }
+        ],
+        "blockingOverlay": true,
+        "heroBlocks": null,
+        "headingTiers": [
+          37
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "freight-display-pro"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": null,
+        "surfaceCount": 4,
+        "asymN": null
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Tekla",
+      "requestedUrl": "https://teklafabrics.com/",
+      "capturedAt": "2026-12-04T06:25:20.987Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://teklafabrics.com/",
+        "title": "Welcome to Tekla's Official Website | Tekla Fabrics",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 0,
+        "headingTiers": [],
+        "headingTierCount": 0,
+        "headingFamilies": [],
+        "charsPerLine": 61,
+        "paraLines": 3,
+        "interactive": 73,
+        "surfaceCount": 4,
+        "asymN": "0/3"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Story mfg",
+      "requestedUrl": "https://storymfg.com/",
+      "capturedAt": "2026-12-04T06:25:24.628Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.storymfg.com/",
+        "title": "Story mfg.",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          13,
+          50
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "Untitled Sans Regular"
+        ],
+        "charsPerLine": 144,
+        "paraLines": 1,
+        "interactive": 16,
+        "surfaceCount": 4,
+        "asymN": "0/1"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Aesop",
+      "requestedUrl": "https://www.aesop.com/",
+      "capturedAt": "2026-12-04T06:25:34.184Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.aesop.com/",
+        "title": "请稍候…",
+        "lang": "zh-cn",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          24,
+          40
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "system-ui"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": 2,
+        "surfaceCount": 0,
+        "asymN": "0/0"
+      }
+    }
+  ]
+}

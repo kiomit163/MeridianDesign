@@ -1,5 +1,5 @@
 /* ============================================================================
-   MERIDIAN DESIGN SYSTEM — Design Tokens v1.8.0
+   MERIDIAN DESIGN SYSTEM — Design Tokens v1.9.1
    面向欧美市场的电商视觉设计规范 · 机器可读令牌层
    ----------------------------------------------------------------------------
    命名语法:  --m-{category}-{concept}(-{variant})(-{state})
@@ -194,6 +194,9 @@
   --m-tracking-tightest: -0.035em;
   --m-tracking-wide: 0.02em;
   --m-tracking-wider: 0.06em;
+  --m-tracking-caps-sm: 0.04em;
+  --m-tracking-caps: 0.08em;
+  --m-tracking-caps-lg: 0.16em;
 
   /* ---- Spacing primitives（4px 基数，编号 = px/4，Tailwind 兼容） ---- */
   --m-space-0: 0;

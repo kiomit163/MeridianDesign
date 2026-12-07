@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>成对比较 · 盲测</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: Canvas; color: CanvasText; font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 20px; border-bottom: 1px solid color-mix(in srgb, CanvasText 20%, Canvas); }
+  h1, h2 { font-size: 14px; font-weight: 600; margin: 0; }
+  #bar { color: GrayText; font-variant-numeric: tabular-nums; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 20px 8px; }
+  figure { margin: 0; background: Field; border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas); cursor: pointer; overflow: hidden; }
+  figure:hover { border-color: CanvasText; }
+  .shot { aspect-ratio: 1440 / 1520; background-size: 100% auto; background-repeat: no-repeat; background-position: top center; }
+  footer { padding: 8px 20px 24px; color: GrayText; font-size: 12px; }
+  .hide { display: none; }
+  #ident { padding: 16px 20px; }
+  #ident h2 { font-size: 16px; margin: 0 0 12px; }
+  #identStage { max-width: 720px; }
+  #identBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 720px; padding-top: 12px; }
+  #identBtns button { padding: 8px 12px; font: inherit; background: Field; color: CanvasText; border: 1px solid color-mix(in srgb, CanvasText 30%, Canvas); cursor: pointer; }
+  #identBtns button:hover { border-color: CanvasText; }
+  #done { padding: 40px 20px; font-size: 16px; }
+</style>
+</head>
+<body>
+<header><h1 id="q">更愿意在哪一家下单？</h1><span id="bar">…</span></header>
+<main id="stage"></main>
+<section id="ident" class="hide">
+  <h2>这一页属于哪一类场景？</h2>
+  <div id="identStage"></div>
+  <div id="identBtns">
+    <button data-guess="home">高端家居 / 器物商店</button>
+    <button data-guess="fashion">极简服饰商店</button>
+    <button data-guess="editorial">编辑化内容商店</button>
+    <button data-guess="admin">运营后台</button>
+  </div>
+</section>
+<footer id="hint">← / → 或点击图片投票；每对建议 5 秒。不要回看，不要讨论。</footer>
+<div id="done" class="hide">已完成，感谢。可以关闭此页。</div>
+<script>
+const params = new URLSearchParams(location.search);
+const set = params.get("set") || "j1";
+const mode = params.get("mode") || "pairs";
+let pairs = [], i = 0, labels = [], k = 0;
+const stage = document.getElementById("stage");
+const bar = document.getElementById("bar");
+const done = document.getElementById("done");
+const ident = document.getElementById("ident");
+const identStage = document.getElementById("identStage");
+const identBtns = document.getElementById("identBtns");
+const hint = document.getElementById("hint");
+const q = document.getElementById("q");
+async function boot() {
+  if (mode === "ident") return startIdent();
+  const res = await fetch("/data?set=" + encodeURIComponent(set));
+  const data = await res.json();
+  pairs = data.pairs || [];
+  render();
+}
+function render() {
+  if (i >= pairs.length) return finishPairs();
+  const p = pairs[i];
+  stage.innerHTML =
+    '<figure class="shot" data-side="left" role="img" aria-label="左图"></figure>' +
+    '<figure class="shot" data-side="right" role="img" aria-label="右图"></figure>';
+  stage.querySelector('[data-side="left"]').style.backgroundImage = 'url(/img/' + p.left + ')';
+  stage.querySelector('[data-side="right"]').style.backgroundImage = 'url(/img/' + p.right + ')';
+  bar.textContent = (i + 1) + " / " + pairs.length;
+}
+async function vote(side) {
+  const p = pairs[i];
+  await fetch("/vote", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ pairId: p.pairId, left: p.left, right: p.right, winner: side })
+  });
+  i += 1;
+  render();
+}
+function finishPairs() {
+  stage.classList.add("hide");
+  startIdent();
+}
+async function startIdent() {
+  const res = await fetch("/items");
+  const data = await res.json();
+  labels = data.labels || [];
+  k = 0;
+  stage.classList.add("hide");
+  q.textContent = "这一页属于哪一类场景？";
+  hint.textContent = "看 3 秒就选；不要回看。";
+  ident.classList.remove("hide");
+  renderIdent();
+}
+function renderIdent() {
+  if (k >= labels.length) {
+    ident.classList.add("hide");
+    done.classList.remove("hide");
+    bar.textContent = labels.length + " / " + labels.length;
+    return;
+  }
+  identStage.innerHTML = '<div class="shot" role="img" aria-label="页面"></div>';
+  identStage.querySelector(".shot").style.backgroundImage = 'url(/img/' + labels[k] + ')';
+  bar.textContent = (k + 1) + " / " + labels.length;
+}
+async function guess(g) {
+  await fetch("/ident", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ label: labels[k], guess: g })
+  });
+  k += 1;
+  renderIdent();
+}
+stage.addEventListener("click", (e) => {
+  const fig = e.target.closest("figure");
+  if (fig) vote(fig.dataset.side);
+});
+identBtns.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (btn) guess(btn.dataset.guess);
+});
+document.addEventListener("keydown", (e) => {
+  if (mode !== "pairs" || ident.classList.contains("hide") === false) return;
+  if (e.key === "ArrowLeft") vote("left");
+  if (e.key === "ArrowRight") vote("right");
+});
+boot();
+</script>
+</body>
+</html>

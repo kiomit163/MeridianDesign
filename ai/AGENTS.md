@@ -39,6 +39,7 @@ Semantic categories: `bg-*` (page/surface/surface-hover/surface-selected/inset/b
 | — RTL 逻辑属性 | R15 | `margin-inline-start` |
 | — 12px 字号地板 | R08 | `text-xs` 起 |
 | — 行高只能来自 token | R16 | `var(--m-leading-*)` / `--m-body-leading` |
+| — 字距只用七档封闭集 | R19 | `var(--m-tracking-caps)` |
 | — img 声明宽高 | R12 | `width` + `height` |
 | — 合规结构 prop | R13 | `verified` / `market` / `compareAtVerified` |
 | — 引用完整性 | R14 | `docs/02 §六` 带文件名 |
@@ -62,6 +63,7 @@ Semantic categories: `bg-*` (page/surface/surface-hover/surface-selected/inset/b
     - **No double fills**: a sticky region's background must equal the surface it lives on; separate it from scrolling content with a border (and a shadow on the inner control), not with a second background layer.
     - **Non-white surfaces need the same rung change**: in storefront light `--m-bg-surface-hover` equals `--m-bg-band`, so a hoverable row inside a band or inset must use a state-layer overlay instead.
 11. **Line-height comes from tokens** — `line-height` must be `var(--m-leading-*)`, `var(--m-body-leading)`, `var(--m-code-leading)`, or `inherit/normal`. Raw numbers fail R16. Optical title tokens: `--m-leading-title-1/2/3`, `--m-leading-tight`, `--m-leading-lead/copy/note/label/none`.
+12. **Tracking comes from the closed set** — `letter-spacing` must be `var(--m-tracking-tight|tightest|wide|wider|caps-sm|caps|caps-lg)`, or `0`/`normal`. The only literal is `0.14em` on the brand wordmark (`.sf-brand`). Raw values fail R19.
 
 ## 2. Stage discipline (storefront ≠ admin)
 

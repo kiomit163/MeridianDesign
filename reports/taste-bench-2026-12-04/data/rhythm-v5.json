@@ -1,0 +1,405 @@
+{
+  "generatedAt": "2026-12-04T08:19:05.719Z",
+  "results": [
+    {
+      "id": "repo/home",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 90,
+        "levels": [
+          64,
+          88
+        ],
+        "values": [
+          64,
+          90
+        ]
+      }
+    },
+    {
+      "id": "repo/plp",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 40,
+        "levels": [
+          24,
+          40
+        ],
+        "values": [
+          40,
+          24
+        ]
+      }
+    },
+    {
+      "id": "repo/pdp",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 90,
+        "levels": [
+          0,
+          88
+        ],
+        "values": [
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "repo/cart",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 90,
+        "levels": [
+          32,
+          88
+        ],
+        "values": [
+          32,
+          90
+        ]
+      }
+    },
+    {
+      "id": "repo/search",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 40,
+        "levels": [
+          24,
+          40
+        ],
+        "values": [
+          40,
+          24
+        ]
+      }
+    },
+    {
+      "id": "repo/journal",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 32,
+        "levels": [
+          0,
+          32,
+          40
+        ],
+        "values": [
+          32,
+          0,
+          40
+        ]
+      }
+    },
+    {
+      "id": "repo/legal",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "repo/checkout",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 20,
+        "levels": [
+          0,
+          24
+        ],
+        "values": [
+          0,
+          20
+        ]
+      }
+    },
+    {
+      "id": "repo/admin",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "sections": 1,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/schoolhouse",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/mud",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "sections": 1,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/ferm",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/hay",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 11,
+        "levels": [
+          0,
+          8
+        ],
+        "values": [
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/muuto",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "sections": 0,
+        "rhythmMedian": null,
+        "levels": [],
+        "values": []
+      }
+    },
+    {
+      "id": "ref/fritzhansen",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/acne",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/apc",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 20,
+        "levels": [
+          0,
+          24,
+          40
+        ],
+        "values": [
+          0,
+          36,
+          20
+        ]
+      }
+    },
+    {
+      "id": "ref/lemaire",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "sections": 4,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/filippa",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 64,
+        "levels": [
+          0,
+          64
+        ],
+        "values": [
+          0,
+          64
+        ]
+      }
+    },
+    {
+      "id": "ref/rodebjer",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/tekla",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 16,
+        "levels": [
+          0,
+          16
+        ],
+        "values": [
+          16,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/storymfg",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 0,
+        "levels": [
+          0
+        ],
+        "values": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ref/studionicholson",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "sections": 2,
+        "rhythmMedian": 80,
+        "levels": [
+          80
+        ],
+        "values": [
+          80,
+          80
+        ]
+      }
+    },
+    {
+      "id": "ref/kinfolk",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "sections": 3,
+        "rhythmMedian": 0,
+        "levels": [
+          0,
+          1024
+        ],
+        "values": [
+          0,
+          0,
+          1020
+        ]
+      }
+    }
+  ]
+}

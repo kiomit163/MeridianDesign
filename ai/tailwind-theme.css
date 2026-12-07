@@ -43,6 +43,9 @@
   --text-display--font-weight: var(--m-weight-bold);
   --tracking-wide: var(--m-tracking-wide);
   --tracking-wider: var(--m-tracking-wider);
+  --tracking-caps-sm: var(--m-tracking-caps-sm);
+  --tracking-caps: var(--m-tracking-caps);
+  --tracking-caps-lg: var(--m-tracking-caps-lg);
 
   /* Surfaces */
   --color-page: var(--m-bg-page);

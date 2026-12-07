@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-12-04T06:25:45.533Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G3",
+      "name": "Ganni",
+      "requestedUrl": "https://www.ganni.com/",
+      "capturedAt": "2026-12-04T06:25:46.182Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.ganni.com/ja-jp/home",
+        "title": "GANNI – レディースデザイナーファッション、バッグ＆アクセサリー | 公式サイト",
+        "lang": "ja",
+        "overlays": [
+          {
+            "cls": "pd-module.pd-module--newsletter-signup",
+            "fixed": false,
+            "areaPct": 39
+          },
+          {
+            "cls": "experience-component.experience-commerce_assets-newsletterSignup",
+            "fixed": false,
+            "areaPct": 39
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          18
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "Noto Sans JP"
+        ],
+        "charsPerLine": 21,
+        "paraLines": 5,
+        "interactive": 29,
+        "surfaceCount": 5,
+        "asymN": "1/15"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "By Malene Birger",
+      "requestedUrl": "https://www.bymalenebirger.com/",
+      "capturedAt": "2026-12-04T06:26:02.135Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.bymalenebirger.com/jp/en/",
+        "title": "By Malene Birger - Official online store",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "footer__newsletter.newsletter-shown",
+            "fixed": false,
+            "areaPct": 14
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          12,
+          14
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "Ambiant-Regular"
+        ],
+        "charsPerLine": 202,
+        "paraLines": 2,
+        "interactive": 18,
+        "surfaceCount": 1,
+        "asymN": "0/1"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "Rodebjer",
+      "requestedUrl": "https://rodebjer.com/",
+      "capturedAt": "2026-12-04T06:26:10.440Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://rodebjer.com/",
+        "title": "Rodebjer",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          13,
+          14,
+          24
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "Helvetica Neue Rodebjer"
+        ],
+        "charsPerLine": 106,
+        "paraLines": 2,
+        "interactive": 12,
+        "surfaceCount": 2,
+        "asymN": "1/5"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Studio Nicholson",
+      "requestedUrl": "https://www.studionicholson.com/",
+      "capturedAt": "2026-12-04T06:26:24.111Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://japan.studionicholson.com/",
+        "title": "スタジオニコルソンの公式オンラインストア | STUDIO NICHOLSON -公式サイト",
+        "lang": "ja",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          11,
+          24,
+          64
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "Helvetica Neue"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": 76,
+        "surfaceCount": 4,
+        "asymN": "4/7"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Norse Projects",
+      "requestedUrl": "https://www.norseprojects.com/",
+      "capturedAt": "2026-12-04T06:26:43.797Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://norseprojects.com/",
+        "title": "Norse Projects",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          26
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "Helvetica Neue LT Std"
+        ],
+        "charsPerLine": 101,
+        "paraLines": 4,
+        "interactive": 8,
+        "surfaceCount": 1,
+        "asymN": "5/11"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Snow Peak",
+      "requestedUrl": "https://www.snowpeak.com/",
+      "capturedAt": "2026-12-04T06:26:50.097Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.snowpeak.com/",
+        "title": "请稍候…",
+        "lang": "zh-cn",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          24,
+          40
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "system-ui"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": 2,
+        "surfaceCount": 0,
+        "asymN": "0/0"
+      }
+    }
+  ]
+}

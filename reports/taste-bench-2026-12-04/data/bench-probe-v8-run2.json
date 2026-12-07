@@ -1,0 +1,317 @@
+{
+  "generatedAt": "2026-12-04T06:28:11.171Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G3",
+      "name": "Lemaire",
+      "requestedUrl": "https://www.lemaire.fr/",
+      "capturedAt": "2026-12-04T06:28:11.821Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.lemaire.fr/",
+        "title": "Official Online Store | LEMAIRE",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "search-modal.header__search__modal",
+            "fixed": false,
+            "areaPct": 19
+          },
+          {
+            "cls": "search-modal__content.search-modal__content-bottom",
+            "fixed": false,
+            "areaPct": 17
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          18,
+          24,
+          32
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "BrownStd"
+        ],
+        "charsPerLine": 68,
+        "paraLines": 5,
+        "interactive": 88,
+        "surfaceCount": 2,
+        "asymN": "7/11"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "Filippa K",
+      "requestedUrl": "https://www.filippa-k.com/",
+      "capturedAt": "2026-12-04T06:28:18.797Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.filippa-k.com/jp/en",
+        "title": "Swedish design for women and men | FILIPPA K",
+        "lang": "en-JP",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          14,
+          16,
+          18
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "ui-sans-serif",
+          "THEINHARDT"
+        ],
+        "charsPerLine": 81,
+        "paraLines": 5,
+        "interactive": 16,
+        "surfaceCount": 2,
+        "asymN": "2/5"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "Our Legacy",
+      "requestedUrl": "https://www.ourlegacy.com/",
+      "capturedAt": "2026-12-04T06:28:22.131Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.ourlegacy.com/",
+        "title": "Our Legacy - Official Online Shop",
+        "lang": "global-en",
+        "overlays": [
+          {
+            "cls": "CybotEdge.CybotCookiebotDialogActive",
+            "fixed": true,
+            "areaPct": 9
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          56
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "Neue Haas Unica"
+        ],
+        "charsPerLine": 97,
+        "paraLines": 1,
+        "interactive": 10,
+        "surfaceCount": 2,
+        "asymN": "1/3"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "Ganni",
+      "requestedUrl": "https://www.ganni.com/",
+      "capturedAt": "2026-12-04T06:28:28.505Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.ganni.com/ja-jp/home",
+        "title": "GANNI – レディースデザイナーファッション、バッグ＆アクセサリー | 公式サイト",
+        "lang": "ja",
+        "overlays": [
+          {
+            "cls": "pd-module.pd-module--newsletter-signup",
+            "fixed": false,
+            "areaPct": 39
+          },
+          {
+            "cls": "experience-component.experience-commerce_assets-newsletterSignup",
+            "fixed": false,
+            "areaPct": 39
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          18
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "Noto Sans JP"
+        ],
+        "charsPerLine": 21,
+        "paraLines": 5,
+        "interactive": 29,
+        "surfaceCount": 5,
+        "asymN": "1/15"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "By Malene Birger",
+      "requestedUrl": "https://www.bymalenebirger.com/",
+      "capturedAt": "2026-12-04T06:28:44.269Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.bymalenebirger.com/jp/en/",
+        "title": "By Malene Birger - Official online store",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "footer__newsletter.newsletter-shown",
+            "fixed": false,
+            "areaPct": 14
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          12,
+          14
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "Ambiant-Regular"
+        ],
+        "charsPerLine": 202,
+        "paraLines": 2,
+        "interactive": 18,
+        "surfaceCount": 1,
+        "asymN": "0/1"
+      }
+    },
+    {
+      "group": "G3",
+      "name": "Rodebjer",
+      "requestedUrl": "https://rodebjer.com/",
+      "capturedAt": "2026-12-04T06:28:50.400Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://rodebjer.com/",
+        "title": "Rodebjer",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          13,
+          14,
+          24
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "Helvetica Neue Rodebjer"
+        ],
+        "charsPerLine": 106,
+        "paraLines": 2,
+        "interactive": 12,
+        "surfaceCount": 2,
+        "asymN": "1/5"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Tekla",
+      "requestedUrl": "https://teklafabrics.com/",
+      "capturedAt": "2026-12-04T06:28:57.024Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://teklafabrics.com/",
+        "title": "Welcome to Tekla's Official Website | Tekla Fabrics",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 0,
+        "headingTiers": [],
+        "headingTierCount": 0,
+        "headingFamilies": [],
+        "charsPerLine": 61,
+        "paraLines": 3,
+        "interactive": 73,
+        "surfaceCount": 4,
+        "asymN": "0/3"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Story mfg",
+      "requestedUrl": "https://storymfg.com/",
+      "capturedAt": "2026-12-04T06:29:01.020Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://www.storymfg.com/",
+        "title": "Story mfg.",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          13,
+          50
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "Untitled Sans Regular"
+        ],
+        "charsPerLine": 144,
+        "paraLines": 1,
+        "interactive": 13,
+        "surfaceCount": 3,
+        "asymN": "0/1"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Studio Nicholson",
+      "requestedUrl": "https://www.studionicholson.com/",
+      "capturedAt": "2026-12-04T06:29:06.604Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://japan.studionicholson.com/",
+        "title": "スタジオニコルソンの公式オンラインストア | STUDIO NICHOLSON -公式サイト",
+        "lang": "ja",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          11,
+          24,
+          64
+        ],
+        "headingTierCount": 3,
+        "headingFamilies": [
+          "Helvetica Neue"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": 76,
+        "surfaceCount": 4,
+        "asymN": "4/7"
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Norse Projects",
+      "requestedUrl": "https://www.norseprojects.com/",
+      "capturedAt": "2026-12-04T06:29:13.586Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://norseprojects.com/",
+        "title": "Norse Projects",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          26
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "Helvetica Neue LT Std"
+        ],
+        "charsPerLine": 101,
+        "paraLines": 4,
+        "interactive": 8,
+        "surfaceCount": 1,
+        "asymN": "5/11"
+      }
+    }
+  ]
+}

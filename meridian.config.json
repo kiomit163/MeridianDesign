@@ -1,5 +1,5 @@
 {
-  "ignore": ["node_modules", ".git", "_audit", ".mimosa", "docs/superpowers", "showcase/dtc-storefront"],
+  "ignore": ["node_modules", ".git", "_audit", ".mimosa", "docs/superpowers", "showcase/dtc-storefront", "reports"],
   "componentAliases": { "Urgency": [], "Price": [], "ReviewItem": [] },
   "demoRegions": { "design-system.html": ["ramp-demo"] },
   "baseline": null

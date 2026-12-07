@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-04T09:30:49.371Z",
+  "rows": 24,
+  "truth": {
+    "repo/home": "home",
+    "repo/plp": "home",
+    "repo/pdp": "home",
+    "repo/cart": "home",
+    "repo/search": "home",
+    "repo/journal": "home",
+    "repo/legal": "home",
+    "repo/checkout": "home",
+    "repo/admin": "admin",
+    "ref/schoolhouse": null,
+    "ref/mud": null,
+    "ref/ferm": null,
+    "ref/hay": null,
+    "ref/muuto": null,
+    "ref/fritzhansen": null,
+    "ref/acne": null,
+    "ref/apc": null,
+    "ref/lemaire": null,
+    "ref/filippa": null,
+    "ref/rodebjer": null,
+    "ref/tekla": null,
+    "ref/storymfg": null,
+    "ref/studionicholson": null,
+    "ref/kinfolk": null
+  },
+  "result": {
+    "minimax/MiniMax-M3": {
+      "error": "Command failed: py -3 C:/Users/HK/.minimax/.builtin-skills/llm-call/scripts/llm_call.py --model minimax/MiniMax-M3 --system Return strict JSON only. --max-tokens 2000 --temperature 0 --prompt You are "
+    },
+    "minimax/MiniMax-M3.1-Flash": {
+      "error": "Command failed: py -3 C:/Users/HK/.minimax/.builtin-skills/llm-call/scripts/llm_call.py --model minimax/MiniMax-M3.1-Flash --system Return strict JSON only. --max-tokens 2000 --temperature 0 --prompt "
+    },
+    "minimax/MiniMax-M4": {
+      "error": "Command failed: py -3 C:/Users/HK/.minimax/.builtin-skills/llm-call/scripts/llm_call.py --model minimax/MiniMax-M4 --system Return strict JSON only. --max-tokens 2000 --temperature 0 --prompt You are "
+    }
+  }
+}

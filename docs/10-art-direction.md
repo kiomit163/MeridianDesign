@@ -147,39 +147,39 @@ PDP 画廊只规定"4–8 张 + ≥1 视频"是不够的：8 张随便拍的全�
 
 ## 五、字体作为身份
 
-`--m-font-display` 目前是空槽。以下为填充规则。
+`--m-font-display` 不是装饰选项，是身份的第一载体。它只允许出现在**语义角色**上——不按标签、不按页面位置。
 
-| 舞台 | display 选择 | 理由 |
+### 5.1 角色矩阵（唯一允许清单）
+
+| 角色 | 允许元素 | 原型限制 |
 |---|---|---|
-| 前台 · 服饰/家居/美妆 | 衬线（Source Serif / Fraunces / Playfair） | 与"慢"、"手工"、"材质"的语义同构 |
-| 前台 · 科技/运动 | 窄体无衬线（Geist / Archivo Narrow） | 速度与精密 |
-| 后台 / 工具 | **禁止使用 display**，一律 `--m-font-sans` | 工具不需要人格，需要可扫读 |
+| `brand` | `a.sf-brand`、`.ad-storebtn__mark`、`.ad-login__brand` | 永远允许 |
+| `h1` | H1 本身**及其内部所有后代** | Checkout 无；Admin 无 |
+| `h2` | H2 | 仅 Homepage（≤2 处）、Editorial |
+| `quote` | blockquote | 仅 Editorial |
+| 其他 | **一律禁止** | 导航、数字、价格、表头、按钮、徽标 |
 
-三条硬规则：
+判定范围是 `body *`，不是 8 个标签的白名单。角色制下，H1 内部的 `SPAN`（如 `.sf-hero__line`）合法——它属于 `h1` 角色，不是"另一个 span"。原型由 `design.qa.yaml` 的显式 `archetype:` 字段决定，不由路径前缀推断。
 
-1. **Display 字体三维矩阵（语义角色 × 页面原型 × 频次）**
+### 5.2 字阶链（V1）
 
-| 原型 | 允许 `--m-font-display` 的元素 | 上限（不含字标） |
-|---|---|---|
-| Homepage | H1；叙事 H2 | H2 ≤ 2 |
-| PLP / Search | H1 | 0 |
-| PDP | H1 | 0（评分数字 sans + tabular） |
-| Cart | H1（display-sm） | 0 |
-| Checkout | 无 | 0 |
-| Journal / Editorial | H1；H2；引言（pull-quote） | 仅这三类 |
-| Utility（Account / Service / Legal） | H1（display-sm） | 0 |
-| 全部 | 字标 `a.sf-brand` | 永远允许 |
+步数与比值的**数值不在本章复写**：唯一事实源是 `docs/03 §三`（步数契约）与 `docs/01 §六` 量化美学第 1 条（H1/正文比值）。本章只加一条：**每页最多 1 个 display-lg**。
 
-display 字体只允许出现在矩阵列出的语义角色上；H3、P、SPAN、按钮、表头、数字、价格、导航一律 sans。品牌字标 `a.sf-brand` 永远允许。
+> 同一个比值写两处，改一处就制造一次静默漂移（NK-DOC-03）。`docs/12-taste-judgement.md §七` 只做索引，不复制数值。
 
-2. **中文与拉丁必须成对选择**：一旦选择衬线拉丁，中文必须配宋/明体系（思源宋体），不得用黑体硬配——这是"混排不成立"的最常见来源。
-3. **字距按脚本分化**：拉丁标题可用 `-0.02em`，**汉字标题必须为 0**；`.sf-brand` 的 `0.14em` 只适用于拉丁全大写字标。
+### 5.3 字体家族与脚本（机器契约）
+
+家族选择属于判别层，见 `docs/12-taste-judgement.md §三`。本节只定可判定的三条：
+
+1. **中文与拉丁必须成对选择**：选衬线拉丁，中文必须配宋/明体系（思源宋体），不得黑体硬配——这是"混排不成立"的最常见来源。
+2. **字距按脚本分化**：拉丁大字可用 `--m-tracking-tight`；**汉字标题必须为 0**；`.sf-brand` 的 0.14em 只适用于拉丁全大写字标，且它是 R19 的唯一豁免。
+3. **字重不承担层级**：Windows 上只有 400 / 700 两档可见（`docs/03 §二`）。标题层级必须同时由字号或颜色表达。
 
 ---
 
 ## 六、品牌时刻清单（Brand Moments）
 
-品牌色只允许出现在下列七处。每处都必须**真的出现**，否则该页面视为"未完成"，而不是"合规"。
+品牌色是稀缺资源。以下七处是**候选池**，不是"每页都必须出现"的清单。
 
 | # | 时刻 | 必须包含 |
 |---|---|---|
@@ -191,50 +191,66 @@ display 字体只允许出现在矩阵列出的语义角色上；H3、P、SPAN�
 | 6 | 空态插画 | 见 §三 |
 | 7 | 页脚 | 品牌语 + 注册信息（合规要求同处） |
 
-> 现状核对：v1.5 的店面样张里，1–4 全部缺失或中性化，5 存在，6 被降级为图标，7 存在。**七个时刻里只兑现了两个。**
+### 6.1 配额（唯一事实源）
+
+| 原型 | 壳层时刻（announce + footer promise） | 页面增量 | 合计上限 |
+|---|---|---|---|
+| Homepage | 2 | 1–3 | 3–5 |
+| Journal / Editorial | 2 | 0–2 | 2–4 |
+| PLP / PDP / Search | 2 | 0 | **2** |
+| Cart / Utility / Legal | 2 | 0 | **2** |
+| Checkout | 0 | 0 | 0 |
+| Admin | 0 | 0 | 0 |
+
+### 6.2 计数口径
+
+- 只计**注释组标记为 `moment`** 的令牌消费；`fg`（前景）与 `material`（材质色）不参与。
+- `.sf-announce` 固定计 1 次；字标（`a.sf-brand` 及 `.ad-storebtn__mark`、`.ad-login__brand` 等价物）固定不计。
+- 面积口径：内容页 ≤8%、交易页 ≤3%。唯一豁免是 Homepage 的 `.sf-brandband`（实测 13.13%，按"品牌影像/色块"单列，仅此一处）。
+- **不再引用 `brand-still-house.css:20-26` 的行号区间**：它会随文件增长漂移，且该区间曾把 `#FFFFFF` 算成品牌色（PLP 因此被计出 30 个根）。
+
+### 6.3 位置与重复
+
+- 同一屏不得重复同一时刻。
+- Checkout 与 Admin 为 0；交易页只允许壳层时刻。
+- 超出配额不得自行删改，标 `needs-design-decision` 上交。
 
 ---
 
 ## 七、评审口径
 
-一份页面"合规"与"有品格"是两道门，必须分别过。
+两份门，分别过。混在一起就是"每项都合规、每页都记不住"的制度成因。
 
-### 7.1 合规门（机器可查）
+### 7.1 合规门（M / S 级，机器）
 
-对比度、焦点环、触达尺寸、token 使用、断行、动效降级——由 `validate.mjs` 与 selfcheck 断言。影像来源与披露（四值枚举、C2PA/IPTC、可见 badge/caption）由 R13 与 conformance 断言。
+对比度、焦点环、触达尺寸、令牌使用、断行、动效降级——由 `ai/validate.mjs` 与 selfcheck 断言。
+影像来源与披露由 R13 断言；规范内核的登记表见 `docs/00-normative-kernel.md §七`。
 
-### 7.2 品格门（人工，必须留证）
+### 7.2 判别门（J 级，人）
 
-回答三个问题，答案写入 PR 描述：
+判别门**不产生 MUST**，只产生留证。三件事：
 
-1. **这一页希望被记住的一件事是什么？** 答"无"是合法答案，但仅限工具页。
-2. **它出现在哪三个同类产品里会显得不同？** 若答案是"不会不同"，则须显式声明"对标 X"，并接受不可辨识。
-3. **七个品牌时刻里，这一页兑现了几个？** 按页面原型对照配额：
+1. **主张卡**：按 `docs/12-taste-judgement.md §九` 填写，每页一张，缺字段即未完成。
+2. **参照位置**：与同类三页相比差异在哪；答"不会不同"必须显式声明"对标 X"并接受不可辨识。
+3. **成对比较**：按 `docs/12-taste-judgement.md §六` 执行；实现者不得自评。
 
-| 原型 | 页面主体内品牌色出现次数（不含字标） |
-|---|---|
-| Homepage | 3–5 |
-| Journal / Editorial | 2–4 |
-| PLP / PDP / Search | 1–2 |
-| Cart / Checkout / Utility / Legal | 0–1 |
+> 本门不再是"七个时刻兑现了几个"的计数题。计数由 §6.1 的 M 级配额承担；判别门只回答"这一页是否值得被记住"。
 
-计数口径：计算样式颜色（color / background-color / border-color）等于 `brand-still-house.css:20-26` 任一色值的可见元素；同一容器与其子元素计 1 次；`.sf-announce` 计 1 次。结账页宣告条若导致超 1 → `needs-design-decision`，不自行删除。
+### 7.3 反模式（指针）
 
-### 7.3 反模式清单（出现即打回）
-
-- 首屏是一张占位图或灰色矩形
-- 页面上的唯一颜色是促销红/状态色
-- 标题与正文只有字号差异，没有字体或字重差异
-- 动效只出现在 hover 上，页面加载没有任何编排
-- 八个卡片等宽等高的网格，且每张卡片信息量相同
+完整清单在 `docs/12-taste-judgement.md §八`（11 条，含 2026 新增的廉价信号）。本节不再复制——同一清单两处维护必然漂移。
 
 ---
 
 ## 八、与既有章节的关系
 
-- 色彩与对比：`docs/02-color-system.md`（本章不重复其契约，只决定"用在哪"）
-- 字体刻度与字重：`docs/03-typography.md`（本章决定"用哪一种字"）
+- 分级与准入：`docs/00-normative-kernel.md`
+- 色彩与对比：`docs/02-color-system.md`
+- 字体刻度与字重：`docs/03-typography.md`
 - 间距、栅格、高程：`docs/04-spacing-layout-elevation.md`
-- 动效双人格：`docs/05-motion-iconography.md`（本章决定"表达性预算花在哪"）
-- 前台骨架与区块：`storefront/09-storefront-foundations.md`
-- 空态与错误态：`admin/14-admin-foundations.md`、`components/18-component-contracts.md`
+- 动效双人格：`docs/05-motion-iconography.md`
+- 空态与错误态：`components/18-component-contracts.md`
+- 审美水位、识别资产与判别测量：`docs/12-taste-judgement.md`
+- 外部观察：`docs/11-external-baseline.md`
+
+> 旧版此处引用的 `storefront/09-storefront-foundations.md`、`admin/14-admin-foundations.md` 已不存在。组合层契约以 `components/18-component-contracts.md` 为唯一事实源。

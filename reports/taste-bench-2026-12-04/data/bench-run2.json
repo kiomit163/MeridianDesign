@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-12-04T05:21:37.459Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "X-marketing",
+      "name": "Linear",
+      "requestedUrl": "https://linear.app/",
+      "capturedAt": "2026-12-04T05:21:38.093Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://linear.app/",
+        "title": "Linear – The system for product development",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 0,
+        "headingTiers": [
+          13,
+          20,
+          48,
+          64,
+          72
+        ],
+        "headingTierCount": 5,
+        "headingFamilies": [
+          "Inter Variable"
+        ],
+        "charsPerLine": 50,
+        "paraLines": 3,
+        "interactive": 32,
+        "surfaceCount": 5,
+        "asymN": "4/21"
+      }
+    },
+    {
+      "group": "X-marketing",
+      "name": "Attio",
+      "requestedUrl": "https://attio.com/",
+      "capturedAt": "2026-12-04T05:21:56.232Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://attio.com/",
+        "title": "Attio: The CRM for agentic revenue",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "pointer-events-none.fixed",
+            "fixed": true,
+            "areaPct": 17
+          }
+        ],
+        "blockingOverlay": true,
+        "heroBlocks": null,
+        "headingTiers": [
+          14,
+          18,
+          24,
+          40,
+          56,
+          64
+        ],
+        "headingTierCount": 6,
+        "headingFamilies": [
+          "interDisplay",
+          "inter"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": null,
+        "surfaceCount": 13,
+        "asymN": null
+      }
+    },
+    {
+      "group": "G1",
+      "name": "Schoolhouse",
+      "requestedUrl": "https://www.schoolhouse.com/",
+      "capturedAt": "2026-12-04T05:22:00.989Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://schoolhouse.com/",
+        "title": "Schoolhouse",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [
+          18,
+          28,
+          40,
+          62
+        ],
+        "headingTierCount": 4,
+        "headingFamilies": [
+          "Sentinel"
+        ],
+        "charsPerLine": 53,
+        "paraLines": 5,
+        "interactive": 63,
+        "surfaceCount": 7,
+        "asymN": "1/8"
+      }
+    },
+    {
+      "group": "G1",
+      "name": "Mud Australia",
+      "requestedUrl": "https://mudaustralia.com/",
+      "capturedAt": "2026-12-04T05:22:17.600Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://mudaustralia.com/",
+        "title": "Mud Australia | Handmade Australian Porcelain, Homewares & Lighting",
+        "lang": null,
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 10,
+        "headingTiers": [
+          20,
+          28
+        ],
+        "headingTierCount": 2,
+        "headingFamilies": [
+          "NeueHaasUnicaPro-Light"
+        ],
+        "charsPerLine": 80,
+        "paraLines": 4,
+        "interactive": 14,
+        "surfaceCount": 7,
+        "asymN": "5/8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "generatedAt": "2026-12-04T08:11:50.820Z",
+  "results": [
+    {
+      "id": "repo/home",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 1219,
+        "marginVW": 7.7,
+        "sectionGap": 0,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "repo/plp",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 1174,
+        "marginVW": 9.2,
+        "sectionGap": 24,
+        "blocks": 3
+      }
+    },
+    {
+      "id": "repo/pdp",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 1222,
+        "marginVW": 7.6,
+        "sectionGap": 0,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "repo/cart",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 1216,
+        "marginVW": 7.8,
+        "sectionGap": 0,
+        "blocks": 3
+      }
+    },
+    {
+      "id": "repo/search",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 1104,
+        "marginVW": 11.7,
+        "sectionGap": 24,
+        "blocks": 3
+      }
+    },
+    {
+      "id": "repo/journal",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 800,
+        "marginVW": 22.2,
+        "sectionGap": 0,
+        "blocks": 3
+      }
+    },
+    {
+      "id": "repo/legal",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 982,
+        "marginVW": 15.9,
+        "sectionGap": null,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "repo/checkout",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 1248,
+        "marginVW": 6.7,
+        "sectionGap": null,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "repo/admin",
+      "group": "repo",
+      "kind": "repo",
+      "data": {
+        "textSpan": 1395,
+        "marginVW": 1.6,
+        "sectionGap": 24,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/schoolhouse",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1440,
+        "marginVW": 0,
+        "sectionGap": null,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/mud",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1319,
+        "marginVW": 4.2,
+        "sectionGap": null,
+        "blocks": 4
+      }
+    },
+    {
+      "id": "ref/ferm",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1433,
+        "marginVW": 0.2,
+        "sectionGap": 0,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/hay",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1402,
+        "marginVW": 1.3,
+        "sectionGap": null,
+        "blocks": 3
+      }
+    },
+    {
+      "id": "ref/muuto",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1230,
+        "marginVW": 7.3,
+        "sectionGap": null,
+        "blocks": 0
+      }
+    },
+    {
+      "id": "ref/fritzhansen",
+      "group": "G1",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1396,
+        "marginVW": 1.5,
+        "sectionGap": null,
+        "blocks": 1
+      }
+    },
+    {
+      "id": "ref/acne",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1416,
+        "marginVW": 0.8,
+        "sectionGap": null,
+        "blocks": 3
+      }
+    },
+    {
+      "id": "ref/apc",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1410,
+        "marginVW": 1,
+        "sectionGap": 0,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/lemaire",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1430,
+        "marginVW": 0.3,
+        "sectionGap": 0,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/filippa",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1409,
+        "marginVW": 1.1,
+        "sectionGap": 0,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/rodebjer",
+      "group": "G3",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1406,
+        "marginVW": 1.2,
+        "sectionGap": null,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/tekla",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1425,
+        "marginVW": 0.5,
+        "sectionGap": 0,
+        "blocks": 4
+      }
+    },
+    {
+      "id": "ref/storymfg",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1427,
+        "marginVW": 0.5,
+        "sectionGap": 0,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/studionicholson",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1347,
+        "marginVW": 3.2,
+        "sectionGap": null,
+        "blocks": 2
+      }
+    },
+    {
+      "id": "ref/kinfolk",
+      "group": "G2",
+      "kind": "ref",
+      "data": {
+        "textSpan": 1362,
+        "marginVW": 2.7,
+        "sectionGap": null,
+        "blocks": 2
+      }
+    }
+  ]
+}

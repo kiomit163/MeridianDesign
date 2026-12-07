@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-04T08:29:31.318Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G2",
+      "name": "Aesop (archive)",
+      "requestedUrl": "https://web.archive.org/web/2026/https://www.aesop.com/",
+      "capturedAt": "2026-12-04T08:29:31.967Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://web.archive.org/web/20261203162321/https://www.aesop.com/",
+        "title": "Aesop USA | Formulations for Skin, Hair & Body",
+        "lang": "en",
+        "overlays": [
+          {
+            "cls": "l-footer__newsletter",
+            "fixed": false,
+            "areaPct": 19
+          }
+        ],
+        "blockingOverlay": false,
+        "heroBlocks": 2,
+        "headingTiers": [
+          14,
+          16,
+          18,
+          30,
+          31,
+          36
+        ],
+        "headingTierCount": 6,
+        "headingFamilies": [
+          "SuisseIntl",
+          "Zapf-Humanist",
+          "SuisseIntl-Medium"
+        ],
+        "charsPerLine": 57,
+        "paraLines": 12,
+        "interactive": 36,
+        "surfaceCount": 5,
+        "asymN": "0/0"
+      }
+    }
+  ]
+}

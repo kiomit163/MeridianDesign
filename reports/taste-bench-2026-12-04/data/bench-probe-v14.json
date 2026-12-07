@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-04T08:33:52.541Z",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "group": "G2",
+      "name": "Monocle (archive)",
+      "requestedUrl": "https://web.archive.org/web/2026/https://monocle.com/",
+      "capturedAt": "2026-12-04T08:33:53.263Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://monocle.com/web/20261122173241/https:/monocle.com/",
+        "title": "Page not found - Monocle",
+        "lang": "en-US",
+        "overlays": [
+          {
+            "cls": "CybotEdge.CybotMultilevel",
+            "fixed": true,
+            "areaPct": 40
+          },
+          {
+            "cls": "CybotCookiebotDialogContentWrapper",
+            "fixed": false,
+            "areaPct": 33
+          },
+          {
+            "cls": "DIV",
+            "fixed": false,
+            "areaPct": 28
+          },
+          {
+            "cls": "CybotCookiebotDialogTabPanel",
+            "fixed": false,
+            "areaPct": 28
+          }
+        ],
+        "blockingOverlay": true,
+        "heroBlocks": null,
+        "headingTiers": [
+          48
+        ],
+        "headingTierCount": 1,
+        "headingFamilies": [
+          "Plantin"
+        ],
+        "charsPerLine": null,
+        "paraLines": null,
+        "interactive": null,
+        "surfaceCount": 1,
+        "asymN": null
+      }
+    },
+    {
+      "group": "G2",
+      "name": "Cereal (archive)",
+      "requestedUrl": "https://web.archive.org/web/2026/https://cerealmag.com/",
+      "capturedAt": "2026-12-04T08:34:05.572Z",
+      "channel": "headless",
+      "data": {
+        "finalUrl": "https://web.archive.org/web/20240415183917/https://cerealmag.com/",
+        "title": "",
+        "lang": "en",
+        "overlays": [],
+        "blockingOverlay": false,
+        "heroBlocks": 1,
+        "headingTiers": [],
+        "headingTierCount": 0,
+        "headingFamilies": [],
+        "charsPerLine": 97,
+        "paraLines": 3,
+        "interactive": 30,
+        "surfaceCount": 4,
+        "asymN": "0/0"
+      }
+    }
+  ]
+}

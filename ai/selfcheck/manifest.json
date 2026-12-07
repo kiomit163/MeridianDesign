@@ -458,5 +458,15 @@
     "rule": "R18",
     "file": "ai/selfcheck/fixtures/R18/fail/Layout.html",
     "line": 6
+  },
+  {
+    "rule": "R19",
+    "file": "ai/selfcheck/fixtures/R19/fail/x.css",
+    "line": 2
+  },
+  {
+    "rule": "R19",
+    "file": "ai/selfcheck/fixtures/R19/fail/x.css",
+    "line": 5
   }
 ]

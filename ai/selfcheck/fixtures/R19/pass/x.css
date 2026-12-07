@@ -1,0 +1,12 @@
+.menuscale {
+  letter-spacing: var(--m-tracking-caps);
+}
+.zeroed {
+  letter-spacing: 0;
+}
+.keyworded {
+  letter-spacing: normal;
+}
+.sf-brand {
+  letter-spacing: 0.14em;
+}
