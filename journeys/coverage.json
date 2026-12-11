@@ -53,7 +53,7 @@
         "mobile"
       ],
       "evidence": [
-        "showcase/dtc-storefront/still-house/account/orders/sh-1042/index.html"
+        "showcase/dtc-storefront/Still House/account/orders/sh-1042/index.html"
       ],
       "states": {
         "happy": "partial",
@@ -80,7 +80,7 @@
         "mobile"
       ],
       "evidence": [
-        "showcase/dtc-storefront/still-house/shipping-returns/index.html"
+        "showcase/dtc-storefront/Still House/shipping-returns/index.html"
       ],
       "states": {
         "happy": "partial",
@@ -106,8 +106,8 @@
         "mobile"
       ],
       "evidence": [
-        "showcase/dtc-storefront/still-house/search/index.html",
-        "showcase/dtc-storefront/still-house/shop/index.html"
+        "showcase/dtc-storefront/Still House/search/index.html",
+        "showcase/dtc-storefront/Still House/shop/index.html"
       ],
       "states": {
         "happy": "partial",
@@ -133,7 +133,7 @@
         "mobile"
       ],
       "evidence": [
-        "showcase/dtc-storefront/still-house/checkout/index.html"
+        "showcase/dtc-storefront/Still House/checkout/index.html"
       ],
       "states": {
         "happy": "partial",

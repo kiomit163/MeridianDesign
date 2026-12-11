@@ -5,7 +5,7 @@
  */
 import { launch, sleep } from "./lib/cdp.mjs";
 
-const BASE = "showcase/dtc-storefront/still-house/";
+const BASE = "showcase/dtc-storefront/Still House/";
 const PAGES = ["index.html", "shop/index.html", "products/arden-carafe/index.html"];
 const observer = `
 window.__perf = { lcp: 0, cls: 0 };

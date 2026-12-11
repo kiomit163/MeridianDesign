@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = resolve(fileURLToPath(new URL("../../", import.meta.url)));
-const VENDOR = join(REPO, "showcase/dtc-storefront/still-house/assets/vendor/meridian");
+const VENDOR = join(REPO, "showcase/dtc-storefront/Still House/assets/vendor/meridian");
 const SOURCES = ["tokens.css", "brand-tokens.css", "meridian-ui.css", "site.css", "admin.css"];
 
 const md5 = (file) => createHash("md5").update(readFileSync(file)).digest("hex");

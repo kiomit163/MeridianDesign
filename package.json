@@ -12,7 +12,7 @@
     "i18n": "node ai/i18n/validate-catalogues.mjs",
     "l10n": "node ai/selfcheck/runtime-l10n.mjs",
     "verify": "npm run lint && npm run a11y && npm run behavior && npm run ax && npm run i18n && npm run l10n",
-    "showcase:lint": "node ai/validate.mjs showcase/dtc-storefront/still-house --config meridian.showcase.json",
+    "showcase:lint": "node ai/validate.mjs \"showcase/dtc-storefront/Still House\" --config meridian.showcase.json",
     "showcase:static": "node ai/selfcheck/showcase-static.mjs",
     "showcase:data": "node --test ai/selfcheck/showcase-vendor-sync.test.mjs ai/selfcheck/showcase-data.test.mjs",
     "showcase:a11y": "node ai/selfcheck/runtime-a11y.mjs --profile showcase",

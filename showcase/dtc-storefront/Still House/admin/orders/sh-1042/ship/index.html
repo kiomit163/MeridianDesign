@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" class="stage-admin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Still House Admin — Ship #SH-1042</title>
+<link rel="stylesheet" href="../../../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/tokens.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/brand-tokens.css">
+<link rel="stylesheet" href="../../../../assets/css/brand-still-house.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/meridian-ui.css">
+<link rel="stylesheet" href="../../../../assets/vendor/meridian/admin.css">
+<script src="../../../../assets/js/admin.js" defer></script>
+</head>
+<body class="m-shell">
+<a class="m-skip" href="#main">Skip to content</a>
+<aside class="ad-sidenav m-shell__sidenav" aria-label="Admin navigation">
+<div class="ad-side__store">
+<div class="ad-storebtn">
+<span class="ad-storebtn__mark" aria-hidden="true">S</span>
+<span class="ad-storebtn__meta"><b>Still House</b><span>web · single store</span></span>
+</div>
+</div>
+<nav class="ad-nav m-sidenav" aria-label="Main">
+<a class="ad-navlink" href="../../../../admin/index.html" title="Home"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ad-navlink__label">Home</span></a>
+<div class="ad-navrow">
+<a class="ad-navlink is-active" href="../../../../admin/orders/index.html" title="Orders"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Orders</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-orders" aria-label="Show Orders pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-orders">
+<a class="is-active" aria-current="page" href="../../../../admin/orders/index.html">Orders</a>
+<a href="../../../../admin/orders/drafts/index.html">Drafts</a>
+<a href="../../../../admin/orders/abandoned/index.html">Abandoned checkouts</a>
+<a href="../../../../admin/orders/returns/index.html">Returns</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/products/index.html" title="Products"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Products</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-products" aria-label="Show Products pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-products">
+<a href="../../../../admin/products/index.html">Products</a>
+<a href="../../../../admin/inventory/index.html">Inventory</a>
+<a href="../../../../admin/collections/index.html">Collections</a>
+<a href="../../../../admin/gifts/index.html">Gift cards</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/customers/index.html" title="Customers"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 20a6.5 6.5 0 0 0-2-4.7"/></svg><span class="ad-navlink__label">Customers</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-customers" aria-label="Show Customers pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-customers">
+<a href="../../../../admin/customers/index.html">Customers</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/content/pages/index.html" title="Content"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Content</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-content" aria-label="Show Content pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-content">
+<a href="../../../../admin/content/pages/index.html">Pages</a>
+<a href="../../../../admin/content/blogs/index.html">Blog posts</a>
+<a href="../../../../admin/content/menus/index.html">Menus</a>
+<a href="../../../../admin/content/redirects/index.html">Redirects</a>
+<a href="../../../../admin/files/index.html">Files</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/analytics/index.html" title="Analytics"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Analytics</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-analytics" aria-label="Show Analytics pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-analytics">
+<a href="../../../../admin/analytics/index.html">Overview</a>
+<a href="../../../../admin/reports/index.html">Reports</a>
+<a href="../../../../admin/payments/index.html">Payouts</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/attract/index.html" title="Marketing"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8"/><path d="M18 5a9 9 0 0 1 0 14"/></svg><span class="ad-navlink__label">Marketing</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-marketing" aria-label="Show Marketing pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-marketing">
+<a href="../../../../admin/attract/index.html">Campaigns</a>
+<a href="../../../../admin/discounts/index.html">Discounts</a>
+<a href="../../../../admin/markets/index.html">Markets</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/automation/index.html" title="Automation"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="ad-navlink__label">Automation</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-automation" aria-label="Show Automation pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-automation">
+<a href="../../../../admin/automation/index.html">Flows</a>
+<a href="../../../../admin/jobs/index.html">Jobs</a>
+<a href="../../../../admin/commands/index.html">Saved commands</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/compliance/index.html" title="Compliance"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg><span class="ad-navlink__label">Compliance</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-compliance" aria-label="Show Compliance pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-compliance">
+<a href="../../../../admin/compliance/index.html">Requests</a>
+<a href="../../../../admin/audit/index.html">Audit log</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/builder/theme/index.html" title="Online store"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8"/><path d="M12 18v4"/></svg><span class="ad-navlink__label">Online store</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-online" aria-label="Show Online store pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-online">
+<a href="../../../../admin/builder/theme/index.html">Theme</a>
+<a href="../../../../admin/builder/page-12/index.html">Page builder</a>
+</div>
+<div class="ad-navrow">
+<a class="ad-navlink" href="../../../../admin/settings/index.html" title="Settings"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Settings</span></a>
+<button type="button" class="ad-navtoggle" data-nav-toggle aria-expanded="false" aria-controls="nav-settings" aria-label="Show Settings pages"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ad-subnav" id="nav-settings">
+<a href="../../../../admin/settings/index.html">All settings</a>
+<a href="../../../../admin/settings/shop/index.html">General</a>
+<a href="../../../../admin/settings/payments/index.html">Payments</a>
+<a href="../../../../admin/settings/checkout/index.html">Checkout</a>
+<a href="../../../../admin/settings/shipping/index.html">Shipping</a>
+<a href="../../../../admin/settings/tax/index.html">Taxes</a>
+<a href="../../../../admin/settings/notifications/index.html">Notifications</a>
+<a href="../../../../admin/settings/policies/index.html">Policies</a>
+<a href="../../../../admin/settings/privacy/index.html">Privacy</a>
+<a href="../../../../admin/i18n/index.html">Translations</a>
+<a href="../../../../admin/staff/index.html">Staff</a>
+<a href="../../../../admin/settings/access/index.html">Access</a>
+<a href="../../../../admin/settings/import-export/index.html">Import and export</a>
+</div>
+</nav>
+</aside>
+<div class="m-shell__body">
+<header class="m-topbar ad-topbar">
+<div class="m-topbar__brand">Still House<span class="m-topbar__page">/ Ship #SH-1042</span></div>
+<button type="button" class="ad-topbar__search" data-modal-open="palette" aria-label="Search commands ⌘K">
+<svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.4-4.4"/></svg>
+<span class="lbl">Search commands</span>
+<span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+</button>
+<div class="m-topbar__actions">
+<a class="m-btn m-btn--ghost m-btn--sm" href="../../../../admin/login/index.html">Sign out</a>
+</div>
+</header>
+<main id="main" class="m-shell__main m-container">
+<div class="ad-stack">
+  <header class="m-pagehead ad-pagehead">
+    <div>
+      <div><a class="m-btn m-btn--tertiary m-btn--sm" href="../index.html"><svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Order #SH-1042</a></div>
+      <h1>Ship items</h1>
+      <div class="ad-pagehead__meta"><span class="sub">2 items · Copenhagen studio</span></div>
+    </div>
+  </header>
+
+  <div class="ad-settingform">
+    <section class="m-card">
+      <div class="m-card__header">In this parcel</div>
+      <div class="m-card__body">
+        <div class="ad-lineitem">
+          <img src="../../../../assets/img/sh-pdp-arden-01-400.jpg" width="48" height="60" alt="Arden Carafe" data-provenance="photograph">
+          <div class="n"><span class="cell-main">Arden Carafe</span><span class="cell-sub">Clear · Qty 1</span></div>
+          <span class="tnum">1</span>
+        </div>
+        <div class="ad-lineitem">
+          <img src="../../../../assets/img/sh-prod-mug-01-400.jpg" width="48" height="60" alt="Sable Stoneware Mug" data-provenance="photograph">
+          <div class="n"><span class="cell-main">Sable Stoneware Mug</span><span class="cell-sub">Chalk · Qty 1</span></div>
+          <span class="tnum">1</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-card">
+      <div class="m-card__header">Tracking</div>
+      <div class="m-card__body">
+        <div class="ad-formgrid">
+          <label class="m-field"><span class="m-field__label">Carrier</span>
+            <span class="m-select-wrap">
+              <select class="m-input" aria-label="Carrier">
+                <option>UPS</option>
+                <option>DHL</option>
+                <option>PostNord</option>
+              </select>
+              <svg class="m-i m-i--16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </label>
+          <label class="m-field"><span class="m-field__label">Tracking number</span>
+            <input class="m-input" placeholder="1Z 8F2 04E 88 0000 0014">
+          </label>
+        </div>
+        <div class="m-field"><span class="m-field__label">Send tracking email</span>
+          <label class="m-switch"><input type="checkbox" checked><span class="track"></span><span>On</span></label>
+        </div>
+      </div>
+    </section>
+
+    <div class="m-savebar" data-savebar hidden>
+      <span class="msg">Fulfillment not confirmed</span>
+      <div class="m-row">
+        <a class="m-btn m-btn--secondary" href="../index.html">Cancel</a>
+        <button data-demo-action="fulfilment confirmed — nothing is sent to a carrier" class="m-btn m-btn--primary" type="button">Confirm fulfillment</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+<dialog id="palette" class="m-modal" aria-label="Search commands">
+<div class="m-modal__header">Search commands<button type="button" class="m-tool m-tool--square" data-modal-close aria-label="Close"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="m-modal__body">
+<label class="m-field"><span class="m-field__label">Search commands</span><input class="m-input" id="palette-input" data-palette-filter type="search" autocomplete="off" placeholder="Search pages and actions"></label>
+<ul data-palette-list>
+<li data-search="home navigate"><a class="ad-navlink" href="../../../../admin/index.html" title="Home"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="ad-navlink__label">Home</span></a></li>
+<li data-search="orders orders"><a class="ad-navlink" href="../../../../admin/orders/index.html" title="Orders"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Orders</span></a></li>
+<li data-search="drafts orders"><a class="ad-navlink" href="../../../../admin/orders/drafts/index.html" title="Drafts"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Drafts</span></a></li>
+<li data-search="abandoned checkouts orders"><a class="ad-navlink" href="../../../../admin/orders/abandoned/index.html" title="Abandoned checkouts"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Abandoned checkouts</span></a></li>
+<li data-search="returns orders"><a class="ad-navlink" href="../../../../admin/orders/returns/index.html" title="Returns"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="ad-navlink__label">Returns</span></a></li>
+<li data-search="products products"><a class="ad-navlink" href="../../../../admin/products/index.html" title="Products"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Products</span></a></li>
+<li data-search="inventory products"><a class="ad-navlink" href="../../../../admin/inventory/index.html" title="Inventory"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Inventory</span></a></li>
+<li data-search="collections products"><a class="ad-navlink" href="../../../../admin/collections/index.html" title="Collections"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Collections</span></a></li>
+<li data-search="gift cards products"><a class="ad-navlink" href="../../../../admin/gifts/index.html" title="Gift cards"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ad-navlink__label">Gift cards</span></a></li>
+<li data-search="customers customers"><a class="ad-navlink" href="../../../../admin/customers/index.html" title="Customers"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 20a6.5 6.5 0 0 0-2-4.7"/></svg><span class="ad-navlink__label">Customers</span></a></li>
+<li data-search="pages content"><a class="ad-navlink" href="../../../../admin/content/pages/index.html" title="Pages"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Pages</span></a></li>
+<li data-search="blog posts content"><a class="ad-navlink" href="../../../../admin/content/blogs/index.html" title="Blog posts"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Blog posts</span></a></li>
+<li data-search="menus content"><a class="ad-navlink" href="../../../../admin/content/menus/index.html" title="Menus"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Menus</span></a></li>
+<li data-search="redirects content"><a class="ad-navlink" href="../../../../admin/content/redirects/index.html" title="Redirects"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Redirects</span></a></li>
+<li data-search="files content"><a class="ad-navlink" href="../../../../admin/files/index.html" title="Files"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="ad-navlink__label">Files</span></a></li>
+<li data-search="overview analytics"><a class="ad-navlink" href="../../../../admin/analytics/index.html" title="Overview"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Overview</span></a></li>
+<li data-search="reports analytics"><a class="ad-navlink" href="../../../../admin/reports/index.html" title="Reports"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Reports</span></a></li>
+<li data-search="payouts analytics"><a class="ad-navlink" href="../../../../admin/payments/index.html" title="Payouts"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V6"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="4" width="3" height="13"/></svg><span class="ad-navlink__label">Payouts</span></a></li>
+<li data-search="campaigns marketing"><a class="ad-navlink" href="../../../../admin/attract/index.html" title="Campaigns"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8"/><path d="M18 5a9 9 0 0 1 0 14"/></svg><span class="ad-navlink__label">Campaigns</span></a></li>
+<li data-search="discounts marketing"><a class="ad-navlink" href="../../../../admin/discounts/index.html" title="Discounts"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8"/><path d="M18 5a9 9 0 0 1 0 14"/></svg><span class="ad-navlink__label">Discounts</span></a></li>
+<li data-search="markets marketing"><a class="ad-navlink" href="../../../../admin/markets/index.html" title="Markets"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8"/><path d="M18 5a9 9 0 0 1 0 14"/></svg><span class="ad-navlink__label">Markets</span></a></li>
+<li data-search="flows automation"><a class="ad-navlink" href="../../../../admin/automation/index.html" title="Flows"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="ad-navlink__label">Flows</span></a></li>
+<li data-search="jobs automation"><a class="ad-navlink" href="../../../../admin/jobs/index.html" title="Jobs"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="ad-navlink__label">Jobs</span></a></li>
+<li data-search="saved commands automation"><a class="ad-navlink" href="../../../../admin/commands/index.html" title="Saved commands"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="ad-navlink__label">Saved commands</span></a></li>
+<li data-search="requests compliance"><a class="ad-navlink" href="../../../../admin/compliance/index.html" title="Requests"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg><span class="ad-navlink__label">Requests</span></a></li>
+<li data-search="audit log compliance"><a class="ad-navlink" href="../../../../admin/audit/index.html" title="Audit log"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg><span class="ad-navlink__label">Audit log</span></a></li>
+<li data-search="theme online store"><a class="ad-navlink" href="../../../../admin/builder/theme/index.html" title="Theme"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8"/><path d="M12 18v4"/></svg><span class="ad-navlink__label">Theme</span></a></li>
+<li data-search="page builder online store"><a class="ad-navlink" href="../../../../admin/builder/page-12/index.html" title="Page builder"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8"/><path d="M12 18v4"/></svg><span class="ad-navlink__label">Page builder</span></a></li>
+<li data-search="all settings settings"><a class="ad-navlink" href="../../../../admin/settings/index.html" title="All settings"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">All settings</span></a></li>
+<li data-search="general settings"><a class="ad-navlink" href="../../../../admin/settings/shop/index.html" title="General"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">General</span></a></li>
+<li data-search="payments settings"><a class="ad-navlink" href="../../../../admin/settings/payments/index.html" title="Payments"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Payments</span></a></li>
+<li data-search="checkout settings"><a class="ad-navlink" href="../../../../admin/settings/checkout/index.html" title="Checkout"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Checkout</span></a></li>
+<li data-search="shipping settings"><a class="ad-navlink" href="../../../../admin/settings/shipping/index.html" title="Shipping"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Shipping</span></a></li>
+<li data-search="taxes settings"><a class="ad-navlink" href="../../../../admin/settings/tax/index.html" title="Taxes"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Taxes</span></a></li>
+<li data-search="notifications settings"><a class="ad-navlink" href="../../../../admin/settings/notifications/index.html" title="Notifications"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Notifications</span></a></li>
+<li data-search="policies settings"><a class="ad-navlink" href="../../../../admin/settings/policies/index.html" title="Policies"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Policies</span></a></li>
+<li data-search="privacy settings"><a class="ad-navlink" href="../../../../admin/settings/privacy/index.html" title="Privacy"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Privacy</span></a></li>
+<li data-search="translations settings"><a class="ad-navlink" href="../../../../admin/i18n/index.html" title="Translations"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Translations</span></a></li>
+<li data-search="staff settings"><a class="ad-navlink" href="../../../../admin/staff/index.html" title="Staff"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Staff</span></a></li>
+<li data-search="access settings"><a class="ad-navlink" href="../../../../admin/settings/access/index.html" title="Access"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Access</span></a></li>
+<li data-search="import and export settings"><a class="ad-navlink" href="../../../../admin/settings/import-export/index.html" title="Import and export"><svg class="m-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg><span class="ad-navlink__label">Import and export</span></a></li>
+</ul>
+<p class="ad-meta" data-palette-empty hidden>No commands match. Try “orders” or “settings”.</p>
+</div>
+</dialog>
+</body>
+</html>

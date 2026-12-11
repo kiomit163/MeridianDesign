@@ -40,4 +40,4 @@ jobs:
         if: always()
         with:
           name: still-house-qa
-          path: showcase/dtc-storefront/still-house/.design-qa
+          path: showcase/dtc-storefront/Still House/.design-qa

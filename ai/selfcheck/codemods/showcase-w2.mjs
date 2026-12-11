@@ -15,7 +15,7 @@ import { join, resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = resolve(fileURLToPath(new URL("../../../", import.meta.url)));
-const ROOT = join(REPO, "showcase/dtc-storefront/still-house");
+const ROOT = join(REPO, "showcase/dtc-storefront/Still House");
 const WRITE = process.argv.includes("--write");
 
 const pages = [];

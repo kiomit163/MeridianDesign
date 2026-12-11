@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseQaYaml } from "./lib/qa-yaml.mjs";
 
-const cfg = parseQaYaml(readFileSync("showcase/dtc-storefront/still-house/design.qa.yaml", "utf8"));
+const cfg = parseQaYaml(readFileSync("showcase/dtc-storefront/Still House/design.qa.yaml", "utf8"));
 
 test("design.qa.yaml visual 配置可解析且与门禁契约一致", () => {
   assert.equal(cfg.visual.routes.length, 100);

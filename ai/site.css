@@ -19,10 +19,16 @@
   letter-spacing: var(--m-tracking-wider);
   text-transform: uppercase;
 }
+.sf-announce { position: relative; }
+/* 关闭键必须离开文字流：与 Details 并排时，读起来像一个 "DETAILS ✕" 控件。 */
 .sf-announce__inner {
   display: flex; align-items: center; justify-content: center; gap: var(--m-space-3);
-  min-height: var(--m-announce-h); padding: var(--m-space-1) var(--m-space-4);
+  min-height: var(--m-announce-h); padding: var(--m-space-1) var(--m-space-10);
   text-align: center; flex-wrap: wrap;
+}
+.sf-announce [data-announce-close] {
+  position: absolute; inset-block-start: 50%; translate: 0 -50%;
+  inset-inline-end: var(--m-space-2);
 }
 .sf-announce a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .sf-announce .sep { opacity: 0.4; }

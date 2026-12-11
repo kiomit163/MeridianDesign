@@ -22,9 +22,9 @@ const opt = (name, fallback) => {
 };
 
 const MODE = has("--update") ? "update" : has("--check") ? "check" : "update";
-const ROOT = resolve(opt("--root", join(REPO, "showcase/dtc-storefront/still-house")));
+const ROOT = resolve(opt("--root", join(REPO, "showcase/dtc-storefront/Still House")));
 const OUT = resolve(opt("--out", join(ROOT, ".design-qa")));
-const QA_PATH = resolve(REPO, "showcase/dtc-storefront/still-house/design.qa.yaml");
+const QA_PATH = resolve(REPO, "showcase/dtc-storefront/Still House/design.qa.yaml");
 const QA_VISUAL = parseQaYaml(readFileSync(QA_PATH, "utf8")).visual || {};
 const VIEWPORTS = opt("--viewports", (QA_VISUAL.viewports || [375, 768, 1440]).join(",")).split(",").map(Number).filter(Boolean);
 const THRESHOLD = Number(opt("--threshold", String(QA_VISUAL.threshold_ratio ?? 0.001)));
@@ -221,7 +221,7 @@ try {
 
     for (const width of VIEWPORTS) {
       await cdp.viewport(width, 900);
-      await cdp.navigate(`showcase/dtc-storefront/still-house/${page}`);
+      await cdp.navigate(`showcase/dtc-storefront/Still House/${page}`);
       await cdp.evaluate(STABILIZE);
       await cdp.evaluate(
         `(() => {

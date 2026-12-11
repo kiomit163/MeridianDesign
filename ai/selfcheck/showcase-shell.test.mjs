@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = resolve(fileURLToPath(new URL("../../", import.meta.url)));
-const ROOT = join(REPO, "showcase/dtc-storefront/still-house");
+const ROOT = join(REPO, "showcase/dtc-storefront/Still House");
 const CANON = join(ROOT, "reports/gate-c-2026-11-29/shell-canonical");
 
 function walk(dir, out = []) {

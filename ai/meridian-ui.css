@@ -126,6 +126,14 @@ svg.m-i--fill { fill: currentColor; stroke: none; }
 .m-field__label { font-size: var(--m-text-sm); font-weight: var(--m-weight-medium); }
 .m-field__label .opt { color: var(--m-fg-muted); font-weight: var(--m-weight-regular); }
 .m-field__help { font-size: var(--m-text-xs); color: var(--m-fg-muted); }
+/* 输入框内附加控件（密码可见性等）：按钮必须落在控件内部，不能另起一行。
+   用 __control 包住 input + 按钮；只给 input 右侧留出 --m-tool-h 的内边距。 */
+.m-field__control { position: relative; display: block; }
+.m-field__control .m-input { padding-inline-end: calc(var(--m-tool-h) + var(--m-space-1)); }
+.m-field__control > .m-tool {
+  position: absolute; inset-block-start: 50%; translate: 0 -50%;
+  inset-inline-end: 2px;
+}
 .m-field__error { display: flex; align-items: center; gap:4px; font-size: var(--m-text-xs); color: var(--m-critical-fg); }
 .m-input, .m-textarea, .m-select-wrap select {
   width: 100%; height: var(--m-input-h); padding:0 var(--m-space-3);
@@ -180,6 +188,14 @@ svg.m-i--fill { fill: currentColor; stroke: none; }
 .m-check .box::after { content: ""; width: 10px; height: 5px; border-left: 2px solid var(--m-primary-fg); border-bottom: 2px solid var(--m-primary-fg); transform: rotate(-45deg) scale(0); transition: transform var(--m-duration-100) var(--m-ease-enter); margin-top: -2px; }
 .m-check input:checked + .box { background: var(--m-primary); border-color: var(--m-primary); }
 .m-check input:checked + .box::after { transform: rotate(-45deg) scale(1); }
+/* 单选必须长成单选：同一 .m-check 结构下把方框换成圆点。
+   退货/结账/礼品卡都靠这条区分“可选多个”和“只能选一个”。 */
+.m-check input[type="radio"] + .box { border-radius: 50%; }
+.m-check input[type="radio"] + .box::after {
+  width: 8px; height: 8px; margin: 0; border: 0; border-radius: 50%;
+  background: var(--m-primary-fg); transform: scale(0);
+}
+.m-check input[type="radio"]:checked + .box::after { transform: scale(1); }
 .m-check input:checked:disabled + .box { opacity: 0.5; }
 .m-check--radio .box, .m-check input:checked + .m-check--radio .box { border-radius: 50%; }
 .m-radio .box { border-radius: 50%; }
@@ -355,6 +371,8 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 .m-pagehead .sub { font-size: var(--m-text-sm); color: var(--m-fg-muted); }
 .m-savebar { position: sticky; top: 0; z-index: var(--m-z-nav); display: flex; justify-content: space-between; align-items: center; gap:var(--m-space-3); padding:8px 16px; background: var(--m-bg-surface); border: 1px solid var(--m-border); border-radius: var(--m-radius-md); box-shadow: var(--m-shadow-e1); }
 .m-savebar .msg { display: flex; align-items: center; gap:8px; font-size: var(--m-text-sm); color: var(--m-fg-muted); }
+/* hidden 属性必须赢过 display:flex：收起的保存栏若仍参与布局，会留下一条空横条与焦点陷阱 */
+.m-savebar[hidden] { display: none; }
 .m-steps { display: flex; align-items: center; gap:var(--m-space-2); flex-wrap: wrap; }
 .m-step { display: flex; align-items: center; gap:8px; font-size: var(--m-text-sm); color: var(--m-fg-muted); }
 .m-step .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: var(--m-text-xs); border: 1.5px solid var(--m-border-strong); font-variant-numeric: tabular-nums; }
@@ -426,6 +444,8 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 .m-table .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .m-table .cell-main { font-weight: var(--m-weight-medium); color: var(--m-fg); }
 .m-table .cell-sub { font-size: var(--m-text-xs); color: var(--m-fg-muted); }
+/* 数字列不折行：窄屏下 "09:4 / 2" 这种断字比横向滚动更难读 */
+.m-table .num { white-space: nowrap; }
 .m-table-wrap { overflow-x: auto; }
 .m-bulkbar[hidden] { display: none; }
 .m-bulkbar { display: flex; align-items: center; gap:var(--m-space-3); padding:var(--m-space-2) var(--m-space-3); background: var(--m-primary-tint); border: 1px solid var(--m-primary-border); border-radius: var(--m-radius-md); font-size: var(--m-text-sm); flex-wrap: wrap; }
@@ -577,6 +597,15 @@ kbd { font-family: var(--m-font-mono); font-size: var(--m-text-xs); background: 
 
 /* 形状族 C — 芯片（状态过滤/已选项，可带移除按钮）：与 pill 同形，底更浅 */
 .m-tool--chip { padding:0 var(--m-space-2) 0 var(--m-space-2); border-radius: var(--m-tool-radius-pill); background: var(--m-bg-inset); }
+/* 选中态：芯片既是筛选器也是分段控件，缺了选中外观就无法读出"当前在看哪一组"。
+   底色与未选中的 --m-bg-inset 拉开一档，并用内描边代替加边框（不影响 32px 行高）。 */
+.m-tool--chip[aria-pressed="true"],
+.m-tool--chip[aria-selected="true"],
+.m-tool--chip.is-active {
+  background: var(--m-bg-surface); color: var(--m-fg);
+  font-weight: var(--m-weight-medium);
+  box-shadow: inset 0 0 0 1px var(--m-border-strong);
+}
 
 /* 主操作变体（发送 / 提交）：同高，唯一实底，圆角与方形族一致 */
 .m-tool--send { width: var(--m-tool-h); padding:0; border-radius: var(--m-tool-radius);
@@ -697,6 +726,8 @@ table.m-sr-only { table-layout: fixed; max-width: 1px; }
   animation: m-toast-in var(--m-duration-200) var(--m-ease-enter); }
 .m-toast[data-state="closed"] { animation: m-toast-out var(--m-duration-150) var(--m-ease-exit) forwards; }
 .m-toast .act { color: inherit; text-decoration: underline; background: none; border: none; cursor: pointer; font: inherit; }
+.m-toast__text { flex: 1 1 auto; min-width: 0; }
+.m-toast .m-tool { color: inherit; flex: none; }
 @keyframes m-toast-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes m-toast-out { from { opacity: 1; } to { opacity: 0; transform: translateY(4px); } }
 

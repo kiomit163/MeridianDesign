@@ -18,7 +18,7 @@ const opt = (name, fallback) => {
   const i = argv.indexOf(name);
   return i >= 0 && argv[i + 1] ? argv[i + 1] : fallback;
 };
-const ROOT = resolve(opt("--root", join(REPO, "showcase/dtc-storefront/still-house")));
+const ROOT = resolve(opt("--root", join(REPO, "showcase/dtc-storefront/Still House")));
 const JSON_OUT = argv.includes("--json");
 const QUIET = argv.includes("--quiet");
 

@@ -1,0 +1,6 @@
+# Byte-identical copies of ai/*.css — verified by ai/selfcheck/showcase-vendor-sync.test.mjs
+0097235ecc7aa4a0f5c727119edebb2a  tokens.css
+2c17ece4c0a5f0d947b96b0f676b4a9a  brand-tokens.css
+4560e1a0ca37d86b6479e2722e9644d7  meridian-ui.css
+97d3f23c178de29208792c840e5b3cbe  site.css
+f984c9bd1e45d7cc3bb816f4eeb13f22  admin.css

@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = resolve(fileURLToPath(new URL("../../", import.meta.url)));
-const ROOT = join(REPO, "showcase/dtc-storefront/still-house");
+const ROOT = join(REPO, "showcase/dtc-storefront/Still House");
 const js = readFileSync(join(ROOT, "assets/js/site.js"), "utf8");
 
 const catalogSource = /const CATALOG = (\{[\s\S]*?\n  \});/.exec(js)?.[1];

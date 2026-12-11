@@ -1,0 +1,41 @@
+/* Self-hosted variable fonts. No runtime request to Google Fonts.
+   Inter (UI + body) and Fraunces (display: H1 and the wordmark only).
+   Latin subsets only — the storefront ships English. Total 115KB across 2 files.
+   Path note (Still House promotion): the binaries are flat in ai/, beside this
+   file, because the product serves a single flat /static/{file} namespace (a
+   three-segment /static/fonts/{file} route would tie with the locale/channel
+   routes in Go's ServeMux precedence). The copy is served at /static/fonts.css
+   and resolves the same relative names. */
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("inter-latin-7.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-weight: 300 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("fraunces-latin-3.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallback so `swap` does not shift line boxes. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica"), local("Segoe UI");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}

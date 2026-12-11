@@ -21,7 +21,7 @@ const PAGES_ARG = (() => {
   const i = process.argv.indexOf("--pages");
   return i >= 0 && process.argv[i + 1] ? process.argv[i + 1].split(",").filter(Boolean) : null;
 })();
-const SHOWCASE = "showcase/dtc-storefront/still-house/";
+const SHOWCASE = "showcase/dtc-storefront/Still House/";
 const walkPages = (rel) => {
   const out = [];
   (function walk(dir) {

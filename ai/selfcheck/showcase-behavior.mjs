@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { launch, root as REPO, sleep } from "./lib/cdp.mjs";
 
-const BASE = "showcase/dtc-storefront/still-house/";
+const BASE = "showcase/dtc-storefront/Still House/";
 const CART = JSON.stringify([
   { slug: "arden-carafe", variant: "Clear", qty: 1, price: 6800, name: "Arden Carafe", img: "sh-pdp-arden-01" },
   { slug: "sable-mug", variant: "Chalk", qty: 2, price: 2800, name: "Sable Stoneware Mug", img: "sh-prod-mug-01" },
